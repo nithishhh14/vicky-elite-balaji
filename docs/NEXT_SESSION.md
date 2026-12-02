@@ -67,14 +67,17 @@ Commit `2a39162`, preflight 24/24, checked at phone and desktop widths.
   The Google Maps share link of the listing, so Directions opens the listing
   instead of an address search.
 
-### Printed tile murals (2026-12-02)
-Three murals (Balaji, two Buddhas) are Tiles products and lead /custom/; the
-granite water feature is in the gallery. All labelled "Display sample"
-(provenance "display") until the owner confirms whose work they are. Images
-are cropped/straightened only (OpenCV; Pillow is blocked by Windows
-Application Control here). Reflections remain in the art: ask for reshoots.
-If any are ours, switch to provenance "work". Also fixed: landing-page
-"See all" dead end, "Series in stock" heading over catalogue items.
+### Murals, speed and SEO pass (2026-12-02)
+- Owner confirmed the three printed murals and the granite water feature are
+  original work: labelled "Our work". Reflections remain; ask for reshoots.
+- Card/hero images use WebP copies in public/media/_t/. **After adding any
+  image run `node scripts/make-thumbs.mjs`** (else the original is served).
+- Product pages use ItemPage: Search Console failed Product markup without
+  price/review. Pages share their own picture (BaseLayout `image`).
+- Halls link their own guides (Kadappa hall and guide both rank for
+  "kadappa kal"; the guide is the stronger page).
+- Titles rewritten from queries: basins, sinks, kota, printed tiles, murals.
+- Pillow is blocked by Windows Application Control; use sharp or OpenCV.
 
 ### Dashboard removed; enquiry made one-tap (LIVE 2026-10-25, night)
 - Streamlit dashboard and its chat router/stubs deleted (owner never used

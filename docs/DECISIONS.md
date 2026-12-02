@@ -764,3 +764,9 @@ and number); name/phone/timeline sit under "More details (optional)". The
 contact page leads with WhatsApp / Call / Directions. The map is pinned on
 the verified Google listing at street zoom instead of a wide address search.
 
+## 2026-12-02 - ItemPage instead of Product markup
+
+Search Console: "Either offers, review, or aggregateRating should be
+specified" (ERROR) on product pages. Prices stay off the site (client rule)
+and reviews are not invented, so product pages are marked up as ItemPage with
+a primary image. Revisit if real prices or on-site reviews ever exist.

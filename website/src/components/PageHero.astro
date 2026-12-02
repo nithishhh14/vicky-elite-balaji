@@ -1,4 +1,5 @@
 ---
+import { heroSet } from "../lib/thumb";
 // Inner-page header band in the homepage hero's language (reference mockup):
 // dark marble zone carrying the type, the showroom render bleeding in from
 // the right. Keeps every top-level page visually part of the same showroom.
@@ -20,10 +21,12 @@ const label = credit ?? (image ? undefined : "Illustrative showroom concept");
 <section class="relative isolate overflow-hidden bg-charcoal-deep text-paper">
   <img
     src={src}
+    {...(image ? heroSet(image) : { srcset: "/media/reference/hero-interior-800.webp 800w, /media/reference/hero-interior-1400.webp 1400w", sizes: "(max-width: 1023px) 60vw, 55vw" })}
     alt={imageAlt}
     aria-hidden={imageAlt ? undefined : "true"}
     class="absolute inset-y-0 right-0 h-full w-full object-cover object-center opacity-60 lg:w-[55%]"
     loading="eager"
+    fetchpriority="high"
   />
   <div class="marble-veins pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,_var(--color-charcoal-deep)_0%,_var(--color-bottle-dark)_55%,_transparent_100%)]" aria-hidden="true"></div>
   <div data-gsap-hero class="relative mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-28">

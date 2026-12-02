@@ -1,4 +1,5 @@
 ---
+import { thumb } from "../../lib/thumb";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 import { waLink, telLink, emailQuoteLink, productEnquiryMessage } from "../../lib/business";
@@ -57,19 +58,20 @@ const intents = [
   { label: "I need this for my project", message: `Hi Elite Balaji, I need ${what} for my project. Location: ___, area/quantity: ___, timeline: ___.` },
 ];
 
-// No "offers" block: this site never publishes prices (trade rates are
-// quoted by WhatsApp/call), and Offer structured data without a real price
-// is exactly the kind of incomplete markup Google flags -- omitting it
-// entirely is more honest than shipping a placeholder.
+// ItemPage, not Product: Google rejects Product markup without a price, review
+// or rating ("Either offers, review, or aggregateRating should be specified"),
+// and this site never publishes prices.
 const productJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Product",
+  "@type": "ItemPage",
   name,
   url: new URL(`/products/${product.id}/`, Astro.site).toString(),
-  image: image.startsWith("http") ? image : new URL(image, Astro.site).toString(),
   description: product.data.note ?? `${name}: ${product.data.finish}.`,
-  category: hallName,
-  ...(product.data.brand ? { brand: { "@type": "Brand", name: product.data.brand } } : {}),
+  primaryImageOfPage: {
+    "@type": "ImageObject",
+    contentUrl: image.startsWith("http") ? image : new URL(image, Astro.site).toString(),
+    caption: imageAlt,
+  },
 };
 
 const breadcrumbJsonLd = {
@@ -84,6 +86,7 @@ const breadcrumbJsonLd = {
 ---
 
 <BaseLayout
+  image={image}
   title={product.data.seoTitle ?? pageTitle(name)}
   description={product.data.seoDescription ?? metaDescription}
   enquiryMessage={productEnquiryMessage(name, product.data.category)}
@@ -110,7 +113,7 @@ const breadcrumbJsonLd = {
     <div data-depth class="relative flex h-[50vh] min-h-[340px] items-center justify-center overflow-hidden rounded-sm bg-card">
       {imageBadge(image) && (
         <span class="absolute bottom-3 left-3 z-10 bg-charcoal-deep/80 px-3 py-1.5 text-[0.6rem] uppercase tracking-[0.18em] text-paper backdrop-blur">
-          {imageBadge(image)}{imageBadge(image) !== "Display sample" && ", not our stock"}
+          {imageBadge(image)}, not our stock
         </span>
       )}
       <img
@@ -135,7 +138,7 @@ const breadcrumbJsonLd = {
             data-alt={img.alt}
             aria-label={`Show image ${i + 1} of ${name}`}
           >
-            <img src={img.src} alt="" class="h-full w-full object-cover" loading="lazy" />
+            <img src={img.src} srcset={thumb(img.src)} alt="" class="h-full w-full object-cover" loading="lazy" />
           </button>
         ))}
       </div>
@@ -250,7 +253,7 @@ const breadcrumbJsonLd = {
               {g.items.map((r) => (
                 <li class="group relative">
                   <a href={`/products/${r.id}/`} class="relative block overflow-hidden bg-charcoal-deep">
-                    <img src={r.data.image} alt={r.data.imageAlt} class="eb-img aspect-[4/3] w-full object-cover" loading="lazy" />
+                    <img src={r.data.image} srcset={thumb(r.data.image)} alt={r.data.imageAlt} class="eb-img aspect-[4/3] w-full object-cover" loading="lazy" />
                     {imageBadge(r.data.image) && (
                       <span class="absolute bottom-1.5 left-1.5 bg-charcoal-deep/75 px-2 py-0.5 text-[0.5rem] uppercase tracking-[0.16em] text-paper">{imageBadge(r.data.image)}</span>
                     )}

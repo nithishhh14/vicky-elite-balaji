@@ -1,4 +1,5 @@
 ---
+import { thumb } from "../lib/thumb";
 // Local search landing pages, one per entry in src/lib/guides.ts. Static
 // routes (/about/, /granite/...) win over this dynamic route, and every slug
 // ends in -coimbatore, so there is no collision with the rest of the site.
@@ -52,7 +53,7 @@ const heroProduct =
   matches.find((p) => !imageBadge(p.data.image)) ??
   matches[0];
 const heroCredit = heroProduct
-  ? imageBadge(heroProduct.data.image) ?? (heroProduct.data.sourceCatalogue ? "Supplier catalogue" : "From our stock")
+  ? imageBadge(heroProduct.data.image) ?? (heroProduct.data.sourceCatalogue ? "Supplier catalogue" : heroProduct.data.image.startsWith("/media/client/display/") ? "Our work" : "From our stock")
   : undefined;
 
 const url = new URL(`/${guide.id}/`, Astro.site).toString();
@@ -76,6 +77,7 @@ const breadcrumbJsonLd = {
 ---
 
 <BaseLayout
+  image={heroProduct?.data.image}
   title={data.title}
   description={metaText(data.description)}
   enquiryMessage={data.enquiry}
@@ -161,7 +163,7 @@ const breadcrumbJsonLd = {
             <article class="eb-card group relative border border-line bg-paper">
               <div class="absolute right-2 top-2 z-10"><SaveButton product={p} hallName={hallName(p.data.hallId)} variant="overlay" /></div>
               <a href={`/products/${p.id}/`} class="relative block overflow-hidden bg-charcoal-deep">
-                <img src={p.data.image} alt={p.data.imageAlt} class="eb-img aspect-[4/3] w-full object-cover" loading="lazy" />
+                <img src={p.data.image} srcset={thumb(p.data.image)} alt={p.data.imageAlt} class="eb-img aspect-[4/3] w-full object-cover" loading="lazy" />
                 {imageBadge(p.data.image) && (
                   <span class="absolute bottom-2 left-2 bg-charcoal-deep/75 px-2.5 py-1 text-[0.55rem] uppercase tracking-[0.18em] text-paper">{imageBadge(p.data.image)}</span>
                 )}

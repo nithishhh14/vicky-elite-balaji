@@ -1,4 +1,5 @@
 ---
+import { thumb } from "../lib/thumb";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 import { waLink, telLink, productEnquiryMessage } from "../lib/business";
@@ -206,7 +207,7 @@ const hero = stock.find((m) => m.slug === "black-markino-slab") ?? stock[0];
         {applications.map((app) => app.image && (
           <a href={app.href} class="group block">
             <div class="overflow-hidden">
-              <img src={app.image.thumb} alt={app.image.alt} class="aspect-[4/3] w-full object-cover eb-img" loading="lazy" />
+              <img src={app.image.thumb} srcset={thumb(app.image.thumb)} alt={app.image.alt} class="aspect-[4/3] w-full object-cover eb-img" loading="lazy" />
             </div>
             <p class="mt-4 text-sm uppercase tracking-[0.14em]">{app.label}</p>
             <p class="mt-1 text-[0.6rem] uppercase tracking-[0.2em] text-paper/45">{provenanceLabel[app.image.provenance]}</p>

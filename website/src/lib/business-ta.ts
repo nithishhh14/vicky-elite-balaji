@@ -42,7 +42,6 @@ export function productEnquiryMessageTa(productName: string): string {
 // Tamil labels for imageBadge() in image-badge.ts.
 export const imageBadgeTa: Record<string, string> = {
   "Illustrative image": "மாதிரிப் படம்",
-  "Display sample": "காட்சி மாதிரி",
   "Colour swatch": "நிற மாதிரி",
   "Reference photo": "குறிப்புப் புகைப்படம்",
 };

@@ -1,4 +1,5 @@
 ---
+import { thumb } from "../lib/thumb";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import { getCollection } from "astro:content";
@@ -14,7 +15,7 @@ import { imageDims } from "../lib/image-dims";
 type Tile = { src: string; alt: string; title: string; label: string; tone: "real" | "idea"; groups: string[]; href?: string };
 
 const tiles: Tile[] = [];
-const order: Record<string, number> = { work: 0, stock: 1, display: 2, supply: 3, idea: 4 };
+const order: Record<string, number> = { work: 0, stock: 1, supply: 2, idea: 3 };
 [...mediaLibrary]
   .sort((a, b) => order[a.provenance] - order[b.provenance])
   .forEach((m) => {
@@ -131,7 +132,7 @@ const groups = [
           const Tag = t.href ? "a" : "figure";
           return (
             <Tag href={t.href} data-groups={t.groups.join(" ")} data-reveal-img class="group relative mb-3 block break-inside-avoid overflow-hidden bg-charcoal-deep">
-              <img src={t.src} alt={t.alt} class="h-auto w-full eb-img" loading="lazy" {...imageDims(t.src)} />
+              <img src={t.src} srcset={thumb(t.src)} alt={t.alt} class="h-auto w-full eb-img" loading="lazy" {...imageDims(t.src)} />
               <span class="absolute inset-x-0 bottom-0 flex flex-col gap-0.5 bg-gradient-to-t from-charcoal-deep/90 via-charcoal-deep/50 to-transparent p-3 pt-10">
                 <span class="text-xs text-paper">{t.title}</span>
                 <span class:list={["text-[0.55rem] uppercase tracking-[0.18em]", t.tone === "idea" ? "text-paper/55" : "text-brass"]}>{t.label}</span>

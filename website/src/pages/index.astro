@@ -1,4 +1,5 @@
 ---
+import { thumb } from "../lib/thumb";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 import { business, waLink, telLink } from "../lib/business";
@@ -24,7 +25,7 @@ const worlds = [
   { href: "/marble/", label: "Marble", descriptor: "Slabs & marble-look tiles", image: bySlug("white-slab-veined").thumb, credit: provenanceLabel.stock },
   { href: "/halls/tiles/", label: "Tiles & Ceramics", descriptor: "Floor, wall & large format", image: "/media/tiles/athangudi-series/lifestyle-bottle-green.jpg", credit: "Supplier catalogue" },
   { href: "/applications/#bathroom", label: "Bath Spaces", descriptor: "Tiles, sanitaryware & fittings", image: "/media/tiles/mozzato-endless/azzuro-room.jpg", credit: "Supplier catalogue" },
-  { href: "/custom/", label: "Custom Stonecraft", descriptor: "Engraving & stone furniture", image: bySlug("tulsi-madam-engraved-black").thumb, credit: provenanceLabel.work },
+  { href: "/custom/", label: "Custom Stonecraft", descriptor: "Engraving, furniture & printed murals", image: bySlug("tulsi-madam-engraved-black").thumb, credit: provenanceLabel.work },
 ];
 
 // Trust bar: verified facts only (business.ts / .cursorrules / client
@@ -75,6 +76,8 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
         <img
           data-intro-image
           src="/media/reference/hero-interior.jpg"
+          srcset="/media/reference/hero-interior-800.webp 800w, /media/reference/hero-interior-1400.webp 1400w"
+          sizes="(max-width: 767px) 100vw, 70vw"
           alt=""
           aria-hidden="true"
           width="1630"
@@ -134,7 +137,7 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
     <div data-gsap-stagger class="worlds mx-auto grid max-w-[96rem] grid-cols-2 gap-3 px-4 sm:px-6 lg:grid-cols-5 lg:gap-4 lg:px-8 xl:flex">
       {worlds.map((w, i) => (
         <a href={w.href} data-sheen class:list={["material-card group relative isolate block aspect-[4/5] overflow-hidden bg-charcoal-deep lg:aspect-[3/4] xl:aspect-auto xl:h-[min(36rem,66vh)] xl:min-h-[27rem]", i === 4 && "col-span-2 aspect-[16/9] lg:col-span-1"]}>
-          <img src={w.image} alt="" class="world-img absolute inset-0 h-full w-full object-cover" loading="lazy" />
+          <img src={w.image} srcset={thumb(w.image)} alt="" class="world-img absolute inset-0 h-full w-full object-cover" loading="lazy" />
           <div class="absolute inset-0 bg-gradient-to-t from-charcoal-deep/90 via-charcoal-deep/20 to-transparent"></div>
           <span class="absolute left-4 top-4 whitespace-nowrap text-[0.5rem] uppercase tracking-[0.2em] text-paper/60">{w.credit}</span>
           <div class="absolute inset-x-0 bottom-0 p-4 sm:p-5">
@@ -214,7 +217,7 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
         <p class="mt-6 max-w-md text-paper/70 leading-relaxed">Engraved name plates and welcome signs, tulsi madams and pooja units, granite tables and benches. Every piece shown here is our own work, delivered across India.</p>
         <a href="/custom/#tile-printing" class="group mt-6 flex max-w-md items-center gap-4 border border-paper/15 p-3 hover:border-brass">
           <img src="/media/client/display/printed-tile-balaji-720.jpg" alt="" class="h-16 w-24 flex-shrink-0 object-cover" loading="lazy" />
-          <span><span class="block font-display text-xl group-hover:text-brass">Custom tile printing</span><span class="text-[0.6rem] uppercase tracking-[0.16em] text-paper/55">Your image printed on tile · display sample</span></span>
+          <span><span class="block font-display text-xl group-hover:text-brass">Custom tile printing</span><span class="text-[0.6rem] uppercase tracking-[0.16em] text-paper/55">Your image printed on tile · our work</span></span>
         </a>
         <ol class="mt-8 grid grid-cols-3 gap-4 text-[0.6rem] uppercase tracking-[0.16em] text-paper/70 sm:grid-cols-6 lg:grid-cols-3">
           {["Raw stone", "Design", "Engraving", "Finishing", "Installation", "Final piece"].map((s, i) => (
@@ -226,7 +229,7 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
       <div class="grid grid-cols-3 gap-3">
         {craft.slice(0, 6).map((m, i) => (
           <figure data-gsap-reveal class:list={["group overflow-hidden", i === 0 && "col-span-2 row-span-2"]}>
-            <img src={m.thumb} alt={m.alt} class="eb-img h-full w-full object-cover" loading="lazy" />
+            <img src={m.thumb} srcset={thumb(m.thumb)} alt={m.alt} class="eb-img h-full w-full object-cover" loading="lazy" />
           </figure>
         ))}
       </div>
@@ -241,7 +244,7 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
       <div data-gsap-stagger class="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-3">
         {applications.map((a) => (
           <a href={a.href} class="group relative block aspect-[4/5] overflow-hidden bg-charcoal-deep sm:aspect-[4/3]">
-            <img src={a.image} alt="" class="eb-img absolute inset-0 h-full w-full object-cover" loading="lazy" />
+            <img src={a.image} srcset={thumb(a.image)} alt="" class="eb-img absolute inset-0 h-full w-full object-cover" loading="lazy" />
             <div class="absolute inset-0 bg-gradient-to-t from-charcoal-deep/90 via-charcoal-deep/35 to-transparent transition-opacity duration-700 group-hover:opacity-95"></div>
             <span class="absolute left-3 top-3 text-[0.5rem] uppercase tracking-[0.2em] text-paper/60">{a.credit}</span>
             <div class="absolute inset-x-0 bottom-0 p-4 sm:p-5">
@@ -384,7 +387,7 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
       <AmbientVideo poster={videoZones.showroom.poster} posterAlt="" src={videoZones.showroom.src} webm={videoZones.showroom.webm} mobileSrc={videoZones.showroom.mobileSrc} aspectClass="h-full w-full" class="absolute inset-0 opacity-45" />
     ) : (
       <div data-gsap-parallax class="absolute inset-0 overflow-hidden" aria-hidden="true">
-        <img data-parallax-photo src="/media/reference/hero-interior.jpg" alt="" class="absolute inset-0 h-full w-full object-cover opacity-35" loading="lazy" />
+        <img data-parallax-photo src="/media/reference/hero-interior.jpg" srcset="/media/reference/hero-interior-1400.webp" alt="" class="absolute inset-0 h-full w-full object-cover opacity-35" loading="lazy" />
       </div>
     )}
     <div class="absolute inset-0 bg-gradient-to-r from-charcoal-deep via-charcoal-deep/80 to-charcoal-deep/30" aria-hidden="true"></div>

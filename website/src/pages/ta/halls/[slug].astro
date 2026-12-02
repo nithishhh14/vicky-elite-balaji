@@ -1,4 +1,5 @@
 ---
+import { thumb, heroSet } from "../../../lib/thumb";
 // Tamil version of a hall page (/ta/halls/<id>/).
 //
 // Exists so a search typed in Tamil script ("கடப்பா கல் காரமடை") has a page
@@ -68,6 +69,7 @@ const breadcrumbJsonLd = {
 ---
 
 <BaseLayout
+  image={heroImage || undefined}
   title={ta.seoTitle}
   description={ta.seoDescription}
   lang="ta"
@@ -80,7 +82,7 @@ const breadcrumbJsonLd = {
 
   <section class="relative isolate flex h-[48vh] min-h-[340px] items-end overflow-hidden">
     {heroImage ? (
-      <img src={heroImage} alt={heroAlt} class="absolute inset-0 h-full w-full object-cover" fetchpriority="high" />
+      <img src={heroImage} {...heroSet(heroImage)} alt={heroAlt} class="absolute inset-0 h-full w-full object-cover" fetchpriority="high" />
     ) : (
       <div class="absolute inset-0 h-full w-full">
         <MaterialField color={materialColor} texture={materialTexture} label="" class="h-full w-full" />
@@ -132,7 +134,7 @@ const breadcrumbJsonLd = {
             <article class="eb-card group relative overflow-hidden rounded-sm border border-line bg-paper shadow-card">
               <a href={`/products/${p.id}/`} class="relative block">
                 <div class="aspect-[4/3] overflow-hidden">
-                  <img src={p.data.image} alt={p.data.imageAlt} class="h-full w-full object-cover eb-img" loading="lazy" width="600" height="450" />
+                  <img src={p.data.image} srcset={thumb(p.data.image)} alt={p.data.imageAlt} class="h-full w-full object-cover eb-img" loading="lazy" width="600" height="450" />
                 </div>
                 {badge(p.data.image) && (
                   <span class="absolute bottom-2 left-2 bg-charcoal-deep/75 px-2.5 py-1 text-xs text-paper backdrop-blur">{badge(p.data.image)}</span>

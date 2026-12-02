@@ -27,9 +27,11 @@ interface Props {
   // Path of the same page in the other language, if there is one. Emitted
   // as hreflang so Google pairs the two instead of treating them as rivals.
   alternate?: string;
+  // Picture shown when the page is shared (WhatsApp, Facebook).
+  image?: string;
 }
 
-const { title, description, enquiryMessage, enquiry = {}, overlayHeader = false, lang = "en", alternate } = Astro.props;
+const { title, description, enquiryMessage, enquiry = {}, overlayHeader = false, lang = "en", alternate, image } = Astro.props;
 ---
 
 <!doctype html>
@@ -39,7 +41,7 @@ const { title, description, enquiryMessage, enquiry = {}, overlayHeader = false,
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <Seo title={title} description={description} path={Astro.url.pathname} lang={lang} alternate={alternate} />
+    <Seo title={title} description={description} path={Astro.url.pathname} lang={lang} alternate={alternate} image={image} />
   </head>
   <body class="min-h-screen">
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-ink focus:px-4 focus:py-2 focus:text-paper">

@@ -1,4 +1,5 @@
 ---
+import { thumb } from "../lib/thumb";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import { getCollection } from "astro:content";
@@ -115,7 +116,7 @@ const applications = [
             <div class="group relative">
               <a href={`/products/${p.id}/`} class="block">
                 <div class="relative aspect-square overflow-hidden bg-charcoal-deep">
-                  <img src={p.data.image} alt={p.data.imageAlt} class="h-full w-full object-cover eb-img" loading="lazy" width="400" height="400" />
+                  <img src={p.data.image} srcset={thumb(p.data.image)} alt={p.data.imageAlt} class="h-full w-full object-cover eb-img" loading="lazy" width="400" height="400" />
                   {imageBadge(p.data.image) && (
                     <span class="absolute bottom-1.5 left-1.5 bg-charcoal-deep/75 px-2 py-0.5 text-[0.5rem] uppercase tracking-[0.16em] text-paper">{imageBadge(p.data.image)}</span>
                   )}
