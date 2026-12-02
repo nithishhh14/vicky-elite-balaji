@@ -158,7 +158,7 @@ const breadcrumbJsonLd = {
             </a>
           )}
         </div>
-        <div data-gsap-stagger class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div data-more data-gsap-stagger class="phone-grid mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {shown.map((p) => (
             <article class="eb-card group relative border border-line bg-paper">
               <div class="absolute right-2 top-2 z-10"><SaveButton product={p} hallName={hallName(p.data.hallId)} variant="overlay" /></div>
@@ -168,7 +168,7 @@ const breadcrumbJsonLd = {
                   <span class="absolute bottom-2 left-2 bg-charcoal-deep/75 px-2.5 py-1 text-[0.55rem] uppercase tracking-[0.18em] text-paper">{imageBadge(p.data.image)}</span>
                 )}
               </a>
-              <div class="p-4">
+              <div class="card-body p-4">
                 <p class="text-[0.6rem] uppercase tracking-[0.18em] text-mustard-dark">{p.data.brand ?? hallName(p.data.hallId)}</p>
                 <h3 class="mt-1 font-display text-2xl leading-tight"><a href={`/products/${p.id}/`} class="hover:text-mustard-dark">{p.data.name}</a></h3>
                 <p class="mt-1 text-xs text-ink-soft">{[p.data.size, p.data.finish].filter(Boolean).join(" · ")}</p>

@@ -129,7 +129,7 @@ const breadcrumbJsonLd = {
       <div class="mx-auto max-w-6xl px-5 py-14">
         <h2 class="text-2xl font-semibold">{ta.name}: எங்கள் வகைகள்</h2>
         <p class="mt-2 text-ink-soft">பொருளின் பெயர், அளவு, ஃபினிஷ் பெட்டியில் உள்ளபடியே ஆங்கிலத்தில் தரப்பட்டுள்ளன.</p>
-        <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div data-more class="phone-grid mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {products.map((p) => (
             <article class="eb-card group relative overflow-hidden rounded-sm border border-line bg-paper shadow-card">
               <a href={`/products/${p.id}/`} class="relative block">
@@ -140,13 +140,13 @@ const breadcrumbJsonLd = {
                   <span class="absolute bottom-2 left-2 bg-charcoal-deep/75 px-2.5 py-1 text-xs text-paper backdrop-blur">{badge(p.data.image)}</span>
                 )}
               </a>
-              <div class="p-5" lang="en">
+              <div class="card-body p-5" lang="en">
                 {(p.data.brand ?? p.data.category) && <p class="text-xs uppercase tracking-[0.15em] text-mustard-dark">{p.data.brand ?? p.data.category}</p>}
                 <h3 class="mt-1 text-lg"><a href={`/products/${p.id}/`} class="hover:text-mustard-dark">{p.data.name}</a></h3>
                 <p class="mt-2 text-sm text-ink-soft">{[p.data.size, p.data.finish].filter(Boolean).join(" · ")}</p>
               </div>
-              <div class="flex flex-wrap gap-x-4 px-5 pb-5">
-                <a href={`/products/${p.id}/`} class="text-sm font-semibold text-ink hover:text-mustard-dark">விவரங்கள் &rarr;</a>
+              <div class="flex flex-wrap gap-x-4 px-3 pb-4 sm:px-5 sm:pb-5">
+                <a href={`/products/${p.id}/`} class="phone-hide text-sm font-semibold text-ink hover:text-mustard-dark">விவரங்கள் &rarr;</a>
                 <a href={waLink(productEnquiryMessageTa(p.data.name))} target="_blank" rel="noopener" class="text-sm font-semibold text-mustard-dark hover:underline">விலை கேளுங்கள்</a>
               </div>
             </article>

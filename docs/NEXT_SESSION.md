@@ -67,6 +67,14 @@ Commit `2a39162`, preflight 24/24, checked at phone and desktop widths.
   The Google Maps share link of the listing, so Directions opens the listing
   instead of an address search.
 
+### Phone redesign (2026-12-02)
+
+Action bar, two-up catalogue with filter chips and "Show all", picture menu,
+swipe strips, tilt-to-light slab, murals section on the home page, picture
+carry-over between pages. Code: `styles/mobile.css`, `scripts/phone.ts`.
+Emulator-tested only: **check tilt on a real Android and a real iPhone.**
+Not done: `/search/` on phones is still one long list (~24,000px).
+
 ### Murals, speed and SEO pass (2026-12-02)
 - Owner confirmed the three printed murals and the granite water feature are
   original work: labelled "Our work". Reflections remain; ask for reshoots.

@@ -97,3 +97,5 @@ INPUT"). Treat the current visual design as a draft until reviewed.
 - Google Sheet ID and Gemini model name are hardcoded in `shared_memory.py`
   — fine for now, worth moving to `.env` if this ever needs to run against
   more than one sheet/client.
+
+- 2026-12-02: phone redesign (action bar, compact catalogue, tilt-to-light, murals). See docs/NEXT_SESSION.md.

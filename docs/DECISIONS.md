@@ -770,3 +770,14 @@ Search Console: "Either offers, review, or aggregateRating should be
 specified" (ERROR) on product pages. Prices stay off the site (client rule)
 and reviews are not invented, so product pages are marked up as ItemPage with
 a primary image. Revisit if real prices or on-site reviews ever exist.
+
+## 2026-12-02 - Phone layer (mobile.css, phone.ts)
+
+80% of Google impressions are on phones. Phones (<768px) get a fixed action
+bar (Call, WhatsApp, Directions, Free measure) in place of the floating pill,
+which covered buttons; desktop keeps the pill. Long grids show 12 items and a
+"Show all" button (links stay in the HTML). Motion uses native CSS scroll
+timelines; keep `animation-timeline` in a separate rule from the `animation`
+shorthand or the minifier merges them and browsers drop both. The stone
+viewer frame needs its own aspect ratio: without it the canvas had zero
+height on phones. Tilt uses deviceorientation; iPhones need the button tap.

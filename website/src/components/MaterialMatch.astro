@@ -70,33 +70,33 @@ const chip = "min-h-11 border border-paper/20 px-4 py-2 text-xs uppercase tracki
 
 <div id="material-match" class="text-paper">
   <div class="grid gap-8 lg:grid-cols-2">
-    <fieldset>
+    <fieldset class="min-w-0">
       <legend class="text-[0.65rem] uppercase tracking-[0.22em] text-brass">1 · What are you building?</legend>
-      <div class="mt-3 flex flex-wrap gap-2" data-group="building">
+      <div class="phone-row mt-3 flex flex-wrap gap-2" data-group="building">
         {building.map((b) => <button type="button" class={chip} aria-pressed="false" data-value={b}>{b}</button>)}
       </div>
     </fieldset>
-    <fieldset>
+    <fieldset class="min-w-0">
       <legend class="text-[0.65rem] uppercase tracking-[0.22em] text-brass">2 · What are you finishing?</legend>
-      <div class="mt-3 flex flex-wrap gap-2" data-group="surface" data-multi>
+      <div class="phone-row mt-3 flex flex-wrap gap-2" data-group="surface" data-multi>
         {surfaces.map((s) => <button type="button" class={chip} aria-pressed="false" data-value={s.id}>{s.label}</button>)}
       </div>
     </fieldset>
-    <fieldset>
+    <fieldset class="min-w-0">
       <legend class="text-[0.65rem] uppercase tracking-[0.22em] text-paper/60">3 · Look (optional)</legend>
-      <div class="mt-3 flex flex-wrap gap-2" data-group="look">
+      <div class="phone-row mt-3 flex flex-wrap gap-2" data-group="look">
         {looks.map((l) => <button type="button" class={chip} aria-pressed="false" data-value={l}>{l}</button>)}
       </div>
     </fieldset>
-    <fieldset>
+    <fieldset class="min-w-0">
       <legend class="text-[0.65rem] uppercase tracking-[0.22em] text-paper/60">4 · Finish (optional)</legend>
-      <div class="mt-3 flex flex-wrap gap-2" data-group="finish">
+      <div class="phone-row mt-3 flex flex-wrap gap-2" data-group="finish">
         {finishes.map((f) => <button type="button" class={chip} aria-pressed="false" data-value={f}>{f}</button>)}
       </div>
     </fieldset>
-    <fieldset class="lg:col-span-2">
+    <fieldset class="min-w-0 lg:col-span-2">
       <legend class="text-[0.65rem] uppercase tracking-[0.22em] text-paper/60">5 · Size (optional)</legend>
-      <div class="mt-3 flex flex-wrap gap-2" data-group="size">
+      <div class="phone-row mt-3 flex flex-wrap gap-2" data-group="size">
         {sizes.map((s) => <button type="button" class={chip} aria-pressed="false" data-value={s}>{s}</button>)}
       </div>
     </fieldset>

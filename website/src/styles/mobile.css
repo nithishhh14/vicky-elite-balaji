@@ -1,0 +1,144 @@
+/* Phone layer. Unlayered on purpose: it has to win over utilities. */
+
+.action-bar { display: none; }
+
+@media (max-width: 767px) {
+  /* Action bar: replaces the floating pill, which sat on top of buttons. */
+  .quick-actions { display: none; }
+  .action-bar {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr 1fr;
+    align-items: stretch;
+    padding: 0.4rem 0.5rem calc(0.4rem + env(safe-area-inset-bottom));
+    background: rgba(10, 9, 7, 0.96);
+    border-top: 1px solid rgba(163, 130, 47, 0.4);
+    color: var(--color-paper);
+    transition: translate 0.35s var(--ease-arch);
+  }
+  .action-bar a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    min-height: 3.1rem;
+    font-size: 0.72rem;
+    line-height: 1.1;
+    text-align: center;
+  }
+  .action-bar a:active { color: var(--color-brass); }
+  .action-bar .is-primary {
+    flex-direction: row;
+    gap: 0.45rem;
+    background: linear-gradient(90deg, var(--color-mustard-dark), #7d5815);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  .action-bar .is-primary:active { color: inherit; filter: brightness(1.12); }
+  html.overlay-open .action-bar,
+  html.tray-open .action-bar { translate: 0 110%; }
+  body { padding-bottom: calc(3.9rem + env(safe-area-inset-bottom)); }
+  .drawer-inner { padding-bottom: 6rem; }
+}
+
+@media (max-width: 639px) {
+  /* Labels below ~11px are unreadable at arm's length. */
+  :is(main, footer) :is([class*="text-[0.5"], [class*="text-[0.6rem"], [class*="text-[0.62rem"], [class*="text-[0.65rem"]) {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+  }
+  main section:is(.py-20, .py-24) { padding-block: 3.5rem; }
+
+  /* Compact two-up catalogue. */
+  .phone-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .phone-grid .card-body { padding: 0.75rem; }
+  .phone-grid .card-body h3 { font-size: 1.05rem; line-height: 1.2; }
+  .phone-hide { display: none !important; }
+
+  /* Long grids open on demand (button added by scripts/phone.ts). Links stay
+     in the page; hidden images are never downloaded. */
+  .js-reveal-ready [data-more]:not([data-open]) > :nth-child(n + 13) { display: none; }
+
+  /* Swipe strips: rows that would otherwise stack for several screens. */
+  .phone-swipe {
+    display: flex !important;
+    gap: 0.75rem;
+    overflow-x: auto;
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+    scroll-padding-inline: 1.25rem;
+    scroll-snap-type: x mandatory;
+    background: none;
+    scrollbar-width: none;
+  }
+  .phone-swipe::-webkit-scrollbar { display: none; }
+  .phone-swipe > * { flex: 0 0 72vw; scroll-snap-align: start; }
+  .phone-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+    padding-bottom: 0.25rem;
+    scrollbar-width: none;
+  }
+  .phone-row::-webkit-scrollbar { display: none; }
+  .phone-row > * { flex: none; white-space: nowrap; }
+
+  .footer-cols { grid-template-columns: 1fr 1fr; gap: 2.25rem 1.25rem; }
+  .footer-cols > :is(:first-child, :last-child) { grid-column: 1 / -1; }
+}
+
+/* Creative motion: compositor-only, native scroll timelines, no script.
+   Browsers without them simply show the finished state. */
+@media (max-width: 639px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view(inline)) {
+    /* Slab rack: cards lean like slabs on an A-frame and stand up as they
+       reach the middle. */
+    .slab-rack { perspective: 900px; }
+    /* Timelines sit in their own rules: the minifier otherwise folds them
+       into the animation shorthand, which browsers reject. */
+    .slab-rack > * { animation: slab-lean linear both; }
+    .slab-rack > :nth-child(n) { animation-timeline: view(inline); }
+    @keyframes slab-lean {
+      0% { rotate: y -26deg; scale: 0.9; }
+      35%, 65% { rotate: y 0deg; scale: 1; }
+      100% { rotate: y 26deg; scale: 0.9; }
+    }
+    /* Murals appear course by course, the way a tiler lays them. */
+    /* Named on the strip: each image's own nearest scroller is the strip. */
+    .lay-courses { view-timeline: --lay block; } /* no overflow-hidden ancestor */
+    .lay-courses img {
+      animation: lay-courses steps(5, end) both;
+    }
+    .lay-courses > :nth-child(n) img {
+      animation-timeline: --lay;
+      animation-range: entry 25% entry 100%;
+    }
+    @keyframes lay-courses {
+      from { clip-path: inset(80% 0 0 0); }
+      to { clip-path: inset(0); }
+    }
+  }
+}
+
+/* App-like page changes on phones: the tapped picture becomes the next
+   page's picture (name set by scripts/phone.ts). */
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  [data-vt-hero] { view-transition-name: material; }
+  ::view-transition-group(*) { animation-duration: 0.28s; }
+}
+
+/* Catalogue filter chips */
+.chip {
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-card);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+.chip[aria-pressed="true"] { background: var(--color-charcoal); color: var(--color-paper); border-color: var(--color-charcoal); }

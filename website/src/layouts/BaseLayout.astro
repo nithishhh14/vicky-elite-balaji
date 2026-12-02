@@ -12,6 +12,7 @@ import "@fontsource/cormorant-garamond/500.css";
 import "@fontsource/cormorant-garamond/600.css";
 import "@fontsource/cormorant-garamond/500-italic.css";
 import "../styles/global.css";
+import "../styles/mobile.css";
 
 interface Props {
   title: string;
@@ -38,7 +39,7 @@ const { title, description, enquiryMessage, enquiry = {}, overlayHeader = false,
 <html lang={lang === "ta" ? "ta-IN" : "en-IN"}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <Seo title={title} description={description} path={Astro.url.pathname} lang={lang} alternate={alternate} image={image} />
@@ -52,7 +53,7 @@ const { title, description, enquiryMessage, enquiry = {}, overlayHeader = false,
       <slot />
     </main>
     <SiteFooter />
-    <QuickActions message={enquiryMessage} {...enquiry} />
+    <QuickActions message={enquiryMessage} {...enquiry} lang={lang} />
     <SearchOverlay />
     <script is:inline>
       (function () {
@@ -89,6 +90,7 @@ const { title, description, enquiryMessage, enquiry = {}, overlayHeader = false,
     <script>
       import "../scripts/motion-gsap";
       import "../scripts/shortlist";
+      import "../scripts/phone";
     </script>
   </body>
 </html>

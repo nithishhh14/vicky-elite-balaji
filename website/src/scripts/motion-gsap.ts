@@ -184,7 +184,7 @@ mm.add(
       gsap.fromTo(
         items,
         { y: phone ? 16 : 28, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.7 * speed, stagger: 0.07 * speed, ease: "power2.out", clearProps: "transform", scrollTrigger: { trigger: group, start: "top 88%", once: true } }
+        { y: 0, opacity: 1, duration: 0.7 * speed, stagger: Math.min(0.07, 0.6 / items.length) * speed, ease: "power2.out", clearProps: "transform", scrollTrigger: { trigger: group, start: "top 88%", once: true } }
       );
     });
 

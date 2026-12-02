@@ -174,7 +174,7 @@ const hero = stock.find((m) => m.slug === "black-markino-slab") ?? stock[0];
       {families.map((family) => (
         <div id={`family-${family.label.toLowerCase().replace(/[^a-z]+/g, "-")}`} data-family class="mt-16 scroll-mt-28">
           <p class="border-b border-line pb-3 text-xs uppercase tracking-[0.25em] text-ink-soft">{family.label}</p>
-          <div data-gsap-stagger class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div data-more data-gsap-stagger class="phone-grid mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {family.items.map((p) => (
               <article class="specimen group relative" data-colour={family.label} data-finish={p.data.finish} data-use={p.data.applications.join("|")} data-name={p.data.name.replace(" Granite", "")} data-img={p.data.image} data-thumb={p.data.image.replace(/\.jpg$/, "-720.jpg")} data-href={`/products/${p.id}/`} data-meta={`${p.data.finish} · ${p.data.applications.slice(0, 2).join(" · ")}`}>
                 <div class="absolute right-3 top-3 z-10"><SaveButton product={p} hallName="Granite & Marbles" variant="overlay" /></div>

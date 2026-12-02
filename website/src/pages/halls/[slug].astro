@@ -26,6 +26,18 @@ const products = (await getCollection("products"))
   .sort(byOrder);
 // Buying guides about this hall only (a guide spanning halls belongs to none).
 const guides = (await loadGuides()).filter((g) => g.data.match.halls?.length === 1 && g.data.match.halls[0] === hall.id);
+// Filter chips for the bigger halls.
+const kindOf = (p: (typeof products)[number]) => {
+  const c = p.data.category ?? "";
+  if (/printed/i.test(c)) return "Printed murals";
+  if (/^ceramic/i.test(c)) return "Ceramic";
+  if (/600 x 1200/.test(c)) return "Glossy 600 × 1200";
+  if (/marble slab/i.test(c)) return "Marble";
+  if (/granite slab/i.test(c)) return "Granite";
+  if (/sandstone/i.test(c)) return "Sandstone";
+  return hall.id === "tiles" ? "Collections" : c;
+};
+const kinds = products.length > 12 ? [...new Set(products.map(kindOf))] : [];
 const services = (await getCollection("services"))
   .filter((s) => s.data.hallId === hall.id)
   .sort(byOrder);
@@ -163,7 +175,7 @@ const breadcrumbJsonLd = {
           {applications.map((app) => <li>{app}</li>)}
         </ul>
         <p class="mt-5 text-sm font-medium text-ink">{enquiryNote}</p>
-        <div class="mt-4 flex flex-col gap-2">
+        <div class="mt-4 flex flex-col gap-2 max-md:hidden">
           <a
             href={waLink(productEnquiryMessage(name))}
             target="_blank"
@@ -196,7 +208,7 @@ const breadcrumbJsonLd = {
     <section class="border-t border-line/60 bg-card">
       <div class="mx-auto max-w-6xl px-5 py-10">
         <p class="text-xs uppercase tracking-[0.25em] text-mustard-dark">Explore by colour</p>
-        <div class="mt-4 flex flex-wrap gap-3">
+        <div class="phone-row mt-4 flex flex-wrap gap-3">
           {hallColours.map((colour) => (
             <a
               href={`/search/?material=${encodeURIComponent(name)}&colour=${encodeURIComponent(colour)}`}
@@ -214,7 +226,7 @@ const breadcrumbJsonLd = {
   {guides.length > 0 && (
     <nav aria-label={`${name} guides`} class="mx-auto max-w-6xl px-5 pt-12">
       <p class="text-xs uppercase tracking-[0.3em] text-mustard-dark">Guides</p>
-      <ul class="mt-4 flex flex-wrap gap-2">
+      <ul class="phone-row mt-4 flex flex-wrap gap-2">
         {guides.map((g) => <li><a href={`/${g.id}/`} class="inline-flex min-h-11 items-center border border-line bg-card px-4 text-sm text-ink hover:border-brass">{g.data.h1}</a></li>)}
       </ul>
     </nav>
@@ -223,9 +235,15 @@ const breadcrumbJsonLd = {
   <section class="mx-auto max-w-6xl px-5 py-16">
     <p class="text-xs uppercase tracking-[0.3em] text-mustard-dark">Catalogue</p>
     <h2 class="mt-2 text-3xl">{hall.id === "tiles" ? "Tile catalogue" : `${name} range`}</h2>
-    <div data-gsap-stagger class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+    {kinds.length > 1 && (
+      <div data-chips="catalogue" role="group" aria-label="Filter the catalogue" class="phone-row mt-6 flex flex-wrap gap-2">
+        <button type="button" class="chip" value="" aria-pressed="true">All {products.length}</button>
+        {kinds.map((k) => <button type="button" class="chip" value={k} aria-pressed="false">{k}</button>)}
+      </div>
+    )}
+    <div id="catalogue" data-more data-gsap-stagger class="phone-grid mt-6 grid gap-8 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3">
       {products.map((p) => (
-        <article data-gsap-spotlight class="eb-card group relative overflow-hidden rounded-sm border border-line bg-card shadow-card">
+        <article data-kind={kindOf(p)} data-gsap-spotlight class="eb-card group relative overflow-hidden rounded-sm border border-line bg-card shadow-card">
           <div class="absolute right-2 top-2 z-10"><SaveButton product={p} hallName={name} variant="overlay" /></div>
           <a href={`/products/${p.id}/`} class="relative block" aria-label={`View details for ${p.data.name}`}>
             <div class="aspect-[4/3] overflow-hidden">
@@ -237,16 +255,16 @@ const breadcrumbJsonLd = {
               </span>
             )}
           </a>
-          <div class="p-5">
-            <p class="text-xs uppercase tracking-[0.15em] text-mustard-dark">{p.data.brand ?? p.data.category}</p>
+          <div class="card-body p-5">
+            <p class="phone-hide text-xs uppercase tracking-[0.15em] text-mustard-dark">{p.data.brand ?? p.data.category}</p>
             <h3 class="mt-1 text-lg">
               <a href={`/products/${p.id}/`} class="hover:text-mustard-dark transition-colors">{p.data.name}</a>
             </h3>
             <p class="mt-2 text-sm text-ink-soft">{[p.data.size, p.data.finish].filter(Boolean).join(" · ")}</p>
-            {p.data.kind === "material" && <p class="mt-1 text-sm text-ink-soft">{p.data.applications.join(", ")}</p>}
-            {p.data.note && <p class="mt-2 line-clamp-2 text-sm text-ink-soft">{p.data.note}</p>}
+            {p.data.kind === "material" && <p class="phone-hide mt-1 text-sm text-ink-soft">{p.data.applications.join(", ")}</p>}
+            {p.data.note && <p class="phone-hide mt-2 line-clamp-2 text-sm text-ink-soft">{p.data.note}</p>}
             <div class="mt-4 flex flex-wrap gap-x-4 gap-y-1">
-              <a href={`/products/${p.id}/`} class="inline-block text-sm font-semibold uppercase tracking-wide text-ink hover:text-mustard-dark">
+              <a href={`/products/${p.id}/`} class="phone-hide inline-block text-sm font-semibold uppercase tracking-wide text-ink hover:text-mustard-dark">
                 View details &rarr;
               </a>
               <a
@@ -261,12 +279,12 @@ const breadcrumbJsonLd = {
               <a
                 href={emailQuoteLink(p.data.name)}
                 aria-label={`Request an email quote for ${p.data.name}`}
-                class="inline-block text-sm font-semibold uppercase tracking-wide text-ink-soft hover:text-mustard-dark"
+                class="phone-hide inline-block text-sm font-semibold uppercase tracking-wide text-ink-soft hover:text-mustard-dark"
               >
                 Email quote &rarr;
               </a>
             </div>
-            {p.data.sourceCatalogue && <p class="mt-3 text-[0.7rem] uppercase tracking-wide text-ink-soft/60">{p.data.sourceCatalogue}</p>}
+            {p.data.sourceCatalogue && <p class="phone-hide mt-3 text-[0.7rem] uppercase tracking-wide text-ink-soft/60">{p.data.sourceCatalogue}</p>}
           </div>
         </article>
       ))}

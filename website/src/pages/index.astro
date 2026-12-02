@@ -42,6 +42,8 @@ const specimens = products
   .filter((p) => p.data.hallId === "granite-marbles" && /granite|sandstone/i.test(p.data.category ?? ""))
   .sort(byOrder);
 
+const murals = products.filter((p) => p.id.startsWith("printed-tile-"));
+
 const craft = mediaIn("stonecraft", "work");
 
 // "What could I use here?": each room lists material categories we actually
@@ -66,7 +68,7 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
   alternate="/ta/"
 >
   <!-- 01 — Cinematic hero: black → gold line → showroom concept settles in → type. -->
-  <section data-hero-intro class="relative isolate flex min-h-[92svh] items-center overflow-hidden bg-charcoal-deep pb-16 pt-36 text-paper lg:min-h-[max(92svh,780px)] lg:pt-44">
+  <section data-hero-intro class="relative isolate flex min-h-[82svh] items-end overflow-hidden bg-charcoal-deep pb-16 md:min-h-[92svh] md:items-center pt-36 text-paper lg:min-h-[max(92svh,780px)] lg:pt-44">
     <!-- Image layer: resolves from the dark field, then drifts very slowly.
          data-depth adds a few px of pointer parallax on fine pointers. -->
     <div data-depth="14" data-hero-depth class="absolute inset-y-0 right-0 w-full overflow-hidden lg:w-[68%]">
@@ -114,7 +116,7 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
         </div>
         <!-- One primary, one secondary. "Talk to our team" and "Request a
              quote" were the same action twice; a third choice slows the first. -->
-        <a href={waLink("Hi Elite Balaji, I'd like to talk to your team about a project.")} target="_blank" rel="noopener" class="link-gold inline-flex min-h-12 items-center px-5 py-3.5 text-xs uppercase tracking-[0.2em] text-paper/85">WhatsApp us</a>
+        <a href={waLink("Hi Elite Balaji, I'd like to talk to your team about a project.")} target="_blank" rel="noopener" class="link-gold inline-flex min-h-12 items-center px-5 py-3.5 text-xs uppercase tracking-[0.2em] text-paper/85 max-md:hidden">WhatsApp us</a>
       </div>
     </div>
 
@@ -144,7 +146,7 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
             <span class="world-rule block h-px w-8 bg-brass" aria-hidden="true"></span>
             <h3 class="material-name mt-3 font-display text-2xl leading-tight text-paper sm:text-3xl xl:w-[10rem]">{w.label}</h3>
             <p class="material-meta mt-1 flex items-center justify-between gap-2 text-[0.6rem] uppercase tracking-[0.18em] text-paper/80">
-              <span class="truncate">{w.descriptor}</span>
+              <span class="sm:truncate">{w.descriptor}</span>
               <span aria-hidden="true" class="arrow text-brass">&rarr;</span>
             </p>
           </div>
@@ -187,7 +189,7 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
       </div>
       <a href="/granite/" class="inline-flex min-h-11 items-center text-xs uppercase tracking-[0.2em] underline decoration-brass underline-offset-8 hover:text-mustard-dark">All granite &rarr;</a>
     </div>
-    <ul class="no-scrollbar mx-auto mt-10 flex max-w-[96rem] snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 lg:px-8" aria-label="Granite specimens">
+    <ul class="slab-rack no-scrollbar mx-auto mt-10 flex max-w-[96rem] scroll-px-5 snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 lg:px-8" aria-label="Granite specimens">
       {specimens.map((p) => (
         <li data-velocity class="relative w-[68vw] max-w-[18rem] flex-shrink-0 snap-start">
           <div class="absolute right-2 top-2 z-10"><SaveButton product={p} hallName="Granite & Marbles" variant="overlay" /></div>
@@ -207,6 +209,25 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
   <!-- 03b — the slab under a light the visitor controls -->
   <StoneViewer />
 
+  <!-- Phones: printed murals, the page Google visitors click most. -->
+  <section class="bg-paper py-20 sm:hidden">
+    <div class="px-5">
+      <p class="text-xs uppercase tracking-[0.2em] text-mustard-dark">Printed tile murals · our work</p>
+      <h2 class="mt-3 font-display text-4xl">Your picture, laid in tile.</h2>
+      <p class="mt-3 text-ink-soft">For pooja rooms, entrances and living walls. Made to your wall size, delivered across India.</p>
+      <div class="phone-swipe lay-courses mt-6">
+        {murals.map((m) => (
+          <a href={`/products/${m.id}/`} class="block">
+            <img src={m.data.image} srcset={thumb(m.data.image)} alt={m.data.imageAlt} class="aspect-[4/5] w-full object-cover" loading="lazy" />
+            <span class="mt-2 block font-display text-xl first-letter:uppercase">{m.data.name.replace("Printed tile mural, ", "")}</span>
+          </a>
+        ))}
+      </div>
+      <a href={waLink("Hi Elite Balaji, I'd like a printed tile mural. I'll send my picture and wall size:")} target="_blank" rel="noopener" class="mt-6 flex min-h-12 items-center justify-center bg-gradient-to-r from-brass to-mustard-dark px-6 text-paper">Send your picture on WhatsApp</a>
+      <a href="/custom-printed-tiles-coimbatore/" class="mt-2 flex min-h-12 items-center justify-center text-mustard-dark">How printed tiles work &rarr;</a>
+    </div>
+  </section>
+
   <!-- 05 — Custom stonecraft -->
   <section class="bg-charcoal-deep py-20 text-paper">
     <div class="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:px-8">
@@ -215,7 +236,7 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
         <h2 class="mt-4 font-display text-4xl sm:text-5xl">Bring a pattern, drawing or idea.</h2>
         <p class="mt-3 font-display text-2xl text-paper/80">We help translate it into stone.</p>
         <p class="mt-6 max-w-md text-paper/70 leading-relaxed">Engraved name plates and welcome signs, tulsi madams and pooja units, granite tables and benches. Every piece shown here is our own work, delivered across India.</p>
-        <a href="/custom/#tile-printing" class="group mt-6 flex max-w-md items-center gap-4 border border-paper/15 p-3 hover:border-brass">
+        <a href="/custom/#tile-printing" class="group mt-6 flex max-w-md items-center gap-4 border border-paper/15 p-3 hover:border-brass max-sm:hidden">
           <img src="/media/client/display/printed-tile-balaji-720.jpg" alt="" class="h-16 w-24 flex-shrink-0 object-cover" loading="lazy" />
           <span><span class="block font-display text-xl group-hover:text-brass">Custom tile printing</span><span class="text-[0.6rem] uppercase tracking-[0.16em] text-paper/55">Your image printed on tile · our work</span></span>
         </a>
@@ -241,7 +262,7 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
     <div class="mx-auto max-w-7xl px-5 lg:px-8">
       <div class="flex items-center gap-4"><span data-gsap-line class="block h-px w-12 bg-brass" aria-hidden="true"></span><p class="text-xs uppercase tracking-[0.3em] text-mustard-dark">Applications</p></div>
       <h2 class="mt-4 font-display text-4xl sm:text-5xl">Start from the room</h2>
-      <div data-gsap-stagger class="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-3">
+      <div data-gsap-stagger class="phone-swipe slab-rack mt-10 grid grid-cols-2 gap-4 lg:grid-cols-3">
         {applications.map((a) => (
           <a href={a.href} class="group relative block aspect-[4/5] overflow-hidden bg-charcoal-deep sm:aspect-[4/3]">
             <img src={a.image} srcset={thumb(a.image)} alt="" class="eb-img absolute inset-0 h-full w-full object-cover" loading="lazy" />
@@ -253,7 +274,7 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
               <div class="app-reveal">
                 <div>
                   <p class="mt-2 text-[0.55rem] uppercase tracking-[0.2em] text-brass">What you could use</p>
-                  <ul class="mt-1.5 hidden flex-wrap gap-1.5 sm:flex">
+                  <ul class="mt-1.5 flex flex-wrap gap-1.5">
                     {a.materials.map((m) => <li class="border border-paper/25 px-2 py-0.5 text-[0.6rem] uppercase tracking-[0.1em] text-paper/85">{m}</li>)}
                   </ul>
                   <p class="mt-3 flex items-center gap-2 text-[0.6rem] uppercase tracking-[0.2em] text-paper">Explore materials <span class="arrow text-brass" aria-hidden="true">&rarr;</span></p>
@@ -275,7 +296,7 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
         <div class="flex items-center gap-4">
           <span data-gsap-line class="block h-px w-12 bg-brass" aria-hidden="true"></span>
           <p class="text-xs uppercase tracking-[0.3em] text-brass">Free site measurement</p>
-          <span class="border border-brass/60 px-2 py-0.5 text-[0.55rem] uppercase tracking-[0.18em] text-brass">No charge</span>
+          <span class="whitespace-nowrap border border-brass/60 px-2 py-0.5 text-[0.55rem] uppercase tracking-[0.18em] text-brass">No charge</span>
         </div>
         <h2 class="mt-5 max-w-xl font-display text-4xl leading-tight sm:text-6xl">We bring the tape.<br /><span class="gold-engraved">You keep the estimate.</span></h2>
         <p class="mt-6 max-w-lg text-paper/75 leading-relaxed">
@@ -300,7 +321,7 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
           <a href="/halls/laying-works/" class="inline-flex min-h-12 items-center border border-paper/35 px-7 text-xs uppercase tracking-[0.2em] hover:border-brass">See how we lay</a>
         </div>
       </div>
-      <ul data-gsap-stagger class="grid gap-px bg-paper/10 sm:grid-cols-2">
+      <ul data-gsap-stagger class="phone-swipe grid gap-px bg-paper/10 sm:grid-cols-2">
         {[
           { t: "Room by room", d: "Exact square feet for every space, not a rounded guess." },
           { t: "Full material list", d: "Tile or stone, adhesive, grout and skirting, with wastage allowed for." },

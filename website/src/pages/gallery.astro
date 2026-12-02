@@ -127,7 +127,7 @@ const groups = [
         </div>
       </div>
 
-      <div id="gallery-grid" class="mt-8 columns-2 gap-3 md:columns-3 lg:columns-4">
+      <div id="gallery-grid" data-more class="mt-8 columns-2 gap-3 md:columns-3 lg:columns-4">
         {tiles.map((t) => {
           const Tag = t.href ? "a" : "figure";
           return (
@@ -167,6 +167,7 @@ const groups = [
       buttons.forEach(function (btn) {
         btn.addEventListener("click", function () {
           var f = btn.getAttribute("data-filter");
+          grid.dispatchEvent(new Event("grid:open"));
           buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
           function apply() {
             items.forEach(function (el) {

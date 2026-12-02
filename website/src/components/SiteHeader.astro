@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import { thumb } from "../lib/thumb";
 import { business } from "../lib/business";
 import { materialWorlds, alsoStockedHallIds } from "../lib/material-worlds";
 import { loadGuides } from "../lib/guides";
@@ -64,6 +65,14 @@ const previews = [
   { href: "/granite/", label: "Granite", note: "From our slab yard", image: "/media/client/granite/black-galaxy-closeup-720.jpg" },
   { href: "/marble/", label: "Marble", note: "Slabs & marble-look", image: "/media/client/marble/white-slab-veined-720.jpg" },
   { href: "/custom/", label: "Stonecraft", note: "Our custom work", image: "/media/client/stonecraft/engraved-rose-granite-720.jpg" },
+];
+const tiles = [
+  { href: "/granite/", label: "Granite", image: "/media/client/granite/black-galaxy-closeup-720.jpg" },
+  { href: "/marble/", label: "Marble", image: "/media/client/marble/white-slab-veined-720.jpg" },
+  { href: "/halls/tiles/", label: "Tiles", image: "/media/tiles/athangudi-series/lifestyle-bottle-green.jpg" },
+  { href: "/custom/#tile-printing", label: "Printed murals", image: "/media/client/display/printed-tile-balaji-720.jpg" },
+  { href: "/halls/sanitaryware/", label: "Basins & sinks", image: "/media/tiles/mozzato-endless/azzuro-room.jpg" },
+  { href: "/custom/", label: "Stonecraft", image: "/media/client/stonecraft/engraved-rose-granite-720.jpg" },
 ];
 ---
 
@@ -271,15 +280,27 @@ const previews = [
        hamburger everywhere); full-height on phones. -->
   <nav id="site-menu" aria-label="Site menu" hidden data-state="closed" class="drawer">
     <div class="drawer-inner mx-auto grid max-w-7xl gap-8 px-5 py-8 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
+      <!-- Phones: pictures first. Products had no entry in the first screen. -->
+      <ul class="grid grid-cols-3 gap-2 sm:hidden">
+        {tiles.map((t) => (
+          <li class="drawer-item">
+            <a href={t.href} class="relative block aspect-square overflow-hidden bg-charcoal">
+              <img src={t.image} srcset={thumb(t.image)} alt="" class="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+              <span class="absolute inset-0 bg-gradient-to-t from-charcoal-deep via-charcoal-deep/20 to-transparent"></span>
+              <span class="absolute inset-x-2 bottom-1.5 font-display text-lg leading-tight text-paper">{t.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
       <ul class="flex flex-col gap-1">
         {primary.filter((p) => !p.dropdown).map((item) => (
-          <li class="drawer-item"><a href={item.href} class="drawer-link font-display text-3xl text-paper lg:text-2xl">{item.label}</a></li>
+          <li class="drawer-item"><a href={item.href} class="drawer-link font-display text-2xl text-paper sm:text-3xl lg:text-2xl">{item.label}</a></li>
         ))}
         <li class="drawer-item mt-3"><a href="/contact/#measure" class="drawer-link text-sm uppercase tracking-[0.16em] text-brass">Free site measurement</a></li>
-        <li class="drawer-item"><a href="/granite/" class="drawer-link text-sm uppercase tracking-[0.16em] text-brass">Granite</a></li>
-        <li class="drawer-item"><a href="/marble/" class="drawer-link text-sm uppercase tracking-[0.16em] text-brass">Marble</a></li>
-        <li class="drawer-item"><a href="/custom/" class="drawer-link text-sm uppercase tracking-[0.16em] text-brass">Custom Stonecraft</a></li>
-        <li class="drawer-item"><a href="/custom/#tile-printing" class="drawer-link text-sm uppercase tracking-[0.16em] text-brass">Custom tile printing</a></li>
+        <li class="drawer-item max-sm:hidden"><a href="/granite/" class="drawer-link text-sm uppercase tracking-[0.16em] text-brass">Granite</a></li>
+        <li class="drawer-item max-sm:hidden"><a href="/marble/" class="drawer-link text-sm uppercase tracking-[0.16em] text-brass">Marble</a></li>
+        <li class="drawer-item max-sm:hidden"><a href="/custom/" class="drawer-link text-sm uppercase tracking-[0.16em] text-brass">Custom Stonecraft</a></li>
+        <li class="drawer-item max-sm:hidden"><a href="/custom/#tile-printing" class="drawer-link text-sm uppercase tracking-[0.16em] text-brass">Custom tile printing</a></li>
         <li class="drawer-item"><a href="/search/" class="drawer-link text-sm uppercase tracking-[0.16em] text-paper/85">Full catalogue</a></li>
         <li class="drawer-item"><a href={langSwitch.href} hreflang={langSwitch.hreflang} lang={langSwitch.textLang} class="drawer-link text-base text-paper/85">{langSwitch.label}</a></li>
         <li class="drawer-item"><a href="/shortlist/" class="drawer-link text-sm uppercase tracking-[0.16em] text-paper/85">My Materials <span data-shortlist-count hidden class="ml-1 rounded-full bg-brass px-1.5 text-[0.6rem] text-charcoal-deep">0</span></a></li>

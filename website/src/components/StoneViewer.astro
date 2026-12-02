@@ -57,7 +57,8 @@ const poster = bySlug(first.slug).thumb;
     </p>
 
     <div class="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_16rem]">
-      <div class="relative overflow-hidden bg-charcoal">
+      <!-- The frame holds the shape: the poster is removed once the slab is live. -->
+      <div class="relative aspect-[4/5] overflow-hidden bg-charcoal sm:aspect-video">
         <!-- Poster: what everyone sees first, and all that reduced-motion
              visitors ever see. Same slab, so nothing changes under them. -->
         <img
@@ -66,7 +67,7 @@ const poster = bySlug(first.slug).thumb;
           alt={`${first.name} granite, close up`}
           width="1280"
           height="720"
-          class="aspect-video w-full object-cover"
+          class="h-full w-full object-cover"
           loading="lazy"
         />
         <canvas
@@ -74,7 +75,7 @@ const poster = bySlug(first.slug).thumb;
           tabindex="0"
           role="img"
           aria-label="Interactive view of the slab. Use the arrow keys to move the light."
-          class="absolute inset-0 h-full w-full cursor-grab touch-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-brass active:cursor-grabbing"
+          class="absolute inset-0 h-full w-full cursor-grab touch-pan-y focus-visible:outline focus-visible:outline-2 focus-visible:outline-brass active:cursor-grabbing"
         ></canvas>
         <span
           data-stone-hint
@@ -83,6 +84,14 @@ const poster = bySlug(first.slug).thumb;
         >
           Drag to move the light
         </span>
+        <button
+          type="button"
+          data-stone-tilt
+          hidden
+          class="absolute right-3 top-3 min-h-11 border border-brass/70 bg-charcoal-deep/85 px-4 text-sm text-paper"
+        >
+          Use phone tilt
+        </button>
       </div>
 
       <div>

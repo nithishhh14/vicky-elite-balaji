@@ -80,7 +80,7 @@ async function start(
   const camera = new THREE.PerspectiveCamera(32, 16 / 9, 0.1, 100);
   // Framed so the slab fills the canvas: at fov 32 the visible height is
   // 2*d*tan(16°), so d ≈ height/0.573. A hair further back for a margin.
-  camera.position.set(0, 0.12, 3.35);
+  camera.position.set(0, 0.12, 2.95);
   camera.lookAt(0, 0, 0);
 
   // A gallery, not a showroom: one hard key light the visitor owns, and just
@@ -108,6 +108,7 @@ async function start(
   // question a stone buyer is asking is "how does it catch the light", so the
   // light is what their finger should hold.
   let dragging = false;
+  let visible = true;
   let needsRender = true;
   const setLightFromPointer = (clientX: number, clientY: number) => {
     const r = canvas.getBoundingClientRect();
@@ -162,10 +163,45 @@ async function start(
     });
   });
 
+  // ── tilt: the phone is the sample in your hand ─────────────────────────
+  // Android reports tilt straight away; iPhones need a tap to allow it.
+  const tiltBtn = root.querySelector<HTMLButtonElement>("[data-stone-tilt]");
+  type Asks = { requestPermission?: () => Promise<string> };
+  const listen = () => {
+    let base: { b: number; g: number } | null = null;
+    window.addEventListener("deviceorientation", (e) => {
+      if (e.beta === null || e.gamma === null || !visible || dragging) return;
+      if (!base) {
+        base = { b: e.beta, g: e.gamma };
+        if (hint) hint.textContent = "Tilt your phone to move the light";
+      }
+      const x = Math.max(-1, Math.min(1, (e.gamma - base.g) / 25));
+      const y = Math.max(-1, Math.min(1, (base.b - e.beta) / 25));
+      key.position.set(x * 2.6, LIGHT_HEIGHT * (0.35 + y * 0.5), 2.2 + Math.abs(x) * 0.4);
+      needsRender = true;
+    });
+  };
+  if ("DeviceOrientationEvent" in window && window.matchMedia("(pointer: coarse)").matches) {
+    const ask = (window.DeviceOrientationEvent as unknown as Asks).requestPermission;
+    if (typeof ask === "function" && tiltBtn) {
+      tiltBtn.hidden = false;
+      tiltBtn.addEventListener("click", async () => {
+        try {
+          if ((await ask.call(window.DeviceOrientationEvent)) === "granted") listen();
+        } catch {
+          // refused: dragging still works
+        }
+        tiltBtn.hidden = true;
+      });
+    } else {
+      listen();
+    }
+  }
+
   // ── sizing and the render loop ─────────────────────────────────────────
   const resize = () => {
     const w = canvas.clientWidth || root.clientWidth;
-    const h = Math.round(w * (9 / 16));
+    const h = canvas.clientHeight || Math.round(w * (9 / 16));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
@@ -176,7 +212,6 @@ async function start(
   ro.observe(root);
 
   // Render on demand. A slab sitting still costs nothing; only movement does.
-  let visible = true;
   const vis = new IntersectionObserver((es) => es.forEach((e) => (visible = e.isIntersecting)));
   vis.observe(root);
 
