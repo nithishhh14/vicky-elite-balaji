@@ -14,7 +14,7 @@ import { imageDims } from "../lib/image-dims";
 type Tile = { src: string; alt: string; title: string; label: string; tone: "real" | "idea"; groups: string[]; href?: string };
 
 const tiles: Tile[] = [];
-const order: Record<string, number> = { work: 0, stock: 1, supply: 2, idea: 3 };
+const order: Record<string, number> = { work: 0, stock: 1, display: 2, supply: 3, idea: 4 };
 [...mediaLibrary]
   .sort((a, b) => order[a.provenance] - order[b.provenance])
   .forEach((m) => {
@@ -72,7 +72,7 @@ for (const p of products) {
   { src: "/media/concepts/staircase-960.jpg", alt: "Concept: staircase in polished dark granite", title: "Staircase concept", groups: ["spaces", "granite"] },
   { src: "/media/concepts/facade-960.jpg", alt: "Concept: villa entrance with granite cladding and stone driveway", title: "Facade concept", groups: ["spaces"] },
 ].forEach((r) => tiles.push({ ...r, label: "Application concept", tone: "idea" }));
-// Custom tile printing concepts (no finished-job photos yet).
+// Custom tile printing concepts (real samples come from media-library).
 [
   { slug: "pooja-mural", alt: "Concept: pooja room mural of printed tiles with a golden lotus", title: "Printed tile mural", groups: ["tiles", "spaces", "stonecraft"] },
   { slug: "kitchen-backsplash", alt: "Concept: printed tile kitchen backsplash of misty tea hills", title: "Printed tile backsplash", groups: ["tiles", "kitchen", "spaces"] },

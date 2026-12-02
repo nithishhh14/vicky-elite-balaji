@@ -110,7 +110,7 @@ const breadcrumbJsonLd = {
     <div data-depth class="relative flex h-[50vh] min-h-[340px] items-center justify-center overflow-hidden rounded-sm bg-card">
       {imageBadge(image) && (
         <span class="absolute bottom-3 left-3 z-10 bg-charcoal-deep/80 px-3 py-1.5 text-[0.6rem] uppercase tracking-[0.18em] text-paper backdrop-blur">
-          {imageBadge(image)}, not our stock
+          {imageBadge(image)}{imageBadge(image) !== "Display sample" && ", not our stock"}
         </span>
       )}
       <img

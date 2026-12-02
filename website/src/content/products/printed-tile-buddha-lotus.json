@@ -1,0 +1,15 @@
+{
+  "kind": "tile",
+  "hallId": "tiles",
+  "name": "Printed tile mural, white Buddha with lotus",
+  "category": "Custom printed tile mural",
+  "finish": "Printed picture, as shown",
+  "order": 0.592,
+  "applications": [
+    "Living & meditation room feature walls",
+    "Entrance walls"
+  ],
+  "image": "/media/client/display/printed-tile-buddha-lotus.jpg",
+  "imageAlt": "Printed tile mural of a white-robed seated Buddha holding a pink lotus, with sparkling outlines",
+  "note": "Photo of a display sample. Printed to order: send us your wall size and we'll confirm the tile, size and finish, or print a picture of your own."
+}

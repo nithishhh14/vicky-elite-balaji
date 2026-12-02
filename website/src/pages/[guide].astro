@@ -150,7 +150,7 @@ const breadcrumbJsonLd = {
             <h2 class="mt-3 font-display text-4xl sm:text-5xl">What we have for this</h2>
           </div>
           {matches.length > shown.length && (
-            <a href="/search/" class="btn-arrow inline-flex min-h-11 items-center gap-2 text-xs uppercase tracking-[0.18em] text-mustard-dark hover:text-ink">
+            <a href={byHall.length === 1 ? `/halls/${byHall[0].id}/` : "/search/"} class="btn-arrow inline-flex min-h-11 items-center gap-2 text-xs uppercase tracking-[0.18em] text-mustard-dark hover:text-ink">
               See all {matches.length}
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>

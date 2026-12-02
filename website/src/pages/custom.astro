@@ -63,8 +63,8 @@ const hero = bySlug("tulsi-madam-engraved-black");
     </div>
   </section>
 
-  <!-- Custom tile printing. Visuals are generated concepts (Runway,
-       2026-09-15), always labelled, until the client has finished-job photos. -->
+  <!-- Custom tile printing. Real display samples lead; the generated concepts
+       (Runway, 2026-09-15) follow and stay labelled. -->
   <section id="tile-printing" class="scroll-mt-24 bg-paper py-20">
     <div class="mx-auto max-w-7xl px-5 lg:px-8">
       <div class="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
@@ -87,7 +87,23 @@ const hero = bySlug("tulsi-madam-engraved-black");
         </figure>
       </div>
 
-      <ul data-gsap-stagger class="mt-6 grid gap-4 md:grid-cols-3">
+      <h3 class="mt-14 font-display text-3xl">Printed tile murals</h3>
+      <ul data-gsap-stagger class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {mediaIn("printed-tiles", "display").map((m) => (
+          <li>
+            <a href={`/products/${m.productId}/`} class="group block border border-line bg-card">
+              <div class="relative overflow-hidden">
+                <img src={m.thumb} alt={m.alt} width={m.width} height={m.height} class="eb-img aspect-[3/4] w-full object-cover object-top" loading="lazy" />
+                <span class="absolute bottom-3 left-3 bg-charcoal-deep/75 px-3 py-1.5 text-[0.55rem] uppercase tracking-[0.18em] text-paper">{provenanceLabel.display}</span>
+              </div>
+              <span class="block p-4 font-display text-xl leading-tight group-hover:text-mustard-dark">{m.title}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <h3 class="mt-14 font-display text-3xl">Ideas for your wall</h3>
+      <ul data-gsap-stagger class="mt-5 grid gap-4 md:grid-cols-3">
         {[
           { slug: "kitchen-backsplash", alt: "Concept: kitchen backsplash of printed tiles showing misty tea hills", caption: "Kitchen backsplash" },
           { slug: "entrance-feature-wall", alt: "Concept: entrance feature wall of printed tiles with a peacock among foliage", caption: "Entrance feature wall" },
@@ -133,7 +149,7 @@ const hero = bySlug("tulsi-madam-engraved-black");
           </ol>
         </div>
       </div>
-      <p class="mt-8 text-xs text-ink-soft/80">Images on this section are concept visuals showing the kind of work possible, not photographs of completed jobs.</p>
+      <p class="mt-8 text-xs text-ink-soft/80">“Display sample” images are photographs of real printed pieces. “Concept visual” images show ideas, not completed jobs.</p>
     </div>
   </section>
 

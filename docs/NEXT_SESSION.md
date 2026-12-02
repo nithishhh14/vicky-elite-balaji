@@ -67,6 +67,15 @@ Commit `2a39162`, preflight 24/24, checked at phone and desktop widths.
   The Google Maps share link of the listing, so Directions opens the listing
   instead of an address search.
 
+### Printed tile murals (2026-12-02)
+Three murals (Balaji, two Buddhas) are Tiles products and lead /custom/; the
+granite water feature is in the gallery. All labelled "Display sample"
+(provenance "display") until the owner confirms whose work they are. Images
+are cropped/straightened only (OpenCV; Pillow is blocked by Windows
+Application Control here). Reflections remain in the art: ask for reshoots.
+If any are ours, switch to provenance "work". Also fixed: landing-page
+"See all" dead end, "Series in stock" heading over catalogue items.
+
 ### Dashboard removed; enquiry made one-tap (LIVE 2026-10-25, night)
 - Streamlit dashboard and its chat router/stubs deleted (owner never used
   it). SEO schedule + scraper unaffected. SEO proposals still land in

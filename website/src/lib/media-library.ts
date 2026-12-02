@@ -7,7 +7,9 @@
 
 // "supply" = a supplier's lot photo the client shared (real material, not
 // necessarily in our yard today).
-export type Provenance = "stock" | "work" | "idea" | "supply";
+// "display" = a sample photographed on display. Shows what the piece looks
+// like; does not claim Elite Balaji made it.
+export type Provenance = "stock" | "work" | "idea" | "supply" | "display";
 export interface MediaItem {
   slug: string;
   title: string;
@@ -26,9 +28,14 @@ export const provenanceLabel: Record<Provenance, string> = {
   work: "Our work",
   idea: "Application idea",
   supply: "Supplier lot photo",
+  display: "Display sample",
 };
 
 export const mediaLibrary: MediaItem[] = [
+  {"slug": "printed-tile-balaji", "title": "Printed tile mural, Lord Balaji", "alt": "Printed tile mural of Lord Balaji (Venkateswara) with flower garlands under a white and gold temple arch", "src": "/media/client/display/printed-tile-balaji.jpg", "thumb": "/media/client/display/printed-tile-balaji-720.jpg", "width": 840, "height": 1210, "provenance": "display", "categories": ["tiles", "printed-tiles"], "productId": "printed-tile-balaji"},
+  {"slug": "printed-tile-buddha-gold", "title": "Printed tile mural, golden Buddha", "alt": "Printed tile mural of a seated golden Buddha holding a lotus, with sparkling outlines", "src": "/media/client/display/printed-tile-buddha-gold.jpg", "thumb": "/media/client/display/printed-tile-buddha-gold-720.jpg", "width": 960, "height": 1216, "provenance": "display", "categories": ["tiles", "printed-tiles"], "productId": "printed-tile-buddha-gold"},
+  {"slug": "printed-tile-buddha-lotus", "title": "Printed tile mural, white Buddha with lotus", "alt": "Printed tile mural of a white-robed seated Buddha holding a pink lotus, with sparkling outlines", "src": "/media/client/display/printed-tile-buddha-lotus.jpg", "thumb": "/media/client/display/printed-tile-buddha-lotus-720.jpg", "width": 790, "height": 1180, "provenance": "display", "categories": ["tiles", "printed-tiles"], "productId": "printed-tile-buddha-lotus"},
+  {"slug": "granite-water-feature", "title": "Granite water feature", "alt": "Black granite water wall with a textured stone face, lights and a basin below", "src": "/media/client/display/granite-water-feature.jpg", "thumb": "/media/client/display/granite-water-feature-720.jpg", "width": 600, "height": 972, "provenance": "display", "categories": ["stonecraft"]},
   {"slug": "black-galaxy-slabs", "title": "Black Galaxy", "alt": "Polished black granite slabs with gold flecks in our yard", "src": "/media/client/granite/black-galaxy-slabs.jpg", "thumb": "/media/client/granite/black-galaxy-slabs-720.jpg", "width": 500, "height": 500, "provenance": "stock", "categories": ["granite"], "productId": "granite-black-galaxy"},
   {"slug": "black-galaxy-closeup", "title": "Black Galaxy, close-up", "alt": "Black granite with fine gold and copper flecks", "src": "/media/client/granite/black-galaxy-closeup.jpg", "thumb": "/media/client/granite/black-galaxy-closeup-720.jpg", "width": 600, "height": 800, "provenance": "stock", "categories": ["granite"], "productId": "granite-black-galaxy"},
   {"slug": "black-galaxy-macro", "title": "Black Galaxy, macro", "alt": "Black granite with bronze crystal flecks, macro view", "src": "/media/client/granite/black-galaxy-macro.jpg", "thumb": "/media/client/granite/black-galaxy-macro-720.jpg", "width": 682, "height": 682, "provenance": "stock", "categories": ["granite"], "productId": "granite-black-galaxy"},

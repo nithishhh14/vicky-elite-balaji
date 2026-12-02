@@ -8,7 +8,7 @@
     "We confirm the tile, the size and the layout with you before anything is printed, and we deliver across India."
   ],
   "match": {
-    "pattern": "athangudi|moroccan|pattern|print",
+    "pattern": "printed tile",
     "flags": "i",
     "kind": "tile",
     "halls": [
@@ -48,5 +48,6 @@
     "wall-tiles-coimbatore",
     "floor-tiles-coimbatore"
   ],
-  "enquiry": "Hi Elite Balaji, I'd like custom printed tiles. Image: (attached). Wall size: ___. Room: ___."
+  "enquiry": "Hi Elite Balaji, I'd like custom printed tiles. Image: (attached). Wall size: ___. Room: ___.",
+  "heroProduct": "printed-tile-balaji"
 }
