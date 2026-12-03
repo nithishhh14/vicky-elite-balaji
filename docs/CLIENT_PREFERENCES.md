@@ -241,3 +241,12 @@ entry to the feedback log with the date, and update "Date of last client
 review." Per `CLAUDE.md`'s Client Feedback Override Rule, new feedback that
 conflicts with an existing decision in `docs/DECISIONS.md` wins — record the
 old decision as superseded there, don't silently delete it.
+
+## 2026-12-03: printed tile finishes (relayed by the user)
+- Custom printing is not only deity art: photographs, landscapes, wildlife,
+  abstract designs.
+- Finishes offered: **glossy, matte and embossed (3D textured)**. Some prints
+  get **hand-finishing** (e.g. gold detailing).
+- Shown on /custom/ with five generated concept images (FLUX.1-schnell, free
+  Hugging Face demo), each labelled "Concept visual". Replace with real job
+  photos when available.

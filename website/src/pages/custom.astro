@@ -104,9 +104,34 @@ const hero = bySlug("tulsi-madam-engraved-black");
         ))}
       </ul>
 
-      <h3 class="mt-14 font-display text-3xl">Ideas for your wall</h3>
-      <ul data-gsap-stagger class="mt-5 grid gap-4 md:grid-cols-3">
+      <!-- Finishes: client-confirmed 2026-12-03 (glossy, matte, embossed;
+           some pieces hand-finished). Images are generated concepts. -->
+      <h3 class="mt-14 font-display text-3xl">Print finishes</h3>
+      <p class="mt-2 max-w-2xl text-ink-soft">Any photograph or artwork, printed in high definition in the finish that suits the room. Not only deity art: family photos, landscapes, wildlife and abstract designs too.</p>
+      <ul data-gsap-stagger class="phone-swipe mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {[
+          { slug: "finish-glossy-photo", name: "Glossy", note: "Bright, rich colour with a reflective glaze. Suits photographs and living-room feature walls.", alt: "Concept: living room wall of glossy printed tiles showing a family photograph on a beach at sunset" },
+          { slug: "finish-matte-landscape", name: "Matte", note: "Soft and non-reflective, with no glare from lights. Suits bedrooms and large landscapes.", alt: "Concept: bedroom feature wall of matte printed tiles showing misty tea-estate hills" },
+          { slug: "finish-embossed", name: "Embossed (3D textured)", note: "The design is raised from the tile surface, so you can see and feel it. Suits entrances and accent walls.", alt: "Concept: close-up of an embossed printed tile with raised lotus leaves and petals" },
+          { slug: "finish-hand-finished", name: "Hand-finished", note: "Some designs are finished by hand, such as gold detailing on the print, for an artisan look.", alt: "Concept: a craftsman hand-painting gold detail onto a printed tile" },
+        ].map((f) => (
+          <li class="border border-line bg-card">
+            <figure class="relative overflow-hidden bg-charcoal-deep">
+              <img src={`/media/concepts/tile-printing/${f.slug}-960.jpg`} srcset={thumb(`/media/concepts/tile-printing/${f.slug}-960.jpg`)} alt={f.alt} width="960" height="720" class="aspect-[4/3] w-full object-cover" loading="lazy" />
+              <figcaption class="absolute bottom-3 left-3 bg-charcoal-deep/70 px-3 py-1.5 text-[0.55rem] uppercase tracking-[0.2em] text-paper/80 backdrop-blur">Concept visual</figcaption>
+            </figure>
+            <div class="p-4">
+              <p class="font-display text-2xl">{f.name}</p>
+              <p class="mt-1 text-sm text-ink-soft">{f.note}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <h3 class="mt-14 font-display text-3xl">Ideas for your wall</h3>
+      <ul data-gsap-stagger class="phone-swipe mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        {[
+          { slug: "finish-glossy-backsplash", alt: "Concept: glossy printed tile kitchen backsplash showing an elephant herd in a forest", caption: "Wildlife backsplash" },
           { slug: "kitchen-backsplash", alt: "Concept: kitchen backsplash of printed tiles showing misty tea hills", caption: "Kitchen backsplash" },
           { slug: "entrance-feature-wall", alt: "Concept: entrance feature wall of printed tiles with a peacock among foliage", caption: "Entrance feature wall" },
           { slug: "printed-tiles-closeup", alt: "Concept: printed tiles with kolam, Kerala mural, sunset and Chettinad designs", caption: "Any design, any tile" },
@@ -128,6 +153,7 @@ const hero = bySlug("tulsi-madam-engraved-black");
             <li>Landscapes and nature scenes</li>
             <li>Kolam, Chettinad and heritage patterns</li>
             <li>Family photos and memories</li>
+            <li>Wildlife, travel and abstract art</li>
             <li>Logos and artwork for shops and offices</li>
           </ul>
         </div>
@@ -145,7 +171,7 @@ const hero = bySlug("tulsi-madam-engraved-black");
           <h3 class="text-sm font-semibold uppercase tracking-[0.14em]">How it works</h3>
           <ol class="mt-3 space-y-1.5 text-sm text-ink-soft">
             <li><span class="font-display text-lg text-brass">01</span> Send the image and wall size</li>
-            <li><span class="font-display text-lg text-brass">02</span> We confirm tile, size and finish</li>
+            <li><span class="font-display text-lg text-brass">02</span> We confirm tile, size and finish (glossy, matte or embossed)</li>
             <li><span class="font-display text-lg text-brass">03</span> Approve the layout before printing</li>
             <li><span class="font-display text-lg text-brass">04</span> Printed, packed and delivered, or laid by our crew locally</li>
           </ol>
