@@ -20,6 +20,8 @@ const PHRASES: [RegExp, string][] = [
   [/\bsingle[\s-]?piece\b/g, "one-piece"],
   [/\bone[\s-]?piece\b/g, "one-piece"],
   [/\bhealth faucet\b/g, "health-faucet"],
+  // Most basins are named "Art Basin" etc.; "wash" must not narrow them out.
+  [/\bwash[\s-]?basins?\b/g, "basin"],
   [/\bmarble[\s-]?look\b/g, "marble"],
   [/\bdouble[\s-]?charge[d]?\b/g, "double-charge"],
   [/\bcar[\s-]?parking\b/g, "parking"],
@@ -97,6 +99,11 @@ const TERM_SYNONYMS: Record<string, string[]> = {
   sandstone: ["sandstone"],
   stone: ["stone", "granite", "kota", "kadappa", "marble", "limestone"],
   ceramic: ["ceramic"],
+  // Embossed / 3D prints are made to order under custom tile printing.
+  embossed: ["embossed", "printed"],
+  "3d": ["embossed", "printed"],
+  photo: ["printed"],
+  mural: ["mural", "printed"],
   // Tamil / Tanglish: seeded conservatively; extend as confirmed.
   tharai: ["floor", "flooring"],
   kal: ["stone", "granite", "kota", "kadappa"],

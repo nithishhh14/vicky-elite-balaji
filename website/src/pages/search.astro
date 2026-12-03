@@ -38,6 +38,7 @@ import { waLink } from "../lib/business";
     </div>
 
     <div id="search-results" class="mt-2 grid gap-4 sm:grid-cols-2"></div>
+    <button id="show-more" type="button" hidden class="mt-6 min-h-12 w-full border border-brass px-6 text-sm hover:bg-brass hover:text-paper sm:w-auto"></button>
 
     <div id="no-results" hidden class="mt-8 rounded-sm border border-line bg-card p-8 text-center">
       <p class="text-lg">Can't find what you're looking for?</p>
@@ -88,6 +89,18 @@ import { waLink } from "../lib/business";
     const noResults = document.getElementById("no-results")!;
     const facetGroupsEl = document.getElementById("facet-groups")!;
     const clearBtn = document.getElementById("clear-filters") as HTMLButtonElement;
+    const moreBtn = document.getElementById("show-more") as HTMLButtonElement;
+
+    // Results arrive in pages: the full catalogue in one list was ~29 phone
+    // screens long.
+    const PAGE = 24;
+    let pending: Item[] = [];
+    function showPage() {
+      pending.splice(0, PAGE).forEach(appendCard);
+      moreBtn.hidden = pending.length === 0;
+      moreBtn.textContent = `Show more (${pending.length} left)`;
+    }
+    moreBtn.addEventListener("click", showPage);
 
     let items: Item[] = [];
     const activeFacets: Record<FacetKey, Set<string>> = {
@@ -133,6 +146,8 @@ import { waLink } from "../lib/business";
     }
 
     function renderFacets() {
+      // Re-rendering resets each row's sideways scroll; keep the reader's place.
+      const scrolled = new Map([...facetGroupsEl.querySelectorAll<HTMLElement>("[data-facet]")].map((r) => [r.dataset.facet, r.scrollLeft]));
       facetGroupsEl.innerHTML = "";
       for (const { key, label } of FACET_GROUPS) {
         const values = new Set<string>();
@@ -146,7 +161,8 @@ import { waLink } from "../lib/business";
         wrap.appendChild(title);
 
         const pills = document.createElement("div");
-        pills.className = "mt-1.5 flex flex-wrap gap-2";
+        pills.className = "phone-row mt-1.5 flex flex-wrap gap-2";
+        pills.dataset.facet = key;
         Array.from(values)
           .sort()
           .forEach((value) => {
@@ -155,8 +171,8 @@ import { waLink } from "../lib/business";
             pill.textContent = value;
             const isActive = activeFacets[key].has(value);
             pill.className = isActive
-              ? "rounded-full bg-gradient-to-r from-brass to-mustard-dark px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wide text-paper"
-              : "rounded-full border border-line px-3.5 py-1.5 text-xs uppercase tracking-wide text-ink-soft hover:border-brass hover:text-mustard-dark transition-colors";
+              ? "inline-flex min-h-10 items-center rounded-full bg-gradient-to-r from-brass to-mustard-dark px-3.5 text-xs font-semibold uppercase tracking-wide text-paper"
+              : "inline-flex min-h-10 items-center rounded-full border border-line px-3.5 text-xs uppercase tracking-wide text-ink-soft hover:border-brass hover:text-mustard-dark transition-colors";
             pill.addEventListener("click", () => {
               if (activeFacets[key].has(value)) activeFacets[key].delete(value);
               else activeFacets[key].add(value);
@@ -167,25 +183,30 @@ import { waLink } from "../lib/business";
           });
         wrap.appendChild(pills);
         facetGroupsEl.appendChild(wrap);
+        pills.scrollLeft = scrolled.get(key) ?? 0;
       }
       clearBtn.hidden = !anyFacetActive();
     }
 
     function render(list: Item[]) {
       results.innerHTML = "";
+      pending = [];
+      moreBtn.hidden = true;
       const query = input.value.trim();
       const filtering = anyFacetActive() || query.length > 0;
 
       if (!filtering) {
         status.textContent = `${items.length} items in the catalogue. Search or filter to narrow it down.`;
         noResults.hidden = true;
-        list.forEach(appendCard);
+        pending = [...list];
+        showPage();
         return;
       }
 
       status.textContent = `${list.length} result${list.length === 1 ? "" : "s"} found`;
       noResults.hidden = list.length > 0;
-      list.forEach(appendCard);
+      pending = [...list];
+      showPage();
     }
 
     function appendCard(item: Item) {
@@ -224,7 +245,12 @@ import { waLink } from "../lib/business";
         }
         return;
       }
-      render(filtered);
+      // Rank: the word in the product's own name first, then its category,
+      // so "marble" leads with marble slabs and "sink" with kitchen sinks.
+      const raw = input.value.toLowerCase().split(/\s+/).filter((w) => w.length > 2);
+      const rank = (item: Item) =>
+        raw.reduce((n, w) => n + (item.name.toLowerCase().includes(w) ? 2 : 0) + (item.category.toLowerCase().includes(w) ? 1 : 0), 0);
+      render(raw.length ? filtered.map((item, i) => ({ item, i, r: rank(item) })).sort((a, b) => b.r - a.r || a.i - b.i).map((x) => x.item) : filtered);
     }
 
     clearBtn.addEventListener("click", () => {

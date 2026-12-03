@@ -1,11 +1,11 @@
 ---
 /**
- * "Move the light" — our own slabs, lit by the visitor, in real time.
+ * "Move the light" — a printed tile, lit by the visitor, in real time.
  *
- * Every texture here is a photograph of stock in our yard (provenance:
- * `stock` in media-library.ts), so this is not a generated material demo.
- * It is the same claim the rest of the site makes, rendered instead of
- * photographed.
+ * The texture is a generated concept image of an embossed printed tile, so
+ * the section is labelled "Concept visual". The three finishes are the same
+ * image rendered with different relief and gloss. Until 2026-12-03 this
+ * showed our own granite slabs; swap in a real tile photo when one exists.
  *
  * It degrades in the right order: no JS or reduced motion → the poster image
  * and the copy still make the point; JS but no WebGL → same.
@@ -36,16 +36,15 @@ const poster = "/media/concepts/tile-printing/finish-embossed-960.jpg";
       See the print up close. Move the light.
     </h2>
     <p class="mt-4 max-w-xl text-sm text-paper/70">
-      A photograph shows you one moment of lighting. In the yard you would tilt the
-      sample. Drag across the slab to move the beam — these are our own slabs,
-      photographed here.
+      A printed tile looks different in every light. Drag across the tile to move the
+      beam, then switch finishes to see how embossed, glossy and matte prints catch it.
     </p>
 
     <div class="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_16rem]">
-      <!-- The frame holds the shape: the poster is removed once the slab is live. -->
+      <!-- The frame holds the shape: the poster is removed once the tile is live. -->
       <div class="relative aspect-[4/5] overflow-hidden bg-charcoal sm:aspect-video">
         <!-- Poster: what everyone sees first, and all that reduced-motion
-             visitors ever see. Same slab, so nothing changes under them. -->
+             visitors ever see. Same tile, so nothing changes under them. -->
         <img
           data-stone-poster
           src={poster}
@@ -59,7 +58,7 @@ const poster = "/media/concepts/tile-printing/finish-embossed-960.jpg";
           data-stone-canvas
           tabindex="0"
           role="img"
-          aria-label="Interactive view of the slab. Use the arrow keys to move the light."
+          aria-label="Interactive view of a printed tile. Use the arrow keys to move the light."
           class="absolute inset-0 h-full w-full cursor-grab touch-pan-y focus-visible:outline focus-visible:outline-2 focus-visible:outline-brass active:cursor-grabbing"
         ></canvas>
         <span

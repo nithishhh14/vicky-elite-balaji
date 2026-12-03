@@ -67,6 +67,26 @@ Commit `2a39162`, preflight 24/24, checked at phone and desktop widths.
   The Google Maps share link of the listing, so Directions opens the listing
   instead of an address search.
 
+### Bug sweep (2026-12-03)
+
+- Homepage light viewer still said "our own slabs, photographed here" over the
+  generated tile image (a text replacement had silently missed). Fixed.
+- `/search/`: results now come 24 at a time ("Show more"), filter groups are
+  one swipe row each on phones (page 24,000px -> ~5,900px), results ranked by
+  name match, "wash basin" finds all basins, "embossed"/"3d"/"photo"/"mural"
+  find the printed murals.
+- `functions/_middleware.js` redirected `elitebalaji.pages.dev`, which never
+  existed; the real project host is `vicky-elite-balaji.pages.dev`. Fixed.
+  Check after deploy: that host should 301 to elitebalaji.com.
+- Scheduler: after a wake, Task Scheduler starts missed jobs at the same
+  second; both redirected into `schedule.log`, the second could not open it,
+  never ran, and still reported 0 (seo-daily on 12-03 was lost).
+  `scripts/run_job.cmd` now buffers each job's output in its own temp file and
+  appends with a retry. Tested with daily+health started together; exit codes
+  still propagate (bad argument -> 2).
+- Phone + desktop sweeps with animation ON (QA runs with it off): no console
+  errors, no overflow, nothing stuck invisible, filters included.
+
 ### Phone redesign (2026-12-02)
 
 Action bar, two-up catalogue with filter chips and "Show all", picture menu,
@@ -99,7 +119,7 @@ Not done: `/search/` on phones is still one long list (~24,000px).
 
 ### Cleanup pass (LIVE 2026-10-25, late)
 - **www → apex is now done in code:** `website/functions/_middleware.js`
-  301s `www.elitebalaji.com` and `elitebalaji.pages.dev` to elitebalaji.com
+  301s `www.elitebalaji.com` and `vicky-elite-balaji.pages.dev` to elitebalaji.com
   (branch previews untouched). No Cloudflare dashboard rule needed.
 - Gallery images carry real width/height (read at build by
   `src/lib/image-dims.ts`), so the masonry no longer jumps while loading.

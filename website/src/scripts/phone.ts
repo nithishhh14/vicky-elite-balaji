@@ -38,6 +38,11 @@ document.addEventListener("click", (e) => {
   const img = link?.querySelector("img");
   if (!img || e.ctrlKey || e.metaKey || !matchMedia("(max-width: 767px)").matches) return;
   document.querySelectorAll<HTMLElement>("[data-vt-hero]").forEach((el) => (el.style.viewTransitionName = "none"));
+  // A name may appear once per page: an earlier tap whose navigation never
+  // happened (cancelled, opened in a new tab) must give it back.
+  document.querySelectorAll<HTMLElement>("img").forEach((el) => {
+    if (el.style.viewTransitionName === "material") el.style.viewTransitionName = "";
+  });
   img.style.viewTransitionName = "material";
 });
 // Back button restores the page as it was left: clear the name.

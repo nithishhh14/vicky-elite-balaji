@@ -20,7 +20,7 @@ to the client's PC._
                               GitHub ── runs `npm run preflight` (23 checks, Playwright)
                                                           │  pass
                                                           ▼
-                     Cloudflare Pages builds a PREVIEW link (e.g. abc123.elitebalaji.pages.dev)
+                     Cloudflare Pages builds a PREVIEW link (e.g. abc123.vicky-elite-balaji.pages.dev)
                                                           │
                                    OWNER looks at the preview, taps Approve
                                                           │  merge to main

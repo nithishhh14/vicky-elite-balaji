@@ -1,15 +1,17 @@
 // Cloudflare Pages middleware: one canonical host.
 //
-// www.elitebalaji.com and elitebalaji.pages.dev both served a full copy of
+// www.elitebalaji.com and vicky-elite-balaji.pages.dev both served a full copy of
 // the site, and Google indexed www pages as separate URLs, splitting their
 // clicks and rankings. Every request to those hosts is answered with a 301 to
-// the same path on elitebalaji.com. Branch previews (<branch>.elitebalaji.pages.dev)
+// the same path on elitebalaji.com. Branch previews (<branch>.vicky-elite-balaji.pages.dev)
 // are untouched, so previews keep working.
 //
 // Deliberately tiny: anything unexpected falls through to the static site,
 // so this can never take the site down.
 const CANONICAL = "elitebalaji.com";
-const REDIRECT_HOSTS = new Set(["www.elitebalaji.com", "elitebalaji.pages.dev"]);
+// The Pages project is "vicky-elite-balaji"; "elitebalaji.pages.dev" never
+// existed, so until 2026-12-03 the pages.dev copy was not redirected.
+const REDIRECT_HOSTS = new Set(["www.elitebalaji.com", "vicky-elite-balaji.pages.dev"]);
 
 export async function onRequest(context) {
   try {
