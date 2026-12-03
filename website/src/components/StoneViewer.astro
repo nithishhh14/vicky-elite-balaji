@@ -10,33 +10,18 @@
  * It degrades in the right order: no JS or reduced motion → the poster image
  * and the copy still make the point; JS but no WebGL → same.
  */
-import { bySlug } from "../lib/media-library";
-
+// 2026-12-03: the user asked for the embossed printed tile here instead of
+// granite. One concept image (generated, labelled), lit three ways so the
+// visitor sees what each finish does to the same print.
+const TILE = "/media/concepts/tile-printing/finish-embossed.jpg";
 const slabs = [
-  {
-    slug: "black-galaxy-closeup",
-    name: "Black Galaxy",
-    note: "Bronze flecks that only wake up under a raking beam.",
-  },
-  {
-    slug: "blue-pearl-closeup",
-    name: "Blue Pearl",
-    note: "Iridescent feldspar — the blue shifts with the angle.",
-  },
-  {
-    slug: "steel-grey-slab",
-    name: "Steel Grey",
-    note: "Even grain, quiet under any light. The safe one.",
-  },
+  { name: "Embossed", note: "Raised relief: the light rakes across the petals and leaves, and the shadows show the depth.", bump: 2.2, rough: 0.45 },
+  { name: "Glossy", note: "A smooth glaze: the beam becomes a bright reflection that slides across the print.", bump: 0.12, rough: 0.07 },
+  { name: "Matte", note: "No glare under any light: the colours stay soft and even wherever the beam falls.", bump: 0.12, rough: 0.95 },
 ];
-
-const data = slabs.map((s) => ({
-  src: bySlug(s.slug).src,
-  name: s.name,
-  note: s.note,
-}));
+const data = slabs.map((s) => ({ ...s, src: TILE }));
 const first = slabs[0];
-const poster = bySlug(first.slug).thumb;
+const poster = "/media/concepts/tile-printing/finish-embossed-960.jpg";
 ---
 
 <section
@@ -48,7 +33,7 @@ const poster = bySlug(first.slug).thumb;
   <div class="mx-auto max-w-7xl px-5 lg:px-8">
     <p class="text-[0.6rem] uppercase tracking-[0.3em] text-brass">Under the light</p>
     <h2 class="mt-4 max-w-2xl font-display text-4xl sm:text-5xl">
-      Stone changes with the light. Move it.
+      See the print up close. Move the light.
     </h2>
     <p class="mt-4 max-w-xl text-sm text-paper/70">
       A photograph shows you one moment of lighting. In the yard you would tilt the
@@ -64,7 +49,7 @@ const poster = bySlug(first.slug).thumb;
         <img
           data-stone-poster
           src={poster}
-          alt={`${first.name} granite, close up`}
+          alt="Embossed printed tile with raised lotus leaves, close up"
           width="1280"
           height="720"
           class="h-full w-full object-cover"
@@ -97,7 +82,7 @@ const poster = bySlug(first.slug).thumb;
       <div>
         <p data-stone-name class="font-display text-3xl">{first.name}</p>
         <p data-stone-note class="mt-2 text-sm text-paper/70">{first.note}</p>
-        <p class="mt-3 text-[0.6rem] uppercase tracking-[0.2em] text-paper/45">From our stock</p>
+        <p class="mt-3 text-[0.6rem] uppercase tracking-[0.2em] text-paper/45">Concept visual · finishes simulated</p>
 
         <ul class="mt-6 flex flex-wrap gap-2 lg:flex-col">
           {slabs.map((s, i) => (

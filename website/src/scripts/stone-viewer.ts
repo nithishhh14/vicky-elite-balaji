@@ -23,7 +23,7 @@
  *     image is the experience.
  */
 
-type Slab = { src: string; name: string; note: string };
+type Slab = { src: string; name: string; note: string; bump?: number; rough?: number };
 
 const MAX_DPR = 2;
 const LIGHT_HEIGHT = 2.2;
@@ -74,7 +74,7 @@ async function start(
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, MAX_DPR));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.15;
+  renderer.toneMappingExposure = 0.85; // tuned for a pale printed tile
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 16 / 9, 0.1, 100);
@@ -85,9 +85,9 @@ async function start(
 
   // A gallery, not a showroom: one hard key light the visitor owns, and just
   // enough ambient to keep the shadows from going black.
-  const ambient = new THREE.AmbientLight(0xaab4c2, 0.55);
+  const ambient = new THREE.AmbientLight(0xc8ccd4, 0.35);
   scene.add(ambient);
-  const key = new THREE.SpotLight(0xfff2dc, 140, 12, Math.PI / 5, 0.55, 1.6);
+  const key = new THREE.SpotLight(0xfff2dc, 38, 12, Math.PI / 6, 0.6, 1.6);
   key.position.set(1.4, LIGHT_HEIGHT, 2.4);
   scene.add(key);
   scene.add(key.target);
@@ -248,9 +248,11 @@ async function applySlab(
   if (derived) {
     const bump = new THREE.CanvasTexture(derived.bump);
     material.bumpMap = bump;
-    material.bumpScale = 0.9;
-    const rough = new THREE.CanvasTexture(derived.rough);
-    material.roughnessMap = rough;
+    material.bumpScale = slab.bump ?? 0.9;
+    // A set roughness means a uniform finish (glossy, matte); otherwise the
+    // photo's own light/dark decides where it shines.
+    material.roughnessMap = slab.rough === undefined ? new THREE.CanvasTexture(derived.rough) : null;
+    material.roughness = slab.rough ?? 0.28;
   }
   material.needsUpdate = true;
 }
