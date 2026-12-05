@@ -168,7 +168,8 @@ import { waLink } from "../lib/business";
           .forEach((value) => {
             const pill = document.createElement("button");
             pill.type = "button";
-            pill.textContent = value;
+            // Client wording (2026-09): the category is "Bath Spaces", never "Bathroom".
+            pill.textContent = value === "bathroom" ? "Bath Spaces" : value;
             const isActive = activeFacets[key].has(value);
             pill.className = isActive
               ? "inline-flex min-h-10 items-center rounded-full bg-gradient-to-r from-brass to-mustard-dark px-3.5 text-xs font-semibold uppercase tracking-wide text-paper"

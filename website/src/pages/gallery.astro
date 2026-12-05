@@ -69,7 +69,7 @@ for (const p of products) {
 [
   { src: "/media/concepts/living-960.jpg", alt: "Concept: living room with large-format marble-look floor", title: "Living room concept", groups: ["spaces", "marble"] },
   { src: "/media/concepts/kitchen-960.jpg", alt: "Concept: kitchen with black leathered granite counters", title: "Kitchen concept", groups: ["spaces", "kitchen", "granite"] },
-  { src: "/media/concepts/bathroom-960.jpg", alt: "Concept: bathroom with stone-look tiles and a vessel basin", title: "Bathroom concept", groups: ["spaces", "bathroom"] },
+  { src: "/media/concepts/bathroom-960.jpg", alt: "Concept: bathroom with stone-look tiles and a vessel basin", title: "Bath Spaces concept", groups: ["spaces", "bathroom"] },
   { src: "/media/concepts/staircase-960.jpg", alt: "Concept: staircase in polished dark granite", title: "Staircase concept", groups: ["spaces", "granite"] },
   { src: "/media/concepts/facade-960.jpg", alt: "Concept: villa entrance with granite cladding and stone driveway", title: "Facade concept", groups: ["spaces"] },
 ].forEach((r) => tiles.push({ ...r, label: "Application concept", tone: "idea" }));
@@ -93,7 +93,7 @@ const groups = [
   { id: "tiles", label: "Tiles" },
   { id: "basins", label: "Basins" },
   { id: "kitchen", label: "Kitchen" },
-  { id: "bathroom", label: "Bathroom" },
+  { id: "bathroom", label: "Bath Spaces" },
   { id: "spaces", label: "Spaces & concepts" },
 ]
   .map((g) => ({ ...g, count: g.id === "all" ? tiles.length : tiles.filter((t) => t.groups.includes(g.id)).length }))

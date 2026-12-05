@@ -67,6 +67,23 @@ Commit `2a39162`, preflight 24/24, checked at phone and desktop widths.
   The Google Maps share link of the listing, so Directions opens the listing
   instead of an address search.
 
+### Bug sweep (2026-12-05)
+
+- Blue Sapphire product note told customers "Variety corrected by the client"
+  (also its Google description). Now customer-facing wording.
+- "Bath Spaces" (client wording) on the gallery filter, a gallery caption and
+  the search filter pill; room-name text like "bathroom tiles" stays (search
+  phrasing).
+- Checked clean: no duplicate titles/descriptions, hreflang pairs reciprocal,
+  all JSON-LD parses, wa.me/tel links valid, pyflakes clean on all Python,
+  31 SEO tests pass, phone flows (menu, search overlay, save + compare tray,
+  quote form -> WhatsApp text, language switch, material finder) work.
+- Search Console (05-12): newer product pages are "unknown to Google"
+  (printed-tile-balaji, glossy-clera-grey) or "discovered, not indexed"
+  (granite-black-galaxy). Sitemap is correct and lists them; Google last read
+  it 29-11. Needs the owner to resubmit the sitemap / request indexing in the
+  Search Console UI (the service account is read-only by design).
+
 ### Bug sweep (2026-12-03)
 
 - Homepage light viewer still said "our own slabs, photographed here" over the
