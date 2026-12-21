@@ -77,9 +77,9 @@ matters for running Vicky. If the PC is off, the site stays up.
   pull requests only; no settings, no deleting, no pushing to `main`).
 - It works on a branch, opens a pull request with a plain-English summary and
   the Cloudflare preview link, and posts it to the dashboard for approval.
-- `main` is **branch-protected**: the `website-preflight` GitHub Action must
-  pass before anything can merge (the workflow is already in
-  `.github/workflows/website-preflight.yml`).
+- `main` should be **branch-protected** so the `website-preflight` GitHub Action
+  must pass before anything can merge. **Not switched on yet** (checked
+  2026-12-19); the workflow is in `.github/workflows/website-preflight.yml`.
 
 ---
 

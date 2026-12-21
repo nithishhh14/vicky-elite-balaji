@@ -12,7 +12,7 @@ import PageHero from "../components/PageHero.astro";
 import VisitStrip from "../components/VisitStrip.astro";
 import SaveButton from "../components/SaveButton.astro";
 import { getCollection } from "astro:content";
-import { loadGuides, guideMatcher, type Guide } from "../lib/guides";
+import { loadGuides, guideProducts, guideHero, type Guide } from "../lib/guides";
 import { business, waLink, telLink } from "../lib/business";
 import { imageBadge } from "../lib/image-badge";
 import { metaText } from "../lib/seo";
@@ -26,32 +26,17 @@ export async function getStaticPaths() {
 const { guide } = Astro.props as { guide: Guide };
 const data = guide.data;
 const allGuides = await loadGuides();
-const matcher = guideMatcher(guide);
 
 const halls = await getCollection("halls");
 const hallName = (id: string) => halls.find((h) => h.id === id)?.data.name ?? id;
 const all = (await getCollection("products")).sort(byOrder);
 
-const haystack = (p: (typeof all)[number]) =>
-  [p.data.name, p.data.category, p.data.finish, p.data.size, p.data.series, p.data.imageAlt, ...p.data.applications]
-    .filter(Boolean)
-    .join(" ");
-
-const matches = all.filter((p) => {
-  if (data.match.halls && !data.match.halls.includes(p.data.hallId)) return false;
-  if (data.match.kind && p.data.kind !== data.match.kind) return false;
-  return matcher.test(haystack(p));
-});
+const matches = guideProducts(guide, all);
 const shown = matches.slice(0, data.limit ?? 12);
 const byHall = [...new Set(matches.map((p) => p.data.hallId))].map((id) => ({ id, name: hallName(id), count: matches.filter((p) => p.data.hallId === id).length }));
 const related = data.related.map((slug) => allGuides.find((g) => g.id === slug)).filter(Boolean) as Guide[];
 
-// Hero image: the first real (non-illustrative) product photo on this page,
-// so each landing page opens with material we actually hold.
-const heroProduct =
-  (data.heroProduct ? matches.find((p) => p.id === data.heroProduct) : undefined) ??
-  matches.find((p) => !imageBadge(p.data.image)) ??
-  matches[0];
+const heroProduct = guideHero(guide, matches);
 const heroCredit = heroProduct
   ? imageBadge(heroProduct.data.image) ?? (heroProduct.data.sourceCatalogue ? "Supplier catalogue" : heroProduct.data.image.startsWith("/media/client/display/") ? "Our work" : "From our stock")
   : undefined;

@@ -32,7 +32,7 @@ const bar = lang === "ta"
   : { label: "Contact us", call: "Call", whatsapp: "WhatsApp", directions: "Directions", measure: "Free measure" };
 ---
 
-<!-- Phones: one fixed bar, reachable by thumb, covering nothing. -->
+{/* Phones: one fixed bar, reachable by thumb, covering nothing. */}
 <nav class="action-bar" aria-label={bar.label}>
   <a href={telLink()}>
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1.1 1A16 16 0 0 1 4 5.1 1 1 0 0 1 5 4Z" stroke-linejoin="round" /></svg>

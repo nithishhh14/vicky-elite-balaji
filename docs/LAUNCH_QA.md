@@ -56,7 +56,7 @@ Steps:
    - Build command: `npm ci && npm run build`
    - Root directory: `website`
    - Build output directory: `dist` (relative to the root directory)
-   - Node version: pinned by `website/.node-version` (22.12)
+   - Node version: pinned by `website/.node-version` (22.24; Astro 7.5 needs 22.23.4 or newer)
    - Environment variable: `SITE_URL=https://elitebalaji.com`
 4. Add the custom domain in Pages → follow the DNS instructions (CNAME, or
    nameservers if the domain is moved to Cloudflare). Wait for SSL to say

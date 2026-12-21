@@ -58,7 +58,7 @@ import { waLink } from "../lib/business";
   </section>
 
   <script>
-    import { expandQuery, matchesQuery } from "../lib/search-synonyms";
+    import { expandQuery, matchesQuery, fixSpelling, rankMatches } from "../lib/search-synonyms";
 
     type Item = {
       id: string;
@@ -197,7 +197,7 @@ import { waLink } from "../lib/business";
       const filtering = anyFacetActive() || query.length > 0;
 
       if (!filtering) {
-        status.textContent = `${items.length} items in the catalogue. Search or filter to narrow it down.`;
+        status.textContent = `${list.length} items in the catalogue. Search or filter to narrow it down.`;
         noResults.hidden = true;
         pending = [...list];
         showPage();
@@ -226,8 +226,11 @@ import { waLink } from "../lib/business";
     }
 
     function runSearch() {
-      const groups = expandQuery(input.value);
-      const filtered = items.filter((item) => matchesFacets(item) && (!groups.length || matchesQuery(haystack(item), groups)));
+      const { query, fixed } = fixSpelling(input.value, items.map(haystack));
+      const groups = expandQuery(query);
+      // Buying guides answer a search; they are not stock, so browsing skips them.
+      const filtered = items.filter((item) => matchesFacets(item) && (groups.length ? matchesQuery(haystack(item), groups) : item.category !== "Buying guide"));
+      const note = fixed ? `Showing results for “${query}”. ` : "";
       if (filtered.length === 0 && groups.length > 1) {
         // No exact match for every word: show the closest items (most words
         // matched first) under an honest label, alongside the source-it CTA.
@@ -241,17 +244,13 @@ import { waLink } from "../lib/business";
           .slice(0, 12);
         render([]);
         if (scored.length) {
-          status.textContent = `No exact match. ${scored.length} closest match${scored.length === 1 ? "" : "es"} below. Or ask us to source it.`;
+          status.textContent = `${note}No exact match. ${scored.length} closest match${scored.length === 1 ? "" : "es"} below. Or ask us to source it.`;
           scored.forEach((x) => appendCard(x.item));
         }
         return;
       }
-      // Rank: the word in the product's own name first, then its category,
-      // so "marble" leads with marble slabs and "sink" with kitchen sinks.
-      const raw = input.value.toLowerCase().split(/\s+/).filter((w) => w.length > 2);
-      const rank = (item: Item) =>
-        raw.reduce((n, w) => n + (item.name.toLowerCase().includes(w) ? 2 : 0) + (item.category.toLowerCase().includes(w) ? 1 : 0), 0);
-      render(raw.length ? filtered.map((item, i) => ({ item, i, r: rank(item) })).sort((a, b) => b.r - a.r || a.i - b.i).map((x) => x.item) : filtered);
+      render(rankMatches(filtered, query));
+      if (note && filtered.length) status.textContent = note + status.textContent;
     }
 
     clearBtn.addEventListener("click", () => {

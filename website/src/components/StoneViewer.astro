@@ -32,7 +32,7 @@ const poster = "/media/concepts/tile-printing/finish-embossed-960.jpg";
 >
   <div class="mx-auto max-w-7xl px-5 lg:px-8">
     <p class="text-[0.6rem] uppercase tracking-[0.3em] text-brass">Under the light</p>
-    <h2 class="mt-4 max-w-2xl font-display text-4xl sm:text-5xl">
+    <h2 class="mt-4 max-w-2xl text-balance font-display text-4xl sm:text-5xl">
       See the print up close. Move the light.
     </h2>
     <p class="mt-4 max-w-xl text-sm text-paper/70">
@@ -41,17 +41,17 @@ const poster = "/media/concepts/tile-printing/finish-embossed-960.jpg";
     </p>
 
     <div class="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_16rem]">
-      <!-- The frame holds the shape: the poster is removed once the tile is live. -->
-      <div class="relative aspect-[4/5] overflow-hidden bg-charcoal sm:aspect-video">
-        <!-- Poster: what everyone sees first, and all that reduced-motion
-             visitors ever see. Same tile, so nothing changes under them. -->
+      {/* The frame holds the shape: the poster is removed once the tile is live. */}
+      <div class="relative aspect-square overflow-hidden bg-charcoal sm:aspect-video">
+        {/* Poster: what everyone sees first, and all that reduced-motion
+             visitors ever see. Same tile, so nothing changes under them. */}
         <img
           data-stone-poster
           src={poster}
           alt="Embossed printed tile with raised lotus leaves, close up"
-          width="1280"
+          width="960"
           height="720"
-          class="h-full w-full object-cover"
+          class="h-full w-full object-cover object-[88%_50%] sm:object-center"
           loading="lazy"
         />
         <canvas
@@ -64,7 +64,7 @@ const poster = "/media/concepts/tile-printing/finish-embossed-960.jpg";
         <span
           data-stone-hint
           hidden
-          class="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 bg-charcoal-deep/80 px-3 py-1.5 text-[0.6rem] uppercase tracking-[0.2em] text-paper/80"
+          class="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap bg-charcoal-deep/80 px-3 py-1.5 text-[0.6rem] uppercase tracking-[0.2em] text-paper/80"
         >
           Drag to move the light
         </span>

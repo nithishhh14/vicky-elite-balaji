@@ -90,7 +90,7 @@ const categoriesWithStock = world.slug === "natural-stone"
     <span class="text-ink">{world.label}</span>
   </nav>
 
-  <!-- Large visual introduction -->
+  {/* Large visual introduction */}
   <section data-gsap-parallax class="relative isolate mt-6 flex h-[48vh] min-h-[340px] items-end overflow-hidden">
     {flagship?.data.heroImage ? (
       <img
@@ -117,7 +117,7 @@ const categoriesWithStock = world.slug === "natural-stone"
     </div>
   </section>
 
-  <!-- Explore by colour -->
+  {/* Explore by colour */}
   {worldColours.length > 1 && (
     <section class="border-b border-line/60 bg-card">
       <div class="mx-auto max-w-6xl px-5 py-10">
@@ -137,7 +137,7 @@ const categoriesWithStock = world.slug === "natural-stone"
     </section>
   )}
 
-  <!-- Featured materials: the real halls in this world -->
+  {/* Featured materials: the real halls in this world */}
   <section class="mx-auto max-w-6xl px-5 py-16">
     <p class="text-xs uppercase tracking-[0.3em] text-mustard-dark">Featured in {world.label}</p>
     <h2 class="mt-2 text-3xl">Browse by hall</h2>
@@ -165,9 +165,9 @@ const categoriesWithStock = world.slug === "natural-stone"
     </div>
   </section>
 
-  <!-- Category breakdown: real stock where it exists, honest "ask us to
+  {/* Category breakdown: real stock where it exists, honest "ask us to
        source" varieties where it doesn't. Natural Stone (stone types) and
-       Surfaces (quartz colours) only. -->
+       Surfaces (quartz colours) only. */}
   {categoriesWithStock.length > 0 && (
     <section class="border-t border-line/60 bg-paper py-16">
       <div class="mx-auto max-w-6xl px-5">
@@ -221,8 +221,8 @@ const categoriesWithStock = world.slug === "natural-stone"
     </section>
   )}
 
-  <!-- Sizes & finishes reference (industry-standard vocabulary, not a
-       stock claim), Tiles & Ceramics only. -->
+  {/* Sizes & finishes reference (industry-standard vocabulary, not a
+       stock claim), Tiles & Ceramics only. */}
   {world.slug === "tiles-ceramics" && (
     <section class="border-t border-line bg-charcoal-deep py-16 text-paper">
       <div class="mx-auto max-w-7xl px-5 lg:px-8">
@@ -277,7 +277,7 @@ const categoriesWithStock = world.slug === "natural-stone"
     </section>
   )}
 
-  <!-- Full catalogue for this world -->
+  {/* Full catalogue for this world */}
   <section class="border-t border-line/60 bg-card">
     <div class="mx-auto max-w-6xl px-5 py-16">
       <p class="text-xs uppercase tracking-[0.3em] text-mustard-dark">Full catalogue</p>
@@ -325,7 +325,7 @@ const categoriesWithStock = world.slug === "natural-stone"
     </div>
   </section>
 
-  <!-- Applications -->
+  {/* Applications */}
   {applications.length > 0 && (
     <section class="mx-auto max-w-6xl px-5 py-16">
       <p class="text-xs uppercase tracking-[0.3em] text-mustard-dark">Applications</p>
@@ -338,7 +338,7 @@ const categoriesWithStock = world.slug === "natural-stone"
     </section>
   )}
 
-  <!-- Related material worlds -->
+  {/* Related material worlds */}
   <section class="border-t border-line/60 bg-card py-16">
     <div class="mx-auto max-w-6xl px-5">
       <p class="text-xs uppercase tracking-[0.3em] text-mustard-dark">Related</p>
@@ -353,7 +353,7 @@ const categoriesWithStock = world.slug === "natural-stone"
     </div>
   </section>
 
-  <!-- Custom sourcing CTA -->
+  {/* Custom sourcing CTA */}
   <section class="bg-charcoal py-16 text-paper">
     <div class="mx-auto max-w-2xl px-5 text-center">
       <h2 class="font-display text-3xl">Can't find the right {world.label.toLowerCase().replace(/s$/, "")}?</h2>

@@ -5,6 +5,14 @@ reconsidering something that may already have been decided.
 
 ---
 
+### Search forgives spelling; build-tool advisories do not block tests
+**Date:** 2026-12-19
+- Site search corrects a word only when it appears **nowhere** in the
+  catalogue, and says so on screen. Things we do not sell still answer "ask us
+  to source it" instead of being bent into something we do.
+- In GitHub Actions, website tests and `npm audit` are separate jobs: an
+  advisory about a build tool must never hide whether the site works.
+
 ### Decisions: 2026-09-18 → 2026-09-24 (live site, SEO agent, creative direction)
 **Date:** 2026-09-24
 

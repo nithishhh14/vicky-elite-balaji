@@ -103,12 +103,12 @@ const breadcrumbJsonLd = {
     <span class="text-ink">{name}</span>
   </nav>
 
-  <!-- Let the material occupy the screen: one large image, not a boxed
+  {/* Let the material occupy the screen: one large image, not a boxed
        half-width thumbnail next to a wall of UI. object-contain on a mat
        background (not object-cover) because the real catalogue assets are a
        mix of full-bleed lifestyle photos and small swatch cards with their
        own white borders -- cropping the swatch cards to fill the frame would
-       cut off real card content, not just empty space. -->
+       cut off real card content, not just empty space. */}
   <section class="mx-auto max-w-6xl px-5 pt-6">
     <div data-depth class="relative flex h-[50vh] min-h-[340px] items-center justify-center overflow-hidden rounded-sm bg-card">
       {imageBadge(image) && (
@@ -208,8 +208,8 @@ const breadcrumbJsonLd = {
       <a href="#similar" class="inline-flex min-h-12 items-center border border-line px-6 py-3 text-xs uppercase tracking-[0.18em] text-ink-soft hover:border-brass hover:text-ink">Find similar</a>
     </div>
 
-    <!-- Contextual enquiries: each opens WhatsApp with a message that already
-         names this product and what the customer wants. -->
+    {/* Contextual enquiries: each opens WhatsApp with a message that already
+         names this product and what the customer wants. */}
     <div class="mx-auto mt-8 max-w-2xl border-t border-line pt-6">
       <p class="text-[0.65rem] uppercase tracking-[0.22em] text-ink-soft">Or tell us exactly what you need</p>
       <ul class="mt-4 grid gap-2 text-left sm:grid-cols-2">

@@ -22,19 +22,36 @@ jobs:
     env:
       SITE_URL: https://elitebalaji.com
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version-file: website/.node-version
           cache: npm
           cache-dependency-path: website/package-lock.json
       - run: npm ci
-      - run: npm audit --audit-level=high
       - run: npx playwright install --with-deps chromium
       - run: npm run preflight
       - if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: qa-screens
           path: website/qa-screens
           if-no-files-found: ignore
+
+  # Separate on purpose. This used to run before the website tests and stop
+  # there, so from late September to December 2026 an advisory about a build tool
+  # meant the website itself was never tested here. A failure in this job
+  # means "run npm audit fix", not "the site is broken": visitors only ever
+  # receive static files.
+  build-tool-advisories:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: website/.node-version
+      - run: npm audit --audit-level=high

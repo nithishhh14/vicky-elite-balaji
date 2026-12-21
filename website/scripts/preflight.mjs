@@ -7,11 +7,16 @@
 // 4. content/SEO checks over the built HTML (below)
 import { spawn, spawnSync } from "node:child_process";
 import { readFileSync, readdirSync, statSync } from "node:fs";
+import { createServer } from "node:net";
 import { join, relative, sep } from "node:path";
 
 const ROOT = new URL("..", import.meta.url).pathname.replace(/^\/([A-Z]:)/, "$1");
 const DIST = join(ROOT, "dist");
-const PORT = 4399;
+// A free port each time, so a server left over from an interrupted run (with
+// the headers it read back then) can never be the one being tested.
+const PORT = await new Promise((done) => {
+  const s = createServer().listen(0, "127.0.0.1", () => { const { port } = s.address(); s.close(() => done(port)); });
+});
 const results = [];
 const ok = (name, pass, detail = "") => {
   results.push({ name, pass, detail });
@@ -20,7 +25,10 @@ const ok = (name, pass, detail = "") => {
 const run = (cmd, args, label) => {
   const r = spawnSync(cmd, args, { cwd: ROOT, shell: true, encoding: "utf8" });
   const out = (r.stdout ?? "") + (r.stderr ?? "");
-  ok(label, r.status === 0, out.trim().split("\n").slice(-1)[0]);
+  const lines = out.trim().split("\n");
+  // A crash ends in "Node.js v24…", which says nothing; show the error itself.
+  const error = r.status !== 0 && lines.find((l) => /^\s*(\w*Error|page\.\w+):/.test(l));
+  ok(label, r.status === 0, (error || lines.at(-1)).trim());
   return out;
 };
 
@@ -107,6 +115,17 @@ for (const f of htmlFiles) {
 }
 ok("no broken internal links or assets", missing.size === 0, [...missing.keys()].slice(0, 6).join(", "));
 ok("no third-party scripts or stylesheets", external.size === 0, [...external].join(", "));
+run("node", ["--no-warnings", "scripts/check-search.mjs"], "search finds what customers type");
+
+// Notes written for us must not ship in the page source. In .astro files use
+// {/* … */}, which the build drops; the two email_off markers are Cloudflare's.
+const notes = new Set();
+for (const f of htmlFiles) {
+  for (const m of readFileSync(f, "utf8").matchAll(/<!--([\s\S]*?)-->/g)) {
+    if (!/^\/?email_off$|^astro:/.test(m[1])) notes.add(m[1].trim().slice(0, 60));
+  }
+}
+ok("no developer notes in the page source", notes.size === 0, [...notes].slice(0, 3).join(" | "));
 ok("security.txt published", statSync(join(DIST, ".well-known", "security.txt"), { throwIfNoEntry: false })?.isFile() ?? false, "");
 
 const home = readFileSync(join(DIST, "index.html"), "utf8");
@@ -118,7 +137,8 @@ ok("homepage structured data parses", ld.length > 0 && ld.every(Boolean), `${ld.
 ok("local business schema present", ld.some((b) => b && /Business|LocalBusiness|Store/.test(b["@type"] ?? "")), "");
 
 // 2 + 3 — serve with production headers, then the browser passes
-const server = spawn("node", ["scripts/serve-headers.mjs", String(PORT)], { cwd: ROOT, shell: true, stdio: "ignore" });
+// No shell here: on Windows, killing the shell leaves the server running.
+const server = spawn(process.execPath, ["scripts/serve-headers.mjs", String(PORT)], { cwd: ROOT, stdio: "ignore" });
 await new Promise((r) => setTimeout(r, 2500));
 try {
   const res = await fetch(`http://127.0.0.1:${PORT}/`);

@@ -35,9 +35,10 @@ _Last updated: 2026-09-16._
 - **No third-party requests on page load** (fonts self-hosted via Fontsource);
   preflight fails if a third-party script or stylesheet appears.
 - **`/.well-known/security.txt`** (RFC 9116) names the security contact.
-- **Dependencies:** Astro 7.3.3; `npm audit` = 0 vulnerabilities (2026-09-17).
-  CI (`.github/workflows/website-preflight.yml`) runs `npm audit --audit-level=high`
-  and the full preflight on every push.
+- **Dependencies:** Astro 7.5.2; `npm audit` = nothing high or critical, 4
+  moderate with no fix released (2026-12-19). These are build tools; visitors
+  only receive static files. CI (`.github/workflows/website-preflight.yml`) runs
+  the preflight and `npm audit --audit-level=high` as separate jobs on every push.
 
 ## 3. Accounts to protect (the real attack surface)
 | Account | Risk if lost | Required |

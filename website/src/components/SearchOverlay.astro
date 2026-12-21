@@ -44,7 +44,7 @@ const suggestions = ["Black granite", "White marble", "600x1200 tiles", "Bathroo
 </div>
 
 <script>
-  import { expandQuery, matchesQuery } from "../lib/search-synonyms";
+  import { expandQuery, matchesQuery, fixSpelling, rankMatches } from "../lib/search-synonyms";
 
   type Item = { id: string; url: string; name: string; hall: string; category: string; finish: string; size: string; applications: string[]; image: string; colours: string[]; character: string[]; applicationTags: string[] };
 
@@ -103,8 +103,9 @@ const suggestions = ["Black granite", "White marble", "600x1200 tiles", "Bathroo
         load().then(render);
         return;
       }
-      const groups = expandQuery(q);
-      let list = items.filter((i) => groups.length && matchesQuery(haystack(i), groups));
+      const { query, fixed } = fixSpelling(q, items.map(haystack));
+      const groups = expandQuery(query);
+      let list = rankMatches(items.filter((i) => groups.length && matchesQuery(haystack(i), groups)), query);
       let closest = false;
       if (!list.length && groups.length > 1) {
         list = items
@@ -116,13 +117,13 @@ const suggestions = ["Black granite", "White marble", "600x1200 tiles", "Bathroo
       }
       const shown = list.slice(0, 6);
       status.textContent = list.length
-        ? `${closest ? "Closest matches" : `${list.length} match${list.length === 1 ? "" : "es"}`}${list.length > 6 ? " · showing 6" : ""}`
+        ? `${fixed ? `Showing “${query}” · ` : ""}${closest ? "Closest matches" : `${list.length} match${list.length === 1 ? "" : "es"}`}${list.length > 6 ? " · showing 6" : ""}`
         : "No match yet. Try another word, or ask us to source it.";
       results.innerHTML = shown
         .map(
           (i, n) => `<li role="option" id="so-${n}" style="--i:${n}" class="so-row"><a href="${i.url}" class="group flex items-center gap-4 py-3">
             ${i.image ? `<span class="block h-14 w-14 flex-shrink-0 overflow-hidden bg-charcoal"><img src="${i.image}" alt="" loading="lazy" class="eb-img h-full w-full object-cover" /></span>` : `<span class="h-14 w-14 flex-shrink-0 border border-paper/10"></span>`}
-            <span class="min-w-0 flex-1"><span class="block text-[0.6rem] uppercase tracking-[0.18em] text-brass">${esc(i.category === "Hall" ? "Showroom hall" : i.hall)}</span><span class="block truncate font-display text-xl text-paper group-hover:text-brass">${esc(i.name)}</span><span class="block truncate text-xs text-paper/50">${esc([i.finish, i.size].filter(Boolean).join(" · "))}</span></span>
+            <span class="min-w-0 flex-1"><span class="block text-[0.6rem] uppercase tracking-[0.18em] text-brass">${esc(i.category === "Hall" ? "Showroom hall" : i.category === "Buying guide" ? "Buying guide" : i.hall)}</span><span class="block truncate font-display text-xl text-paper group-hover:text-brass">${esc(i.name)}</span><span class="block truncate text-xs text-paper/50">${esc([i.finish, i.size].filter(Boolean).join(" · "))}</span></span>
             <span class="arrow text-brass" aria-hidden="true">&rarr;</span></a></li>`
         )
         .join("");

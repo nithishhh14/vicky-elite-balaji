@@ -67,6 +67,38 @@ Commit `2a39162`, preflight 24/24, checked at phone and desktop widths.
   The Google Maps share link of the listing, so Directions opens the listing
   instead of an address search.
 
+### Quality check (2026-12-19)
+- **GitHub's check had failed on every push since late September** and nobody
+  noticed: `npm audit` ran first and stopped the run on build-tool advisories,
+  so the website tests never started. Now two separate jobs. **After every
+  push, look at the result: `gh run list --limit 3`.**
+- Build tools updated (Astro 7.5.2, Vite, sharp, zod…): 12 advisories → 4
+  moderate, all one unfixed issue in Astro's SVG optimizer. Astro 7.5 needs
+  Node 22.23.4+, so `.node-version` is now 22.24.0; leaving it at 22.12 would
+  have broken the Cloudflare build.
+- **Site search** (both boxes share `src/lib/search-synonyms.ts`): spelling
+  help (`fixSpelling`), one ranking (`rankMatches`), the 17 landing pages in
+  the index as "Buying guide", and closets/taps/showers findable through the
+  sanitaryware hall. "kadapa", "cuddapah", "marbel", "parking tiles", "tap"
+  all found nothing before. `scripts/check-search.mjs` guards it in preflight:
+  add a line when a real customer word finds nothing.
+- **Light viewer** stretched a 4:3 picture to 16:9; it now takes the picture's
+  own shape and frames it like `object-fit: cover`.
+- Cloudflare rewrote every email link into a `/cdn-cgi/` 404; switched off with
+  `<!--email_off-->` in `BaseLayout.astro`. Keep both markers.
+- Developer notes were readable in the page source. Use `{/* */}`, never
+  `<!-- -->`, in `.astro` files; preflight checks it.
+- Privacy/terms "Last updated" showed the build date. Now a fixed date: **change
+  it by hand when the text changes.**
+- Preflight picks a free port, no longer leaves its server running, and shows
+  the real error when a step crashes. 27 checks.
+- Search Console: ~240 impressions a day (was ~100 mid-November). Mural pages
+  and Black Galaxy are "Discovered, not indexed"; requesting indexing is still
+  with the user.
+- Known and left alone: Cloudflare injects its analytics script and our CSP
+  blocks it (one console error per page). Turn Web Analytics off in the
+  Cloudflare dashboard to silence it.
+
 ### Bug sweep (2026-12-05)
 
 - Blue Sapphire product note told customers "Variety corrected by the client"

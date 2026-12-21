@@ -45,6 +45,11 @@ const { title, description, enquiryMessage, enquiry = {}, overlayHeader = false,
     <Seo title={title} description={description} path={Astro.url.pathname} lang={lang} alternate={alternate} image={image} />
   </head>
   <body class="min-h-screen">
+    {/* Cloudflare otherwise rewrites every mailto: into a /cdn-cgi/ link that is
+        a 404 until its decoder script runs: a dead link on every page for
+        crawlers, and for anyone the script fails for. These two markers are
+        Cloudflare's own opt-out. */}
+    <!--email_off-->
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-ink focus:px-4 focus:py-2 focus:text-paper">
       Skip to content
     </a>
@@ -92,5 +97,6 @@ const { title, description, enquiryMessage, enquiry = {}, overlayHeader = false,
       import "../scripts/shortlist";
       import "../scripts/phone";
     </script>
+    <!--/email_off-->
   </body>
 </html>

@@ -48,7 +48,7 @@ Two things, in one git repository:
 | Hosting | **Cloudflare Pages** (static). Domain + DNS also Cloudflare |
 | Repo | GitHub `nithishhh14/vicky-elite-balaji`, private, 77 commits |
 | Deploy | Push to `main` → Cloudflare builds → live in ~2–4 minutes. Branch push → private preview URL |
-| CI | GitHub Actions runs the full 24-check gate on every push |
+| CI | GitHub Actions runs the full 27-check gate on every push |
 
 **Content scale:** 89 products · 8 halls · 14 local landing pages · 129 built
 pages · 401 media files.
@@ -86,7 +86,7 @@ never be forgotten or faked:
 Hard rule: no generated or supplier photo may be presented as Elite Balaji's
 own stock or work. Automated checks enforce it.
 
-### Quality gate — `npm run preflight`, 24 checks
+### Quality gate — `npm run preflight`, 27 checks
 Content references resolve · astro check · build · page count · real domain ·
 robots ↔ domain · sitemap coverage · title 10–65 chars · description 50–160 ·
 canonical · OG image · H1 · lang · no placeholders · **no prices anywhere** ·
@@ -192,7 +192,7 @@ vicky_data/
 
 ### The intended update flow (built, not yet enforced)
 ```
-request → Vicky edits content on a branch → 24 checks run
+request → Vicky edits content on a branch → 27 checks run
         → Cloudflare preview URL → owner approves → merge → live in 2 min
 ```
 Nothing publishes itself. **Branch protection on GitHub is not yet enabled**,

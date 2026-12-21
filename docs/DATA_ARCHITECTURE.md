@@ -110,7 +110,7 @@ product JSON.
 | `serve-headers.mjs` | manual / preflight | serves `dist/` with the production security headers so the CSP is verified before deploy |
 | `shots.mjs` | manual | fixed screenshots for visual review |
 | `check-content.mjs` | `npm run check:content` | cross-record integrity: hallIds, image files on disk, alt text, landing-page patterns and `related` links, media-library references |
-| `preflight.mjs` | `npm run preflight` | all of the above plus SEO, sitemap, robots, price-leak and structured-data checks. **24 checks — the gate before deploy** (also run in GitHub Actions) |
+| `preflight.mjs` | `npm run preflight` | all of the above plus SEO, sitemap, robots, price-leak and structured-data checks. **27 checks — the gate before deploy** (also run in GitHub Actions) |
 
 ## 5. Agent side (Phase 1, live but separate)
 

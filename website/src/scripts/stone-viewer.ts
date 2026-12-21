@@ -1,15 +1,13 @@
 /**
- * Stone under gallery light — a real slab you can move the light across.
+ * A surface under gallery light: move the light across it.
  *
- * Why this exists: a photograph of granite shows you one lighting condition.
- * Stone doesn't work like that. Black Galaxy is nearly plain under flat light
- * and full of bronze fire under a raking beam, which is exactly the thing a
- * customer standing in the yard tilts a sample to see. This lets them do that
- * on a phone.
+ * Why this exists: a photograph shows one lighting condition. Relief and gloss
+ * only show when the light moves, which is why a customer in the showroom
+ * tilts a sample. This lets them do that on a phone.
  *
- * It renders OUR photographs, not a generated material. The albedo is the
- * client's own slab photo; the relief and gloss are derived from it. So what
- * the visitor tilts is genuinely the stone we sell.
+ * Since 2026-12-03 it shows the embossed printed tile, which is a generated
+ * concept picture, not a photograph of stock. The page says so ("Concept
+ * visual · finishes simulated"); keep that label while the picture is one.
  *
  * Cost discipline, because the page is 1.5MB and that is a competitive
  * advantage worth keeping:
@@ -78,10 +76,7 @@ async function start(
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 16 / 9, 0.1, 100);
-  // Framed so the slab fills the canvas: at fov 32 the visible height is
-  // 2*d*tan(16°), so d ≈ height/0.573. A hair further back for a margin.
-  camera.position.set(0, 0.12, 2.95);
-  camera.lookAt(0, 0, 0);
+  // Where it stands is worked out in resize(), from the frame and the picture.
 
   // A gallery, not a showroom: one hard key light the visitor owns, and just
   // enough ambient to keep the shadows from going black.
@@ -93,13 +88,17 @@ async function start(
   scene.add(key.target);
 
   const loader = new THREE.TextureLoader();
-  const plane = new THREE.PlaneGeometry(3.2, 1.8, 1, 1);
   const material = new THREE.MeshStandardMaterial({ roughness: 0.28, metalness: 0.0 });
-  const mesh = new THREE.Mesh(plane, material);
-  scene.add(mesh);
 
   let current = 0;
   await applySlab(THREE, loader, material, slabs[0]);
+
+  // The surface takes the picture's own proportions. It was a fixed 16:9 once,
+  // which drew a 4:3 picture a third too wide.
+  const PLANE_W = 3.2;
+  const picture = material.map!.image as { width: number; height: number };
+  const PLANE_H = PLANE_W * (picture.height / picture.width);
+  scene.add(new THREE.Mesh(new THREE.PlaneGeometry(PLANE_W, PLANE_H, 1, 1), material));
   poster?.setAttribute("hidden", "");
   hint?.removeAttribute("hidden");
 
@@ -110,12 +109,16 @@ async function start(
   let dragging = false;
   let visible = true;
   let needsRender = true;
+  let centreX = 0; // middle of the visible part of the surface, set by resize()
+  const aimLight = (x: number, y: number) => {
+    key.position.set(centreX + x * 2.6, LIGHT_HEIGHT * (0.35 + y * 0.5), 2.2 + Math.abs(x) * 0.4);
+    needsRender = true;
+  };
   const setLightFromPointer = (clientX: number, clientY: number) => {
     const r = canvas.getBoundingClientRect();
     const x = ((clientX - r.left) / r.width) * 2 - 1;
     const y = -(((clientY - r.top) / r.height) * 2 - 1);
-    key.position.set(x * 2.6, LIGHT_HEIGHT * (0.35 + y * 0.5), 2.2 + Math.abs(x) * 0.4);
-    needsRender = true;
+    aimLight(x, y);
   };
 
   canvas.addEventListener("pointerdown", (e) => {
@@ -177,8 +180,7 @@ async function start(
       }
       const x = Math.max(-1, Math.min(1, (e.gamma - base.g) / 25));
       const y = Math.max(-1, Math.min(1, (base.b - e.beta) / 25));
-      key.position.set(x * 2.6, LIGHT_HEIGHT * (0.35 + y * 0.5), 2.2 + Math.abs(x) * 0.4);
-      needsRender = true;
+      aimLight(x, y);
     });
   };
   if ("DeviceOrientationEvent" in window && window.matchMedia("(pointer: coarse)").matches) {
@@ -204,6 +206,16 @@ async function start(
     const h = canvas.clientHeight || Math.round(w * (9 / 16));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
+    // Like CSS object-fit: cover. Show as much of the picture as fills the
+    // frame, with a hair to spare so its edge never shows. On a narrow frame
+    // lean right, where the flower is; the poster's object-position matches.
+    const seenH = Math.min(PLANE_H, PLANE_W / camera.aspect) * 0.98;
+    const lean = camera.aspect < 1.2 ? 0.88 : 0.5;
+    const shift = (lean - 0.5) * (PLANE_W - seenH * camera.aspect);
+    key.position.x += shift - centreX;
+    key.target.position.x = shift;
+    centreX = shift;
+    camera.position.set(shift, 0, seenH / (2 * Math.tan(((camera.fov / 2) * Math.PI) / 180)));
     camera.updateProjectionMatrix();
     needsRender = true;
   };

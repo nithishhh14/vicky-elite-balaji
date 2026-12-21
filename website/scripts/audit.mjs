@@ -33,7 +33,10 @@ const note = (route, msg) => {
 
 for (const route of routes) {
   const page = await context.newPage();
-  await page.goto(BASE + route, { waitUntil: "networkidle" });
+  // One retry: a busy machine can time out a single load out of 200+, and that
+  // is not a markup problem. A page that fails twice still stops the audit.
+  const open = () => page.goto(BASE + route, { waitUntil: "networkidle" });
+  await open().catch(open);
   const found = await page.evaluate(() => {
     const out = [];
     const visible = (el) => {

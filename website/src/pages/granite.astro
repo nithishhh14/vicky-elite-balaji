@@ -84,7 +84,7 @@ const hero = stock.find((m) => m.slug === "black-markino-slab") ?? stock[0];
     </div>
   </section>
 
-  <!-- Leathered & lappato collection: the textured finishes, surfaced first. -->
+  {/* Leathered & lappato collection: the textured finishes, surfaced first. */}
   {textured.length > 0 && (
     <section class="bg-charcoal-deep pb-16 pt-4 text-paper">
       <div class="mx-auto max-w-7xl px-5 lg:px-8">
@@ -112,7 +112,7 @@ const hero = stock.find((m) => m.slug === "black-markino-slab") ?? stock[0];
     </section>
   )}
 
-  <!-- Specimens: one large material photograph per variety. -->
+  {/* Specimens: one large material photograph per variety. */}
   <section id="specimens" class="scroll-mt-24 bg-paper py-20">
     <div class="mx-auto max-w-7xl px-5 lg:px-8">
       <div class="flex flex-wrap items-end justify-between gap-6">
@@ -126,9 +126,9 @@ const hero = stock.find((m) => m.slug === "black-markino-slab") ?? stock[0];
         </div>
       </div>
 
-      <!-- Slab stage: choose a colour family, then finish, then use. The large
+      {/* Slab stage: choose a colour family, then finish, then use. The large
            real photograph crossfades to the first matching slab; the strip
-           below it holds every match, like walking along a rack of slabs. -->
+           below it holds every match, like walking along a rack of slabs. */}
       {stageFirst && (
         <div data-family-stage class="mt-10 grid grid-cols-1 overflow-hidden bg-charcoal-deep text-paper lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
           <div class="relative aspect-[4/3] overflow-hidden bg-charcoal lg:aspect-auto lg:min-h-[34rem]">
@@ -198,7 +198,7 @@ const hero = stock.find((m) => m.slug === "black-markino-slab") ?? stock[0];
     </div>
   </section>
 
-  <!-- Applications -->
+  {/* Applications */}
   <section class="bg-charcoal-deep py-20 text-paper">
     <div class="mx-auto max-w-7xl px-5 lg:px-8">
       <p class="text-xs uppercase tracking-[0.3em] text-brass">Where granite goes</p>
@@ -222,7 +222,7 @@ const hero = stock.find((m) => m.slug === "black-markino-slab") ?? stock[0];
     </div>
   </section>
 
-  <!-- Finishes -->
+  {/* Finishes */}
   <section class="bg-card py-20">
     <div class="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[0.8fr_1.2fr] lg:px-8">
       <div class="reveal">
@@ -243,7 +243,7 @@ const hero = stock.find((m) => m.slug === "black-markino-slab") ?? stock[0];
     </div>
   </section>
 
-  <!-- Custom fabrication -->
+  {/* Custom fabrication */}
   <section class="bg-paper py-20">
     <div class="mx-auto flex max-w-7xl flex-col gap-10 px-5 lg:flex-row lg:items-center lg:px-8">
       <div class="grid flex-1 grid-cols-3 gap-3">
@@ -260,7 +260,7 @@ const hero = stock.find((m) => m.slug === "black-markino-slab") ?? stock[0];
     </div>
   </section>
 
-  <!-- Source more -->
+  {/* Source more */}
   {sourceMore && (
     <section class="border-t border-line bg-card py-16">
       <div class="mx-auto max-w-7xl px-5 lg:px-8">

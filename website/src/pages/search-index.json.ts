@@ -1,5 +1,8 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
+import { loadGuides, guideProducts, guideHero } from "../lib/guides";
+import { byOrder } from "../lib/order";
+import { sanitarywareCategories } from "../lib/stone-varieties";
 import { deriveColours, deriveCharacterTags, deriveApplicationTags } from "../lib/facets";
 
 // Build-time search index over the real product dataset only — no invented
@@ -33,7 +36,13 @@ export const GET: APIRoute = async () => {
     category: "Hall",
     finish: "",
     size: "",
-    applications: h.data.applications,
+    // The sanitaryware hall also presents closets, taps and showers, which
+    // have no product pages of their own; without these words a search for
+    // "tap" or "toilet" found nothing.
+    applications:
+      h.id === "sanitaryware"
+        ? [...h.data.applications, ...sanitarywareCategories.flatMap((c) => [c.label, c.blurb, ...c.varieties.map((v) => v.name)])]
+        : h.data.applications,
     image: h.data.heroImage || "",
     colours: [] as string[],
     character: [] as string[],
@@ -88,6 +97,27 @@ export const GET: APIRoute = async () => {
     },
   ];
 
-  const items = [...products, ...hallEntries, ...serviceEntries, ...pageEntries];
+  // The "<material> in Coimbatore" pages: real answers to "parking tiles" or
+  // "elevation tiles", which no single product is named after.
+  const all = (await getCollection("products")).sort(byOrder);
+  const guideEntries = (await loadGuides()).map((g) => {
+    const hero = guideHero(g, guideProducts(g, all));
+    return {
+      id: `guide-${g.id}`,
+      url: `/${g.id}/`,
+      name: g.data.h1,
+      hall: hallName(g.data.match.halls?.[0] ?? hero?.data.hallId ?? "tiles"),
+      category: "Buying guide",
+      finish: "",
+      size: "",
+      applications: [g.data.eyebrow],
+      image: hero?.data.image ?? "",
+      colours: [] as string[],
+      character: [] as string[],
+      applicationTags: [] as string[],
+    };
+  });
+
+  const items = [...products, ...hallEntries, ...serviceEntries, ...pageEntries, ...guideEntries];
   return new Response(JSON.stringify(items), { headers: { "Content-Type": "application/json" } });
 };

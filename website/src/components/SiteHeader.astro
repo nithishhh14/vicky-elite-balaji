@@ -76,9 +76,9 @@ const tiles = [
 ];
 ---
 
-<!-- Fixed on every page. Non-overlay pages reserve the header's resting
+{/* Fixed on every page. Non-overlay pages reserve the header's resting
      height with a spacer, so the scroll convergence below never moves content
-     (no layout shift). -->
+     (no layout shift). */}
 <header
   id="site-header"
   data-overlay={overlay ? "true" : "false"}
@@ -89,10 +89,10 @@ const tiles = [
 
   <div class="header-bar flex w-full items-center justify-between gap-8 px-5 lg:px-8 2xl:px-12">
     <a href="/" class="header-brand flex min-w-0 items-center gap-3 leading-none" aria-label="Elite Balaji Stones & Ceramics, home">
-      <!-- The client's exact emblem (supplied 2026-09-15), used as-is: only
+      {/* The client's exact emblem (supplied 2026-09-15), used as-is: only
            cropped, scaled, and the outer teal backdrop made transparent.
            Never redraw or restyle it (client instruction). Full-resolution
-           original cutout: /media/brand/logo-emblem.png. -->
+           original cutout: /media/brand/logo-emblem.png. */}
       <img
         src="/media/brand/logo-emblem-240.png"
         alt=""
@@ -101,14 +101,14 @@ const tiles = [
         height="56"
         class="header-logo h-14 w-auto flex-shrink-0 sm:h-[4.4rem] xl:h-[4.1rem]"
       />
-      <!-- Wordmark set in engraved metallic gold, after the reference mockup. -->
+      {/* Wordmark set in engraved metallic gold, after the reference mockup. */}
       <span class="header-wordmark relative flex min-w-0 flex-col items-center">
         <span class="gold-engraved font-display text-[1.6rem] font-semibold leading-[0.95] whitespace-nowrap sm:text-[2.55rem] xl:text-[2.4rem]">Elite Balaji</span>
-        <!-- The taglines hang below the name rather than sitting in flow. The
+        {/* The taglines hang below the name rather than sitting in flow. The
              lockup is centred in the bar, so anything in flow under the name
              pushes it above the menu's line; hanging them keeps "Elite Balaji"
              on the same optical line as HOME at every breakpoint, with no
-             per-size offsets to maintain. -->
+             per-size offsets to maintain. */}
         <span class="absolute inset-x-0 top-full flex flex-col items-center">
           <span class="mt-1 flex items-center gap-2 text-[0.5rem] uppercase tracking-[0.34em] text-[#d6ad5f] whitespace-nowrap sm:text-[0.6rem]">
             <span class="hidden h-px w-4 bg-gradient-to-r from-transparent to-[#d6ad5f] sm:block" aria-hidden="true"></span>
@@ -195,8 +195,8 @@ const tiles = [
     </div>
   </div>
 
-  <!-- Secondary strip, reference wording, real destinations. On scroll it
-       folds up into the bar while a brass hairline draws across. -->
+  {/* Secondary strip, reference wording, real destinations. On scroll it
+       folds up into the bar while a brass hairline draws across. */}
   <div class="header-sub hidden lg:grid">
     <div class="header-sub-inner overflow-hidden">
       <div class="flex w-full items-start justify-end gap-5 px-8 2xl:px-12">
@@ -213,7 +213,7 @@ const tiles = [
   </div>
   <span class="header-rule" aria-hidden="true"></span>
 
-  <!-- Products: an architectural material panel, not a dropdown. -->
+  {/* Products: an architectural material panel, not a dropdown. */}
   <div id="materials-menu" hidden data-state="closed" class="mega-panel hidden xl:block" role="region" aria-label="Products">
     <div class="mega-inner mx-auto max-w-7xl px-8">
       <div class="grid grid-cols-[1.35fr_1fr] gap-10 py-8">
@@ -276,11 +276,11 @@ const tiles = [
     </div>
   </div>
 
-  <!-- Menu drawer: available at every width (the reference shows a
-       hamburger everywhere); full-height on phones. -->
+  {/* Menu drawer: available at every width (the reference shows a
+       hamburger everywhere); full-height on phones. */}
   <nav id="site-menu" aria-label="Site menu" hidden data-state="closed" class="drawer">
     <div class="drawer-inner mx-auto grid max-w-7xl gap-8 px-5 py-8 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
-      <!-- Phones: pictures first. Products had no entry in the first screen. -->
+      {/* Phones: pictures first. Products had no entry in the first screen. */}
       <ul class="grid grid-cols-3 gap-2 sm:hidden">
         {tiles.map((t) => (
           <li class="drawer-item">

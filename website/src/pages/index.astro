@@ -67,10 +67,10 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
   overlayHeader
   alternate="/ta/"
 >
-  <!-- 01 — Cinematic hero: black → gold line → showroom concept settles in → type. -->
+  {/* 01 — Cinematic hero: black → gold line → showroom concept settles in → type. */}
   <section data-hero-intro class="relative isolate flex min-h-[82svh] items-end overflow-hidden bg-charcoal-deep pb-16 md:min-h-[92svh] md:items-center pt-36 text-paper lg:min-h-[max(92svh,780px)] lg:pt-44">
-    <!-- Image layer: resolves from the dark field, then drifts very slowly.
-         data-depth adds a few px of pointer parallax on fine pointers. -->
+    {/* Image layer: resolves from the dark field, then drifts very slowly.
+         data-depth adds a few px of pointer parallax on fine pointers. */}
     <div data-depth="14" data-hero-depth class="absolute inset-y-0 right-0 w-full overflow-hidden lg:w-[68%]">
       {videoZones.hero ? (
         <AmbientVideo poster={videoZones.hero.poster} posterAlt="" src={videoZones.hero.src} webm={videoZones.hero.webm} mobileSrc={videoZones.hero.mobileSrc} eager aspectClass="h-full w-full" class="absolute inset-0" />
@@ -94,8 +94,8 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
     <span data-intro-line class="pointer-events-none absolute left-0 top-1/2 z-10 h-px w-full bg-gradient-to-r from-transparent via-brass to-transparent" aria-hidden="true"></span>
 
     <div class="relative z-10 mx-auto w-full max-w-7xl px-5 lg:px-8">
-      <!-- The brand name already sits in the header; the hero opens with the
-           reference mockup's eyebrow instead of repeating it. -->
+      {/* The brand name already sits in the header; the hero opens with the
+           reference mockup's eyebrow instead of repeating it. */}
       <p data-hero-seq="eyebrow" class="text-[0.7rem] uppercase leading-[1.9] tracking-[0.5em] text-paper/80 sm:text-sm">Natural beauty<br />Timeless spaces</p>
       <h1 class="mt-4 font-display text-[clamp(2.75rem,12vw,7.25rem)] font-medium uppercase leading-[0.92]">
         <span class="sr-only">Elite Balaji </span>
@@ -114,8 +114,8 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
             </a>
           </Magnet>
         </div>
-        <!-- One primary, one secondary. "Talk to our team" and "Request a
-             quote" were the same action twice; a third choice slows the first. -->
+        {/* One primary, one secondary. "Talk to our team" and "Request a
+             quote" were the same action twice; a third choice slows the first. */}
         <a href={waLink("Hi Elite Balaji, I'd like to talk to your team about a project.")} target="_blank" rel="noopener" class="link-gold inline-flex min-h-12 items-center px-5 py-3.5 text-xs uppercase tracking-[0.2em] text-paper/85 max-md:hidden">WhatsApp us</a>
       </div>
     </div>
@@ -133,7 +133,7 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
     </p>
   </section>
 
-  <!-- 02 — Material worlds + verified trust bar -->
+  {/* 02 — Material worlds + verified trust bar */}
   <section id="materials" class="scroll-mt-24 bg-paper pb-12 pt-8">
     <h2 class="sr-only">Our materials</h2>
     <div data-gsap-stagger class="worlds mx-auto grid max-w-[96rem] grid-cols-2 gap-3 px-4 sm:px-6 lg:grid-cols-5 lg:gap-4 lg:px-8 xl:flex">
@@ -170,7 +170,7 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
     </div>
   </section>
 
-  <!-- 03 — Find your material -->
+  {/* 03 — Find your material */}
   <section class="marble-veins bg-charcoal-deep py-20 text-paper">
     <div class="mx-auto max-w-7xl px-5 lg:px-8">
       <div class="flex items-center gap-4"><span data-gsap-line class="block h-px w-12 bg-brass" aria-hidden="true"></span><p class="text-xs uppercase tracking-[0.3em] text-brass">Find your material</p></div>
@@ -180,7 +180,7 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
     </div>
   </section>
 
-  <!-- 04 — Featured real materials: granite specimens from our yard -->
+  {/* 04 — Featured real materials: granite specimens from our yard */}
   <section class="bg-paper py-20">
     <div class="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-6 px-5 lg:px-8">
       <div>
@@ -206,10 +206,10 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
     </ul>
   </section>
 
-  <!-- 03b — the slab under a light the visitor controls -->
+  {/* 03b — the slab under a light the visitor controls */}
   <StoneViewer />
 
-  <!-- Phones: printed murals, the page Google visitors click most. -->
+  {/* Phones: printed murals, the page Google visitors click most. */}
   <section class="bg-paper py-20 sm:hidden">
     <div class="px-5">
       <p class="text-xs uppercase tracking-[0.2em] text-mustard-dark">Printed tile murals · our work</p>
@@ -228,7 +228,7 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
     </div>
   </section>
 
-  <!-- 05 — Custom stonecraft -->
+  {/* 05 — Custom stonecraft */}
   <section class="bg-charcoal-deep py-20 text-paper">
     <div class="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:px-8">
       <div>
@@ -257,7 +257,7 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
     </div>
   </section>
 
-  <!-- 06 — Applications -->
+  {/* 06 — Applications */}
   <section class="bg-card py-20">
     <div class="mx-auto max-w-7xl px-5 lg:px-8">
       <div class="flex items-center gap-4"><span data-gsap-line class="block h-px w-12 bg-brass" aria-hidden="true"></span><p class="text-xs uppercase tracking-[0.3em] text-mustard-dark">Applications</p></div>
@@ -287,7 +287,7 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
     </div>
   </section>
 
-  <!-- 06b — Free site measurement (client offer, 2026-09-16) -->
+  {/* 06b — Free site measurement (client offer, 2026-09-16) */}
   <section class="relative isolate overflow-hidden bg-charcoal py-20 text-paper">
     <img src="/media/illustrative/laying-measurement.jpg" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover opacity-20" loading="lazy" />
     <div class="absolute inset-0 bg-gradient-to-r from-charcoal via-charcoal/90 to-charcoal/40" aria-hidden="true"></div>
@@ -337,7 +337,7 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
     </div>
   </section>
 
-  <!-- 07 — Why Elite Balaji -->
+  {/* 07 — Why Elite Balaji */}
   <section class="bg-paper py-20">
     <div class="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[0.8fr_1.2fr] lg:px-8">
       <div>
@@ -361,7 +361,7 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
     </div>
   </section>
 
-  <!-- 08 — Brands -->
+  {/* 08 — Brands */}
   <section class="border-y border-line bg-card py-14">
     <div class="mx-auto max-w-7xl px-5 text-center lg:px-8">
       <p class="text-xs uppercase tracking-[0.3em] text-mustard-dark">Brands &amp; collections we work with</p>
@@ -373,7 +373,7 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
     </div>
   </section>
 
-  <!-- 09 — Local service area -->
+  {/* 09 — Local service area */}
   <section class="bg-paper py-20">
     <div class="mx-auto grid max-w-7xl gap-12 px-5 md:grid-cols-2 lg:px-8">
       <div>
@@ -402,7 +402,7 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
     </div>
   </section>
 
-  <!-- 10 — Showroom transformation -->
+  {/* 10 — Showroom transformation */}
   <section class="relative isolate overflow-hidden bg-charcoal-deep py-24 text-paper">
     {videoZones.showroom ? (
       <AmbientVideo poster={videoZones.showroom.poster} posterAlt="" src={videoZones.showroom.src} webm={videoZones.showroom.webm} mobileSrc={videoZones.showroom.mobileSrc} aspectClass="h-full w-full" class="absolute inset-0 opacity-45" />
@@ -424,7 +424,7 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
     </div>
   </section>
 
-  <!-- 11 — Request a quote + source it -->
+  {/* 11 — Request a quote + source it */}
   <section id="quote" class="scroll-mt-24 bg-charcoal py-20 text-paper">
     <div class="mx-auto grid max-w-7xl gap-14 px-5 lg:grid-cols-[0.8fr_1.2fr] lg:px-8">
       <div>
@@ -442,7 +442,7 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
     </div>
   </section>
 
-  <!-- 12 — Final CTA -->
+  {/* 12 — Final CTA */}
   <section class="marble-veins bg-charcoal-deep py-24 text-center text-paper">
     <p class="text-xs uppercase tracking-[0.4em] text-paper/50">{business.tagline}</p>
     <h2 class="engraved-gold mt-4 font-display text-5xl italic sm:text-7xl">{business.subTagline}</h2>

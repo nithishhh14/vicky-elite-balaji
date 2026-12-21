@@ -49,7 +49,12 @@ const TERM_SYNONYMS: Record<string, string[]> = {
   marble: ["marble", "statuario", "carrara", "calacatta", "veined"],
   quartz: ["quartz", "engineered"],
   kota: ["kota"],
+  // The town is spelled three ways; the catalogue uses "Kadappa".
   kadappa: ["kadappa", "cuddapah"],
+  kadapa: ["kadappa", "cuddapah"],
+  cuddapah: ["kadappa", "cuddapah"],
+  athangudi: ["athangudi"],
+  chettinad: ["chettinad", "athangudi"],
   toilet: ["wc", "ewc", "closet", "toilet"],
   commode: ["wc", "ewc", "closet", "toilet"],
   wc: ["wc", "ewc", "closet", "toilet"],
@@ -99,11 +104,18 @@ const TERM_SYNONYMS: Record<string, string[]> = {
   sandstone: ["sandstone"],
   stone: ["stone", "granite", "kota", "kadappa", "marble", "limestone"],
   ceramic: ["ceramic"],
+  // Listed only so it is never "corrected" to gloss.
+  glass: ["glass"],
   // Embossed / 3D prints are made to order under custom tile printing.
   embossed: ["embossed", "printed"],
   "3d": ["embossed", "printed"],
   photo: ["printed"],
   mural: ["mural", "printed"],
+  // Deity murals are printed to order from any artwork.
+  god: ["mural", "printed"],
+  murugan: ["mural", "printed"],
+  ganesha: ["mural", "printed"],
+  vinayagar: ["mural", "printed"],
   // Tamil / Tanglish: seeded conservatively; extend as confirmed.
   tharai: ["floor", "flooring"],
   kal: ["stone", "granite", "kota", "kadappa"],
@@ -129,7 +141,66 @@ const TERM_SYNONYMS: Record<string, string[]> = {
 
 // Also mood words ("luxury bathroom", "beautiful floor"): they describe taste,
 // not a product attribute, so they must not filter results down to nothing.
-const STOPWORDS = new Set(["for", "the", "a", "an", "and", "in", "of", "with", "my", "to", "type", "design", "designs", "best", "near", "me", "i", "want", "need", "something", "some", "luxury", "luxurious", "premium", "beautiful", "modern", "nice", "good", "new", "latest", "look", "looking"]);
+const STOPWORDS = new Set(["for", "the", "a", "an", "and", "in", "of", "with", "my", "to", "type", "design", "designs", "best", "near", "me", "i", "want", "need", "something", "some", "luxury", "luxurious", "premium", "beautiful", "modern", "nice", "good", "new", "latest", "look", "looking",
+  // Where and how to buy, not what: "granite price in coimbatore" means granite.
+  "price", "prices", "rate", "rates", "cost", "shop", "shops", "store", "showroom", "dealer", "dealers", "supplier", "suppliers", "buy", "online", "available", "finish", "colour", "color",
+  "coimbatore", "karamadai", "mettupalayam", "nilgiris", "india"]);
+
+// Edit distance where swapping two neighbouring letters counts as one slip
+// ("marbel"). Stops early once a word is further away than `max`.
+function distance(a: string, b: string, max: number): number {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let before: number[] = [];
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const row = [i];
+    for (let j = 1; j <= b.length; j++) {
+      row[j] = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) row[j] = Math.min(row[j], before[j - 2] + 1);
+    }
+    if (Math.min(...row) > max) return max + 1;
+    before = prev;
+    prev = row;
+  }
+  return prev[b.length];
+}
+
+// Spelling help. Only a word that appears nowhere in the catalogue is touched:
+// it is swapped for the nearest word that does ("grannite" -> "granite"), one
+// slip for short words and two for longer ones, and the caller says so on
+// screen. Words we know, short words, sizes and Tamil script are left alone.
+export function fixSpelling(raw: string, haystacks: string[]): { query: string; fixed: boolean } {
+  let q = raw.toLowerCase().trim();
+  for (const [re, rep] of PHRASES) q = q.replace(re, rep);
+  const seen = new Map<string, number>();
+  let fixed = false;
+  const words = q.split(/\s+/).map((w) => {
+    const singular = w.length > 3 && /[^s]s$/.test(w) ? w.slice(0, -1) : w;
+    if (!/^[a-z]{4,}$/.test(w) || STOPWORDS.has(w) || w in TERM_SYNONYMS || singular in TERM_SYNONYMS) return w;
+    if (haystacks.some((h) => h.includes(singular))) return w;
+    if (!seen.size) {
+      for (const h of haystacks) for (const v of h.toLowerCase().match(/[a-z]{4,}/g) ?? []) seen.set(v, (seen.get(v) ?? 0) + 1);
+      // A word we have synonyms for is the likelier meaning in a tie.
+      for (const k of Object.keys(TERM_SYNONYMS)) if (/^[a-z]{4,}$/.test(k)) seen.set(k, (seen.get(k) ?? 0) + 1000);
+    }
+    const max = singular.length < 6 ? 1 : 2;
+    let best = "";
+    let bestD = max + 1;
+    for (const [v, n] of seen) {
+      // People rarely miss the first letter; insisting on it keeps guesses sane.
+      if (v[0] !== singular[0]) continue;
+      const d = distance(singular, v, max);
+      if (d < bestD || (d === bestD && d <= max && n > (seen.get(best) ?? 0))) {
+        best = v;
+        bestD = d;
+      }
+    }
+    if (!best || bestD > max) return w;
+    fixed = true;
+    return best;
+  });
+  return { query: fixed ? words.join(" ") : raw, fixed };
+}
 
 export function expandQuery(raw: string): string[][] {
   let q = raw.toLowerCase().trim();
@@ -154,6 +225,20 @@ export function expandQuery(raw: string): string[][] {
       }
       return [...alts];
     });
+}
+
+// Order for results that already match: the word in the product's own name
+// first, then its category, so "marble" leads with marble slabs. A word
+// counts from its start only: "kota" must not lead with "Akota Grey".
+export function rankMatches<T extends { name: string; category: string }>(list: T[], query: string): T[] {
+  const words = query.toLowerCase().split(/\s+/).filter((w) => w.length > 2 && !STOPWORDS.has(w)).map((w) => (w.length > 3 && /[^s]s$/.test(w) ? w.slice(0, -1) : w));
+  if (!words.length) return list;
+  const starts = (text: string, w: string) => (" " + text.toLowerCase()).split(/[^\p{L}\p{M}\p{N}]+/u).some((t) => t.startsWith(w));
+  const score = (i: T) => words.reduce((n, w) => n + (starts(i.name, w) ? 2 : 0) + (starts(i.category, w) ? 1 : 0), 0);
+  return list
+    .map((item, i) => ({ item, i, s: score(item) }))
+    .sort((a, b) => b.s - a.s || a.i - b.i)
+    .map((x) => x.item);
 }
 
 export function matchesQuery(haystack: string, groups: string[][]): boolean {

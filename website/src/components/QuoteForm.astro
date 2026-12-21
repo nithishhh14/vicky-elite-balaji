@@ -24,9 +24,9 @@ const label = dark ? "block text-[0.65rem] uppercase tracking-[0.18em] text-pape
 ---
 
 <div class:list={["quote-form", dark ? "text-paper" : "text-ink"]} data-quote-root={id}>
-  <!-- Nothing here is required. It sends through WhatsApp, which already
+  {/* Nothing here is required. It sends through WhatsApp, which already
        shows us the sender's name and number, so asking for them first only
-       stopped people at the door. -->
+       stopped people at the door. */}
   <form id={id} novalidate aria-describedby={`${id}-note`}>
     <div class="grid gap-4 sm:grid-cols-2">
       <label class={label}>What do you need?
