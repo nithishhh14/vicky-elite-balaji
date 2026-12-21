@@ -3,6 +3,15 @@
 _Last updated: 2026-10-25 — health check after a month away; SEO scheduler made robust (timeouts, retries, hidden launch, exit codes, self-repairing history, no repeat proposals). Previous: 2026-09-24 — site live, SEO agent, 3D viewer. See `docs/DECISIONS.md`._
 
 
+## 2026-12-21 — quality check (LIVE, commit `248853f`)
+- Preflight 27/27; GitHub check green on Linux (first time since late
+  September); Cloudflare branch preview built on Node 22.24.0 and passed 22
+  phone/desktop customer journeys; live recrawl: 213 pages, no broken links.
+- Fixed: CI that never reached the website tests, build-tool advisories,
+  search that found nothing for common spellings, stretched light viewer,
+  Cloudflare email rewriting, developer notes in page source, build-date
+  "Last updated". Details: `docs/NEXT_SESSION.md` → "Quality check".
+
 ## 2026-10-25 (evening) — ceramic tiles section (LIVE)
 
 - Owner: ceramic is in stock but can't be photographed yet; the site had no

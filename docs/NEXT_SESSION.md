@@ -67,7 +67,7 @@ Commit `2a39162`, preflight 24/24, checked at phone and desktop widths.
   The Google Maps share link of the listing, so Directions opens the listing
   instead of an address search.
 
-### Quality check (2026-12-19)
+### Quality check (2026-12-19 → 21, LIVE `248853f`)
 - **GitHub's check had failed on every push since late September** and nobody
   noticed: `npm audit` ran first and stopped the run on build-tool advisories,
   so the website tests never started. Now two separate jobs. **After every
