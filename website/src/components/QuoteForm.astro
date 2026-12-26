@@ -18,8 +18,8 @@ const materials = ["Granite", "Marble", "Tiles", "Quartz", "Kota stone", "Kadapp
 const timelines = ["Immediately", "Within 1 month", "1–3 months", "Just planning"];
 
 const field = dark
-  ? "mt-1.5 w-full border border-paper/20 bg-paper/5 px-3.5 py-3 text-sm text-paper placeholder:text-paper/35 focus:border-brass focus:outline-none"
-  : "mt-1.5 w-full border border-line bg-paper px-3.5 py-3 text-sm text-ink placeholder:text-ink-soft/50 focus:border-brass focus:outline-none";
+  ? "mt-1.5 w-full border border-paper/20 bg-paper/5 px-3.5 py-3 text-sm text-paper placeholder:text-paper/60 focus:border-brass focus:outline-none"
+  : "mt-1.5 w-full border border-line bg-paper px-3.5 py-3 text-sm text-ink placeholder:text-ink-soft/90 focus:border-brass focus:outline-none";
 const label = dark ? "block text-[0.65rem] uppercase tracking-[0.18em] text-paper/70" : "block text-[0.65rem] uppercase tracking-[0.18em] text-ink-soft";
 ---
 
@@ -75,12 +75,12 @@ const label = dark ? "block text-[0.65rem] uppercase tracking-[0.18em] text-pape
       </div>
     </details>
 
-    <p id={`${id}-note`} class:list={["mt-4 text-xs leading-relaxed", dark ? "text-paper/55" : "text-ink-soft"]}>
+    <p id={`${id}-note`} class:list={["mt-4 text-xs leading-relaxed", dark ? "text-paper/65" : "text-ink-soft"]}>
       Opens WhatsApp with your message written for you. Add photos there if you have any. Nothing is stored on this site.
     </p>
 
     <div class="mt-5 flex flex-col gap-2 sm:flex-row">
-      <button type="submit" value="whatsapp" class="min-h-12 flex-1 bg-gradient-to-r from-brass to-mustard-dark px-6 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-paper hover:brightness-110 transition">
+      <button type="submit" value="whatsapp" class="min-h-12 flex-1 bg-gradient-to-r from-brass-deep to-mustard-dark px-6 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-paper hover:brightness-110 transition">
         Send on WhatsApp
       </button>
       <button type="submit" value="email" class:list={["min-h-12 border px-6 py-3.5 text-xs uppercase tracking-[0.2em] transition-colors", dark ? "border-paper/30 hover:border-brass" : "border-line hover:border-brass"]}>

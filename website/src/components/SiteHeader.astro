@@ -87,30 +87,30 @@ const tiles = [
 >
   <div class="header-glass" aria-hidden="true"></div>
 
-  <div class="header-bar flex w-full items-center justify-between gap-8 px-5 lg:px-8 2xl:px-12">
-    <a href="/" class="header-brand flex min-w-0 items-center gap-3 leading-none" aria-label="Elite Balaji Stones & Ceramics, home">
+  <div class="header-bar flex w-full items-center justify-between gap-2 px-4 min-[360px]:px-5 sm:gap-8 lg:px-8 2xl:px-12">
+    <a href="/" class="header-brand flex min-w-0 items-center gap-3 max-[359px]:gap-2 leading-none" aria-label="Elite Balaji Stones & Ceramics, home">
       {/* The client's exact emblem (supplied 2026-09-15), used as-is: only
            cropped, scaled, and the outer teal backdrop made transparent.
            Never redraw or restyle it (client instruction). Full-resolution
            original cutout: /media/brand/logo-emblem.png. */}
       <img
-        src="/media/brand/logo-emblem-240.png"
+        src="/media/brand/logo-emblem-240.webp"
         alt=""
         aria-hidden="true"
         width="59"
         height="56"
-        class="header-logo h-14 w-auto flex-shrink-0 sm:h-[4.4rem] xl:h-[4.1rem]"
+        class="header-logo h-14 w-auto max-[359px]:h-10 flex-shrink-0 sm:h-[4.4rem] xl:h-[4.1rem]"
       />
       {/* Wordmark set in engraved metallic gold, after the reference mockup. */}
       <span class="header-wordmark relative flex min-w-0 flex-col items-center">
-        <span class="gold-engraved font-display text-[1.6rem] font-semibold leading-[0.95] whitespace-nowrap sm:text-[2.55rem] xl:text-[2.4rem]">Elite Balaji</span>
+        <span class="gold-engraved font-display text-[1.6rem] font-semibold leading-[0.95] whitespace-nowrap max-[359px]:text-[1.3rem] sm:text-[2.55rem] xl:text-[2.4rem]">Elite Balaji</span>
         {/* The taglines hang below the name rather than sitting in flow. The
              lockup is centred in the bar, so anything in flow under the name
              pushes it above the menu's line; hanging them keeps "Elite Balaji"
              on the same optical line as HOME at every breakpoint, with no
              per-size offsets to maintain. */}
         <span class="absolute inset-x-0 top-full flex flex-col items-center">
-          <span class="mt-1 flex items-center gap-2 text-[0.5rem] uppercase tracking-[0.34em] text-[#d6ad5f] whitespace-nowrap sm:text-[0.6rem]">
+          <span class="mt-1 flex items-center gap-2 text-[0.5rem] uppercase tracking-[0.34em] text-[#d6ad5f] whitespace-nowrap max-[359px]:text-[0.42rem] max-[359px]:tracking-[0.28em] sm:text-[0.6rem]">
             <span class="hidden h-px w-4 bg-gradient-to-r from-transparent to-[#d6ad5f] sm:block" aria-hidden="true"></span>
             Stones &amp; Ceramics
             <span class="hidden h-px w-4 bg-gradient-to-l from-transparent to-[#d6ad5f] sm:block" aria-hidden="true"></span>
@@ -203,7 +203,7 @@ const tiles = [
         {secondary.map((link, i) => (
           <>
             {i > 0 && <span class="sub-sep text-paper/25" aria-hidden="true">|</span>}
-            <a href={link.href} class="sub-link whitespace-nowrap text-[0.62rem] uppercase tracking-[0.25em] text-paper/55" style={`--i:${i}`}>
+            <a href={link.href} class="sub-link whitespace-nowrap text-[0.62rem] uppercase tracking-[0.25em] text-paper/65" style={`--i:${i}`}>
               {link.label}
             </a>
           </>
@@ -392,7 +392,16 @@ const tiles = [
       toggle.addEventListener("click", function () { setMenu(menu.getAttribute("data-state") !== "open"); });
       menu.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
       document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && menu.getAttribute("data-state") === "open") { setMenu(false); toggle.focus(); }
+        if (menu.getAttribute("data-state") !== "open") return;
+        if (e.key === "Escape") { setMenu(false); toggle.focus(); }
+        // The page behind is covered, so Tab goes round the menu and its button.
+        if (e.key === "Tab") {
+          var stops = [toggle].concat(Array.prototype.filter.call(menu.querySelectorAll("a[href], button, summary"), function (el) { return el.getClientRects().length; }));
+          var at = stops.indexOf(document.activeElement);
+          var to = e.shiftKey ? (at <= 0 ? stops.length - 1 : at - 1) : (at + 1) % stops.length;
+          e.preventDefault();
+          stops[to].focus();
+        }
       });
     }
 

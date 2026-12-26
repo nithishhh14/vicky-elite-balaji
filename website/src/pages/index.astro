@@ -128,7 +128,7 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
       <p class="text-[0.7rem] uppercase leading-[2] tracking-[0.3em] text-paper/80">Build<br />Better Spaces</p>
     </div>
 
-    <p data-hero-seq="caption" class="absolute bottom-3 left-5 z-10 text-[0.55rem] uppercase tracking-[0.15em] text-paper/35 lg:left-8">
+    <p data-hero-seq="caption" class="absolute bottom-3 left-5 z-10 text-[0.55rem] uppercase tracking-[0.15em] text-paper/65 lg:left-8">
       {videoZones.hero ? videoZones.hero.label : "Illustrative showroom concept · our Karamadai showroom is being renovated"}
     </p>
   </section>
@@ -141,7 +141,7 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
         <a href={w.href} data-sheen class:list={["material-card group relative isolate block aspect-[4/5] overflow-hidden bg-charcoal-deep lg:aspect-[3/4] xl:aspect-auto xl:h-[min(36rem,66vh)] xl:min-h-[27rem]", i === 4 && "col-span-2 aspect-[16/9] lg:col-span-1"]}>
           <img src={w.image} srcset={thumb(w.image)} alt="" class="world-img absolute inset-0 h-full w-full object-cover" loading="lazy" />
           <div class="absolute inset-0 bg-gradient-to-t from-charcoal-deep/90 via-charcoal-deep/20 to-transparent"></div>
-          <span class="absolute left-4 top-4 whitespace-nowrap text-[0.5rem] uppercase tracking-[0.2em] text-paper/60">{w.credit}</span>
+          <span class="absolute left-3 top-3 max-w-[calc(100%-1.5rem)] bg-charcoal-deep/70 px-2 py-1 text-[0.5rem] uppercase tracking-[0.16em] text-paper/90">{w.credit}</span>
           <div class="absolute inset-x-0 bottom-0 p-4 sm:p-5">
             <span class="world-rule block h-px w-8 bg-brass" aria-hidden="true"></span>
             <h3 class="material-name mt-3 font-display text-2xl leading-tight text-paper sm:text-3xl xl:w-[10rem]">{w.label}</h3>
@@ -163,7 +163,7 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
           </div>
         ))}
       </dl>
-      <a href="#quote" class="inline-flex min-h-12 flex-shrink-0 items-center justify-center gap-3 self-start bg-gradient-to-r from-brass to-mustard-dark px-8 py-4 text-xs uppercase tracking-[0.22em] text-paper shadow-lift hover:brightness-110 transition lg:self-center">
+      <a href="#quote" class="inline-flex min-h-12 flex-shrink-0 items-center justify-center gap-3 self-start bg-gradient-to-r from-brass-deep to-mustard-dark px-8 py-4 text-xs uppercase tracking-[0.22em] text-paper shadow-lift hover:brightness-110 transition lg:self-center">
         Request a quote
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
@@ -195,7 +195,7 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
           <div class="absolute right-2 top-2 z-10"><SaveButton product={p} hallName="Granite & Marbles" variant="overlay" /></div>
           <a href={`/products/${p.id}/`} class="group block">
             <div data-sheen class="overflow-hidden bg-charcoal-deep">
-              <img src={p.data.image.replace(/\.jpg$/, "-720.jpg")} alt={p.data.imageAlt} class="aspect-[3/4] w-full object-cover eb-img" loading="lazy" width="540" height="720" />
+              <img src={p.data.image.replace(/\.jpg$/, "-720.jpg")} srcset={thumb(p.data.image)} alt={p.data.imageAlt} class="aspect-[3/4] w-full object-cover eb-img" loading="lazy" width="540" height="720" />
             </div>
             <span class="eb-rule mt-3" aria-hidden="true"></span>
             <p class="mt-2 font-display text-2xl leading-tight group-hover:text-mustard-dark">{p.data.name.replace(" Granite", "")}</p>
@@ -223,7 +223,7 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
           </a>
         ))}
       </div>
-      <a href={waLink("Hi Elite Balaji, I'd like a printed tile mural. I'll send my picture and wall size:")} target="_blank" rel="noopener" class="mt-6 flex min-h-12 items-center justify-center bg-gradient-to-r from-brass to-mustard-dark px-6 text-paper">Send your picture on WhatsApp</a>
+      <a href={waLink("Hi Elite Balaji, I'd like a printed tile mural. I'll send my picture and wall size:")} target="_blank" rel="noopener" class="mt-6 flex min-h-12 items-center justify-center bg-gradient-to-r from-brass-deep to-mustard-dark px-6 text-paper">Send your picture on WhatsApp</a>
       <a href="/custom-printed-tiles-coimbatore/" class="mt-2 flex min-h-12 items-center justify-center text-mustard-dark">How printed tiles work &rarr;</a>
     </div>
   </section>
@@ -238,7 +238,7 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
         <p class="mt-6 max-w-md text-paper/70 leading-relaxed">Engraved name plates and welcome signs, tulsi madams and pooja units, granite tables and benches. Every piece shown here is our own work, delivered across India.</p>
         <a href="/custom/#tile-printing" class="group mt-6 flex max-w-md items-center gap-4 border border-paper/15 p-3 hover:border-brass max-sm:hidden">
           <img src="/media/client/display/printed-tile-balaji-720.jpg" alt="" class="h-16 w-24 flex-shrink-0 object-cover" loading="lazy" />
-          <span><span class="block font-display text-xl group-hover:text-brass">Custom tile printing</span><span class="text-[0.6rem] uppercase tracking-[0.16em] text-paper/55">Your image printed on tile · our work</span></span>
+          <span><span class="block font-display text-xl group-hover:text-brass">Custom tile printing</span><span class="text-[0.6rem] uppercase tracking-[0.16em] text-paper/65">Your image printed on tile · our work</span></span>
         </a>
         <ol class="mt-8 grid grid-cols-3 gap-4 text-[0.6rem] uppercase tracking-[0.16em] text-paper/70 sm:grid-cols-6 lg:grid-cols-3">
           {["Raw stone", "Design", "Engraving", "Finishing", "Installation", "Final piece"].map((s, i) => (
@@ -267,7 +267,7 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
           <a href={a.href} class="group relative block aspect-[4/5] overflow-hidden bg-charcoal-deep sm:aspect-[4/3]">
             <img src={a.image} srcset={thumb(a.image)} alt="" class="eb-img absolute inset-0 h-full w-full object-cover" loading="lazy" />
             <div class="absolute inset-0 bg-gradient-to-t from-charcoal-deep/90 via-charcoal-deep/35 to-transparent transition-opacity duration-700 group-hover:opacity-95"></div>
-            <span class="absolute left-3 top-3 text-[0.5rem] uppercase tracking-[0.2em] text-paper/60">{a.credit}</span>
+            <span class="absolute left-3 top-3 max-w-[calc(100%-1.5rem)] bg-charcoal-deep/70 px-2 py-1 text-[0.5rem] uppercase tracking-[0.16em] text-paper/90">{a.credit}</span>
             <div class="absolute inset-x-0 bottom-0 p-4 sm:p-5">
               <span class="eb-rule" aria-hidden="true"></span>
               <p class="mt-2 font-display text-xl text-paper sm:text-3xl">{a.label}</p>
@@ -313,7 +313,7 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
             href={waLink("Hi Elite Balaji, I'd like to book a free site measurement. Location: ___, rooms/areas: ___, preferred day: ___.")}
             target="_blank"
             rel="noopener"
-            class="btn-arrow inline-flex min-h-12 items-center gap-3 bg-gradient-to-r from-brass to-mustard-dark px-8 text-xs uppercase tracking-[0.2em] text-paper hover:brightness-110"
+            class="btn-arrow inline-flex min-h-12 items-center gap-3 bg-gradient-to-r from-brass-deep to-mustard-dark px-8 text-xs uppercase tracking-[0.2em] text-paper hover:brightness-110"
           >
             Book my measurement
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -420,7 +420,7 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
         <a href="/gallery/" class="inline-flex min-h-12 items-center border border-brass px-7 py-3.5 text-xs uppercase tracking-[0.2em] hover:bg-brass hover:text-charcoal-deep transition-colors">Explore the gallery</a>
         <a href={waLink("Hi Elite Balaji, could you share photos of your current stock?")} target="_blank" rel="noopener" class="inline-flex min-h-12 items-center px-5 text-xs uppercase tracking-[0.2em] underline decoration-brass underline-offset-8 hover:text-brass">Ask for stock photos</a>
       </div>
-      <p class="mt-10 text-[0.55rem] uppercase tracking-[0.18em] text-paper/35">Background: illustrative concept render, not a photograph of our showroom</p>
+      <p class="mt-10 text-[0.55rem] uppercase tracking-[0.18em] text-paper/65">Background: illustrative concept render, not a photograph of our showroom</p>
     </div>
   </section>
 
@@ -444,10 +444,10 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
 
   {/* 12 — Final CTA */}
   <section class="marble-veins bg-charcoal-deep py-24 text-center text-paper">
-    <p class="text-xs uppercase tracking-[0.4em] text-paper/50">{business.tagline}</p>
+    <p class="text-xs uppercase tracking-[0.4em] text-paper/65">{business.tagline}</p>
     <h2 class="engraved-gold mt-4 font-display text-5xl italic sm:text-7xl">{business.subTagline}</h2>
     <div class="mt-10 flex flex-wrap justify-center gap-3">
-      <a href={waLink("Hi Elite Balaji, I'd like to discuss a project.")} target="_blank" rel="noopener" class="inline-flex min-h-12 items-center bg-gradient-to-r from-brass to-mustard-dark px-8 py-4 text-xs uppercase tracking-[0.2em] hover:brightness-110">WhatsApp our team</a>
+      <a href={waLink("Hi Elite Balaji, I'd like to discuss a project.")} target="_blank" rel="noopener" class="inline-flex min-h-12 items-center bg-gradient-to-r from-brass-deep to-mustard-dark px-8 py-4 text-xs uppercase tracking-[0.2em] hover:brightness-110">WhatsApp our team</a>
       <a href={telLink()} class="inline-flex min-h-12 items-center border border-paper/40 px-8 py-4 text-xs uppercase tracking-[0.2em] hover:border-brass">Call {business.phoneDisplay}</a>
     </div>
   </section>

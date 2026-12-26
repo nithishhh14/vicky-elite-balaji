@@ -38,7 +38,7 @@ import { waLink } from "../lib/business";
     </div>
 
     <div id="search-results" class="mt-2 grid gap-4 sm:grid-cols-2"></div>
-    <button id="show-more" type="button" hidden class="mt-6 min-h-12 w-full border border-brass px-6 text-sm hover:bg-brass hover:text-paper sm:w-auto"></button>
+    <button id="show-more" type="button" hidden class="mt-6 min-h-12 w-full border border-brass px-6 text-sm hover:bg-brass hover:text-charcoal-deep sm:w-auto"></button>
 
     <div id="no-results" hidden class="mt-8 rounded-sm border border-line bg-card p-8 text-center">
       <p class="text-lg">Can't find what you're looking for?</p>
@@ -50,7 +50,7 @@ import { waLink } from "../lib/business";
         href={waLink("Hi Elite Balaji, I'm looking for a material that isn't in the online catalogue. Here's what I need:")}
         target="_blank"
         rel="noopener"
-        class="mt-4 inline-block rounded-full bg-gradient-to-r from-brass to-mustard-dark px-6 py-3 text-sm font-semibold uppercase tracking-wide text-paper hover:brightness-110 transition-colors"
+        class="mt-4 inline-block rounded-full bg-gradient-to-r from-brass-deep to-mustard-dark px-6 py-3 text-sm font-semibold uppercase tracking-wide text-paper hover:brightness-110 transition-colors"
       >
         Ask us to source it
       </a>
@@ -156,7 +156,7 @@ import { waLink } from "../lib/business";
 
         const wrap = document.createElement("div");
         const title = document.createElement("p");
-        title.className = "text-[0.65rem] uppercase tracking-[0.2em] text-ink-soft/70";
+        title.className = "text-[0.65rem] uppercase tracking-[0.2em] text-ink-soft";
         title.textContent = label;
         wrap.appendChild(title);
 
@@ -172,7 +172,7 @@ import { waLink } from "../lib/business";
             pill.textContent = value === "bathroom" ? "Bath Spaces" : value;
             const isActive = activeFacets[key].has(value);
             pill.className = isActive
-              ? "inline-flex min-h-10 items-center rounded-full bg-gradient-to-r from-brass to-mustard-dark px-3.5 text-xs font-semibold uppercase tracking-wide text-paper"
+              ? "inline-flex min-h-10 items-center rounded-full bg-gradient-to-r from-brass-deep to-mustard-dark px-3.5 text-xs font-semibold uppercase tracking-wide text-paper"
               : "inline-flex min-h-10 items-center rounded-full border border-line px-3.5 text-xs uppercase tracking-wide text-ink-soft hover:border-brass hover:text-mustard-dark transition-colors";
             pill.addEventListener("click", () => {
               if (activeFacets[key].has(value)) activeFacets[key].delete(value);

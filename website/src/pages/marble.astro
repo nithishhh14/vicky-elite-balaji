@@ -59,7 +59,7 @@ const compare = [
         <a href="#compare" class="inline-flex min-h-11 items-center border border-paper/30 px-4 hover:border-brass">Which one suits you?</a>
         <a href="#source" class="inline-flex min-h-11 items-center border border-paper/30 px-4 hover:border-brass">Varieties we source</a>
       </nav>
-      {hero && <p class="mt-8 text-[0.6rem] uppercase tracking-[0.2em] text-paper/45">{provenanceLabel.stock} · {hero.data.name}</p>}
+      {hero && <p class="mt-8 text-[0.6rem] uppercase tracking-[0.2em] text-paper/65">{provenanceLabel.stock} · {hero.data.name}</p>}
     </div>
   </section>
 
@@ -123,7 +123,7 @@ const compare = [
             </article>
           ))}
         </div>
-        <p class="mt-6 text-xs text-paper/45">Illustrative images show the look of each variety, not a specific slab in our yard. Natural marble varies from block to block.</p>
+        <p class="mt-6 text-xs text-paper/65">Illustrative images show the look of each variety, not a specific slab in our yard. Natural marble varies from block to block.</p>
       </div>
     </section>
   )}
@@ -146,7 +146,7 @@ const compare = [
               <img src={p.data.image} srcset={thumb(p.data.image)} alt={p.data.imageAlt} class="aspect-[2/1] w-full object-cover eb-img" loading="lazy" />
             </a>
             <a href={`/products/${p.id}/`} class="mt-3 block font-display text-xl leading-tight hover:text-brass">{p.data.name.replace(" Marble-look Tile", "")}</a>
-            <p class="text-[0.6rem] uppercase tracking-[0.16em] text-paper/50">{[p.data.brand, p.data.size, p.data.finish].filter(Boolean).join(" · ")}</p>
+            <p class="text-[0.6rem] uppercase tracking-[0.16em] text-paper/65">{[p.data.brand, p.data.size, p.data.finish].filter(Boolean).join(" · ")}</p>
           </li>
         ))}
       </ul>
@@ -219,7 +219,7 @@ const compare = [
     <h2 class="font-display text-4xl sm:text-5xl">Seen a marble you love elsewhere?</h2>
     <p class="mx-auto mt-4 max-w-xl text-paper/75">Send us the photo or name. We'll find the closest real slab or tile and share a rate.</p>
     <div class="mt-8 flex flex-wrap justify-center gap-3">
-      <a href={waLink("Hi Elite Balaji, I'm looking for this marble (photo/name attached):")} target="_blank" rel="noopener" class="inline-flex min-h-12 items-center bg-gradient-to-r from-brass to-mustard-dark px-8 text-xs uppercase tracking-[0.2em] hover:brightness-110">Send the photo</a>
+      <a href={waLink("Hi Elite Balaji, I'm looking for this marble (photo/name attached):")} target="_blank" rel="noopener" class="inline-flex min-h-12 items-center bg-gradient-to-r from-brass-deep to-mustard-dark px-8 text-xs uppercase tracking-[0.2em] hover:brightness-110">Send the photo</a>
       <a href={telLink()} class="inline-flex min-h-12 items-center border border-paper/40 px-8 text-xs uppercase tracking-[0.2em] hover:border-brass">Call us</a>
     </div>
   </section>

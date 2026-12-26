@@ -2,6 +2,12 @@
 // tapped picture carrying over into the product page.
 const ta = document.documentElement.lang.startsWith("ta");
 
+// A row of plain cards that scrolls sideways needs a keyboard stop; one that
+// fits, or that holds links to tab through, does not.
+document.querySelectorAll<HTMLElement>(".phone-swipe, .no-scrollbar").forEach((row) => {
+  if (row.scrollWidth > row.clientWidth + 1 && !row.querySelector("a, button")) row.tabIndex = 0;
+});
+
 document.querySelectorAll<HTMLElement>("[data-more]").forEach((grid) => {
   const total = grid.children.length;
   if (total <= 12) return;

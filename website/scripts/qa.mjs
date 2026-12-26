@@ -6,6 +6,7 @@
 // images shown without their "Illustrative image" label.
 import { chromium } from "playwright";
 import { readdirSync, statSync, mkdirSync } from "node:fs";
+import { availableParallelism } from "node:os";
 import { join, relative, sep } from "node:path";
 
 const BASE = process.argv[2] ?? "http://localhost:4322";
@@ -29,14 +30,23 @@ const viewports = [
   { name: "wide", width: 1920, height: 1080 },
   { name: "desktop", width: 1366, height: 900 },
   { name: "phone", width: 375, height: 812 },
+  { name: "small phone", width: 320, height: 640 },
 ];
 const screenshotRoutes = new Set(["/", "/halls/sanitaryware/", "/products/sanitary-quartz-sink-single/", "/halls/quartz/"]);
+
+// Up to three pages at a time: enough to be quick, while leaving memory and
+// processor for whatever else is open, so a busy machine causes no false timeouts.
+const LANES = Math.max(1, Math.min(3, Math.floor(availableParallelism() / 2)));
+const eachRoute = (visit) => {
+  const queue = [...routes];
+  return Promise.all(Array.from({ length: LANES }, async () => { while (queue.length) await visit(queue.shift()); }));
+};
 
 const browser = await chromium.launch();
 const problems = [];
 for (const vp of viewports) {
   const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, reducedMotion: "reduce" });
-  for (const route of routes) {
+  await eachRoute(async (route) => {
     const page = await context.newPage();
     const issues = [];
     page.on("console", (m) => m.type() === "error" && issues.push(`console: ${m.text()}`));
@@ -100,11 +110,21 @@ for (const vp of viewports) {
           if (x > 0 && y > 0) headerOverlap = Math.max(headerOverlap, Math.round(x));
         }
       }
-      return { broken, overflow, unlabelled, headerOverlap };
+      // On small phones the name once slid under the emblem beside it.
+      const emblem = document.querySelector("header .header-logo");
+      const words = document.querySelector("header .header-wordmark > span");
+      let brandOverlap = 0;
+      if (emblem && words) {
+        const range = document.createRange();
+        range.selectNodeContents(words);
+        brandOverlap = Math.round(emblem.getBoundingClientRect().right - range.getBoundingClientRect().left);
+      }
+      return { broken, overflow, unlabelled, headerOverlap, brandOverlap };
     });
     result.broken.forEach((s) => issues.push(`broken image: ${s}`));
     if (result.overflow > 1) issues.push(`horizontal overflow: ${result.overflow}px`);
     if (result.headerOverlap > 0) issues.push(`logo overlaps the nav by ${result.headerOverlap}px`);
+    if (result.brandOverlap > 0) issues.push(`emblem overlaps the name by ${result.brandOverlap}px`);
     result.unlabelled.forEach((s) => issues.push(`generated image without label: ${s}`));
     if (screenshotRoutes.has(route)) {
       const file = `${vp.name}${route.replace(/\//g, "_") || "_home"}.png`;
@@ -112,7 +132,7 @@ for (const vp of viewports) {
     }
     issues.forEach((i) => problems.push(`[${vp.name}] ${route} ${i}`));
     await page.close();
-  }
+  });
   await context.close();
 }
 await browser.close();

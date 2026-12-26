@@ -22,10 +22,12 @@
   --color-terracotta: #a3402a;
   --color-terracotta-dark: #7a2e1e;
   --color-mustard: #c48f2e;
-  --color-mustard-dark: #9c6f1f;
+  --color-mustard-dark: #825a18;
   --color-brass: #a3822f;
+  /* Button fill under ivory text: brass itself is too light to read on. */
+  --color-brass-deep: #856720;
   --color-line: #d9c6a0;
-  --color-whatsapp: #1f8a5b;
+  --color-whatsapp: #187349;
 
   --font-display: "Cormorant Garamond", "Times New Roman", serif;
   --font-ui: "Outfit", system-ui, sans-serif;
@@ -63,6 +65,7 @@
     background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-ui);
+    overflow-wrap: break-word;
   }
 
   h1, h2, h3, h4 {
@@ -369,6 +372,11 @@
   }
   .site-header:is([data-scrolled="true"], [data-drawer-open]) .header-wordmark {
     transform: translateX(-1.3rem) scale(0.76);
+  }
+  @media (max-width: 359px) {
+    .site-header:is([data-scrolled="true"], [data-drawer-open]) .header-wordmark {
+      transform: translateX(-0.8rem) scale(0.76);
+    }
   }
   .site-header:is([data-scrolled="true"], [data-drawer-open]) .header-subtag {
     opacity: 0;

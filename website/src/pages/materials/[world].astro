@@ -112,7 +112,7 @@ const categoriesWithStock = world.slug === "natural-stone"
       <h1 class="mt-2 font-display text-4xl sm:text-5xl">{world.label}</h1>
       <p class="mt-3 max-w-lg text-paper/80">{halls.map((h) => h.data.name).join(" · ")}</p>
       {flagship?.data.heroImage && imageBadge(flagship.data.heroImage) && (
-        <p class="mt-3 text-xs italic text-paper/50">{imageBadge(flagship.data.heroImage)}, not our stock</p>
+        <p class="mt-3 text-xs italic text-paper/65">{imageBadge(flagship.data.heroImage)}, not our stock</p>
       )}
     </div>
   </section>
@@ -182,7 +182,7 @@ const categoriesWithStock = world.slug === "natural-stone"
             <div class="border-t border-line/60 pt-8">
               <div class="flex flex-wrap items-baseline justify-between gap-3">
                 <h3 class="text-2xl">{cat.label}</h3>
-                <span class="text-xs uppercase tracking-wide text-ink-soft/60">
+                <span class="text-xs uppercase tracking-wide text-ink-soft">
                   {cat.matchedProducts.length > 0 ? `${cat.matchedProducts.length} confirmed in stock` : "Sourced on request"}
                 </span>
               </div>
@@ -209,7 +209,7 @@ const categoriesWithStock = world.slug === "natural-stone"
                   href={waLink(`Hi Elite Balaji, I'm interested in ${cat.label}. Please let me know what's currently available.`)}
                   target="_blank"
                   rel="noopener"
-                  class="rounded-full bg-brass/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wide text-mustard-dark hover:bg-brass hover:text-paper transition-colors"
+                  class="rounded-full bg-brass/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wide text-mustard-dark hover:bg-brass hover:text-charcoal-deep transition-colors"
                 >
                   Ask about {cat.label} &rarr;
                 </a>
@@ -237,7 +237,7 @@ const categoriesWithStock = world.slug === "natural-stone"
                 <h3 class="font-display text-2xl">{t.name}</h3>
                 {t.also && <p class="text-[0.6rem] uppercase tracking-[0.2em] text-brass">{t.also}</p>}
                 <p class="text-sm text-paper/75 leading-relaxed">{t.what}</p>
-                <p class="text-xs text-paper/50">Best for: {t.bestFor}</p>
+                <p class="text-xs text-paper/65">Best for: {t.bestFor}</p>
                 <div class="mt-auto pt-3">
                   {count > 0 ? (
                     <a href={`/search/?q=${encodeURIComponent(t.query)}`} class="inline-flex min-h-11 items-center text-xs uppercase tracking-[0.18em] text-brass hover:text-paper">Browse {count} in catalogue &rarr;</a>
@@ -260,13 +260,13 @@ const categoriesWithStock = world.slug === "natural-stone"
         <h2 class="mt-2 text-3xl">Sizes &amp; finishes</h2>
         <div class="mt-6 grid gap-8 sm:grid-cols-2">
           <div>
-            <p class="text-xs uppercase tracking-wide text-ink-soft/60">Sizes</p>
+            <p class="text-xs uppercase tracking-wide text-ink-soft">Sizes</p>
             <div class="mt-3 flex flex-wrap gap-2">
               {tileSizes.map((size) => <span class="rounded-full border border-line bg-card px-3.5 py-1.5 text-xs text-ink-soft">{size}</span>)}
             </div>
           </div>
           <div>
-            <p class="text-xs uppercase tracking-wide text-ink-soft/60">Finishes</p>
+            <p class="text-xs uppercase tracking-wide text-ink-soft">Finishes</p>
             <div class="mt-3 flex flex-wrap gap-2">
               {tileFinishes.map((finish) => <span class="rounded-full border border-line bg-card px-3.5 py-1.5 text-xs text-ink-soft">{finish}</span>)}
             </div>
@@ -319,7 +319,7 @@ const categoriesWithStock = world.slug === "natural-stone"
       ) : (
         <p class="mt-6 text-ink-soft">Photography for this world is being organised. WhatsApp us for what's in stock today.</p>
       )}
-      <a href={`/search/?material=${encodeURIComponent(halls[0]?.data.name ?? "")}`} class="mt-8 inline-block rounded-full bg-gradient-to-r from-brass to-mustard-dark px-6 py-3 text-sm font-semibold uppercase tracking-wide text-paper hover:brightness-110 transition-colors">
+      <a href={`/search/?material=${encodeURIComponent(halls[0]?.data.name ?? "")}`} class="mt-8 inline-block rounded-full bg-gradient-to-r from-brass-deep to-mustard-dark px-6 py-3 text-sm font-semibold uppercase tracking-wide text-paper hover:brightness-110 transition-colors">
         Filter &amp; search this world
       </a>
     </div>

@@ -18,10 +18,10 @@ const suggestions = ["Black granite", "White marble", "600x1200 tiles", "Bathroo
         autocomplete="off"
         spellcheck="false"
         placeholder="Search granite, marble, tiles…"
-        class="min-w-0 flex-1 bg-transparent font-display text-2xl text-paper placeholder:text-paper/35 focus:outline-none sm:text-3xl"
+        class="min-w-0 flex-1 bg-transparent font-display text-2xl text-paper placeholder:text-paper/60 focus:outline-none sm:text-3xl"
         aria-controls="search-overlay-results"
       />
-      <button type="button" data-search-close class="inline-flex h-10 flex-shrink-0 items-center px-2 text-[0.6rem] uppercase tracking-[0.2em] text-paper/55 hover:text-brass">Esc</button>
+      <button type="button" data-search-close class="inline-flex h-10 flex-shrink-0 items-center px-2 text-[0.6rem] uppercase tracking-[0.2em] text-paper/65 hover:text-brass">Esc</button>
     </form>
 
     <div class="max-h-[min(60svh,34rem)] overflow-y-auto px-5 py-5 sm:px-7">
@@ -33,7 +33,7 @@ const suggestions = ["Black granite", "White marble", "600x1200 tiles", "Bathroo
           ))}
         </ul>
       </div>
-      <p data-search-status class="mt-1 text-xs text-paper/50" aria-live="polite"></p>
+      <p data-search-status class="mt-1 text-xs text-paper/65" aria-live="polite"></p>
       <ul id="search-overlay-results" data-search-results class="mt-3 divide-y divide-paper/10" role="listbox"></ul>
       <a data-search-all href="/search/" class="btn-arrow mt-5 inline-flex min-h-11 items-center gap-3 text-xs uppercase tracking-[0.2em] text-brass hover:text-paper">
         Open the full catalogue search
@@ -123,7 +123,7 @@ const suggestions = ["Black granite", "White marble", "600x1200 tiles", "Bathroo
         .map(
           (i, n) => `<li role="option" id="so-${n}" style="--i:${n}" class="so-row"><a href="${i.url}" class="group flex items-center gap-4 py-3">
             ${i.image ? `<span class="block h-14 w-14 flex-shrink-0 overflow-hidden bg-charcoal"><img src="${i.image}" alt="" loading="lazy" class="eb-img h-full w-full object-cover" /></span>` : `<span class="h-14 w-14 flex-shrink-0 border border-paper/10"></span>`}
-            <span class="min-w-0 flex-1"><span class="block text-[0.6rem] uppercase tracking-[0.18em] text-brass">${esc(i.category === "Hall" ? "Showroom hall" : i.category === "Buying guide" ? "Buying guide" : i.hall)}</span><span class="block truncate font-display text-xl text-paper group-hover:text-brass">${esc(i.name)}</span><span class="block truncate text-xs text-paper/50">${esc([i.finish, i.size].filter(Boolean).join(" · "))}</span></span>
+            <span class="min-w-0 flex-1"><span class="block text-[0.6rem] uppercase tracking-[0.18em] text-brass">${esc(i.category === "Hall" ? "Showroom hall" : i.category === "Buying guide" ? "Buying guide" : i.hall)}</span><span class="block truncate font-display text-xl text-paper group-hover:text-brass">${esc(i.name)}</span><span class="block truncate text-xs text-paper/65">${esc([i.finish, i.size].filter(Boolean).join(" · "))}</span></span>
             <span class="arrow text-brass" aria-hidden="true">&rarr;</span></a></li>`
         )
         .join("");

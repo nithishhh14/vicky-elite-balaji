@@ -43,8 +43,11 @@ def _print(report: RunReport) -> int:
 #: The scheduled runs fire as the laptop wakes, often before Wi-Fi connects.
 TRANSIENT = ("TransportError", "TimeoutError", "timed out", "Unable to find the server",
              "ConnectionError", "ConnectionResetError", "10060", "getaddrinfo")
-RETRIES = 3
-RETRY_WAIT = 120  # seconds; long enough for a waking laptop to join Wi-Fi
+# 16 minutes in all. Three tries (4 minutes) was too few on 25 and 26 December
+# 2026: the laptop was awake but still offline. The scheduled task is stopped
+# after 20 minutes, so do not go much higher without raising that limit too.
+RETRIES = 9
+RETRY_WAIT = 120  # seconds
 
 #: How far back the daily job re-checks. Search Console revises recent days
 #: for a while, and a day fetched too early stores a zero that is wrong.

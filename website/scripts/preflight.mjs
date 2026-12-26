@@ -3,7 +3,7 @@
 //
 // 1. typecheck + build
 // 2. serves dist/ with the production security headers
-// 3. Playwright: every page x 2 viewports, then the interaction pass
+// 3. Playwright: every page x 4 screen sizes, then the interaction pass
 // 4. content/SEO checks over the built HTML (below)
 import { spawn, spawnSync } from "node:child_process";
 import { readFileSync, readdirSync, statSync } from "node:fs";
@@ -144,7 +144,7 @@ try {
   const res = await fetch(`http://127.0.0.1:${PORT}/`);
   const csp = res.headers.get("content-security-policy") ?? "";
   ok("security headers served", csp.includes("default-src 'self'") && !!res.headers.get("strict-transport-security"), csp.slice(0, 40) + "…");
-  const qa = run("node", ["scripts/qa.mjs", `http://127.0.0.1:${PORT}`], "playwright: all pages, 2 viewports, CSP on");
+  const qa = run("node", ["scripts/qa.mjs", `http://127.0.0.1:${PORT}`], "playwright: every page at 4 screen sizes, CSP on");
   run("node", ["scripts/audit.mjs", `http://127.0.0.1:${PORT}`], "markup audit: ids, alt, names, anchors, headings, links");
   const exp = run("node", ["scripts/experience.mjs", `http://127.0.0.1:${PORT}`, "preflight"], "playwright: interaction pass");
   const errs = [...exp.matchAll(/errors=(\d+)/g)].reduce((n, m) => n + Number(m[1]), 0);

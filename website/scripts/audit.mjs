@@ -9,6 +9,7 @@
 // (template leaks like "undefined" or "[object Object]").
 import { chromium } from "playwright";
 import { readdirSync, statSync } from "node:fs";
+import { availableParallelism } from "node:os";
 import { join, relative, sep } from "node:path";
 
 const BASE = process.argv[2] ?? "http://localhost:4322";
@@ -23,6 +24,14 @@ function pages(dir) {
 }
 const routes = pages(DIST).map((r) => (r === "/" ? "/" : r.replace(/\/?$/, "/")));
 
+// Up to three pages at a time: enough to be quick, while leaving memory and
+// processor for whatever else is open, so a busy machine causes no false timeouts.
+const LANES = Math.max(1, Math.min(3, Math.floor(availableParallelism() / 2)));
+const eachRoute = (visit) => {
+  const queue = [...routes];
+  return Promise.all(Array.from({ length: LANES }, async () => { while (queue.length) await visit(queue.shift()); }));
+};
+
 const browser = await chromium.launch();
 const context = await browser.newContext({ viewport: { width: 1366, height: 900 }, reducedMotion: "reduce" });
 const problems = new Map(); // message -> [routes]
@@ -31,7 +40,7 @@ const note = (route, msg) => {
   problems.get(msg).push(route);
 };
 
-for (const route of routes) {
+await eachRoute(async (route) => {
   const page = await context.newPage();
   // One retry: a busy machine can time out a single load out of 200+, and that
   // is not a markup problem. A page that fails twice still stops the audit.
@@ -111,7 +120,7 @@ for (const route of routes) {
   });
   found.forEach((m) => note(route, m));
   await page.close();
-}
+});
 await browser.close();
 
 if (!problems.size) {

@@ -116,8 +116,8 @@ const chip = "min-h-11 border border-paper/20 px-4 py-2 text-xs uppercase tracki
       <p class="mt-8 text-[0.65rem] uppercase tracking-[0.22em] text-brass">Material categories to explore</p>
       <ul data-list class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></ul>
       <div class="mt-6 flex flex-wrap items-center gap-4">
-        <a data-wa target="_blank" rel="noopener" class="min-h-11 bg-gradient-to-r from-brass to-mustard-dark px-6 py-3 text-xs uppercase tracking-[0.2em] text-paper hover:brightness-110">Ask our team about this</a>
-        <p class="text-xs text-paper/50">A quick guide based on general material properties, not a quote.</p>
+        <a data-wa target="_blank" rel="noopener" class="min-h-11 bg-gradient-to-r from-brass-deep to-mustard-dark px-6 py-3 text-xs uppercase tracking-[0.2em] text-paper hover:brightness-110">Ask our team about this</a>
+        <p class="text-xs text-paper/65">A quick guide based on general material properties, not a quote.</p>
       </div>
     </div>
   </div>
@@ -252,7 +252,7 @@ const chip = "min-h-11 border border-paper/20 px-4 py-2 text-xs uppercase tracki
         root.querySelector("[data-mm-count-label]").textContent = (allMatches.length === 1 ? "material matches" : "materials match") + (allMatches.length > 8 ? " · top 8 shown" : "");
         plist.innerHTML = matches.map(function (x, i) {
           var p = x.p;
-          return '<li class="mm-card w-[62vw] max-w-[15rem] flex-shrink-0 snap-start lg:w-auto lg:max-w-none" style="animation-delay:' + (i * 45) + 'ms"><a href="' + p.url + '" class="group block"><span class="block overflow-hidden bg-charcoal"><img src="' + p.image + '" alt="" loading="lazy" class="aspect-[4/3] w-full object-cover eb-img" /></span><span class="mt-2 block text-sm leading-snug text-paper group-hover:text-brass">' + esc(p.name) + '</span><span class="block text-[0.6rem] uppercase tracking-[0.16em] text-paper/50">' + esc(p.hall) + '</span></a></li>';
+          return '<li class="mm-card w-[62vw] max-w-[15rem] flex-shrink-0 snap-start lg:w-auto lg:max-w-none" style="animation-delay:' + (i * 45) + 'ms"><a href="' + p.url + '" class="group block"><span class="block overflow-hidden bg-charcoal"><img src="' + p.image + '" alt="" loading="lazy" class="aspect-[4/3] w-full object-cover eb-img" /></span><span class="mt-2 block text-sm leading-snug text-paper group-hover:text-brass">' + esc(p.name) + '</span><span class="block text-[0.6rem] uppercase tracking-[0.16em] text-paper/65">' + esc(p.hall) + '</span></a></li>';
         }).join("");
       }
       var score = {};
@@ -282,7 +282,7 @@ const chip = "min-h-11 border border-paper/20 px-4 py-2 text-xs uppercase tracki
         state.surface.map(function (s) { return surfaceLabels[s]; }).join(" & "),
         state.look[0], state.finish[0], state.size[0],
       ].filter(Boolean);
-      root.querySelector("[data-brief]").innerHTML = '<span class="text-paper/50">Your brief · </span>' + briefBits.map(esc).join(' <span class="text-brass">→</span> ');
+      root.querySelector("[data-brief]").innerHTML = '<span class="text-paper/65">Your brief · </span>' + briefBits.map(esc).join(' <span class="text-brass">→</span> ');
       var msg = "Hi Elite Balaji, I'm " + parts.join("; ") + ". Which materials would you suggest, and what's available?";
       root.querySelector("[data-wa]").href = "https://wa.me/" + phoneWa + "?text=" + encodeURIComponent(msg);
       empty.hidden = true;
