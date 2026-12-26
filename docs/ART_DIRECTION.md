@@ -26,7 +26,8 @@ chrome stays thin, tracked and quiet.
 | Night ground | `charcoal-deep` | `#0a0907` | Hero, header, dark bands |
 | Dark panel | `charcoal` | `#14120f` | Secondary dark sections |
 | Emerald marble | `bottle-dark` / `bottle` | `#142823` / `#1f3d33` | Marble zone behind hero type (with `.marble-veins`) |
-| Gold | `brass` → `mustard-dark` | `#a3822f` → `#9c6f1f` | Headline gradient first line, rules, borders, CTA fills |
+| Gold | `brass` → `mustard-dark` | `#a3822f` → `#825a18` | Headline gradient first line, rules, borders |
+| Button gold | `brass-deep` → `mustard-dark` | `#856720` → `#825a18` | CTA fills under ivory text |
 | Gold highlight | (inline) | `#f3d9a4` | Top stop of the "STONES &" gradient only |
 | Ivory ground | `paper` / `card` | `#f6efe1` / `#fbf6ec` | Category strip + trust bar, light content bands |
 | Body on light | `ink` / `ink-soft` | `#211f1c` / `#55493c` | Text on ivory |

@@ -3,6 +3,12 @@
 _Last updated: 2026-10-25 — health check after a month away; SEO scheduler made robust (timeouts, retries, hidden launch, exit codes, self-repairing history, no repeat proposals). Previous: 2026-09-24 — site live, SEO agent, 3D viewer. See `docs/DECISIONS.md`._
 
 
+## 2026-12-26 — readability and small-phone pass (LIVE `2482bc8`)
+- Readable text colours, small-phone header, keyboard menu, lighter pages,
+  Kadappa page answers its main search, longer retries for the SEO jobs, 0
+  build-tool advisories. Details: `docs/NEXT_SESSION.md` → "Readability and
+  small-phone pass".
+
 ## 2026-12-21 — quality check (LIVE, commit `248853f`)
 - Preflight 27/27; GitHub check green on Linux (first time since late
   September); Cloudflare branch preview built on Node 22.24.0 and passed 22

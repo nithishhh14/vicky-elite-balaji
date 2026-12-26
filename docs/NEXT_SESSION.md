@@ -67,6 +67,34 @@ Commit `2a39162`, preflight 24/24, checked at phone and desktop widths.
   The Google Maps share link of the listing, so Directions opens the listing
   instead of an address search.
 
+### Readability and small-phone pass (2026-12-26, LIVE `2482bc8`)
+- **Faint text** failed the readability standard (WCAG AA) on every page tried
+  (23 pages, phone and desktop). Text gold, button gold and WhatsApp green are
+  a shade darker, muted greys stronger. Values: `docs/DECISIONS.md`.
+- **Header on small phones:** the name slid under the emblem at 320 px and the
+  tagline touched it at 360 px. Fixed; `qa.mjs` now measures it and also visits
+  every page at 320 px.
+- Open menu keeps keyboard focus; side-scrolling rows are keyboard-reachable;
+  long email and Tamil words wrap; "From our stock" labels sit on a dark chip.
+- **Lighter pages:** the logo is a lossless WebP (same pixels, 93 -> 64 KB, on
+  every page) and granite photographs use the compact copies.
+- **Kadappa page** answers "What is Kadappa kal called in English?" (its
+  commonest search: 1,414 impressions, 12 clicks, 5-25 Dec). The hall page
+  title no longer duplicates it. Compare the click rate in late January.
+- **SEO jobs failed on 25 and 26 Dec:** laptop awake but offline for longer
+  than the 4 minutes of retries. Now 16 minutes (task limit is 20). Missed
+  days were re-fetched by hand.
+- **Build-tool advisories: 0.** `overrides` in `website/package.json` pin
+  patched css-select / css-what / domutils; remove them once svgo depends on
+  those versions itself.
+- `qa.mjs` and `audit.mjs` check several pages at once (every page still
+  checked): preflight takes about 5 minutes, was 10+.
+- Slow-phone test: granite page main photo 4.8 s -> 1.3 s; other pages about the
+  same. The gallery is still the heaviest (2.4 MB on a phone).
+- Known, minor: at 150% text size some image labels on small cards are trimmed.
+- Still not indexed on 26 Dec: the three printed-tile pages and Black Galaxy
+  ("Discovered" or "unknown to Google"). Requesting indexing is with the user.
+
 ### Quality check (2026-12-19 → 21, LIVE `248853f`)
 - **GitHub's check had failed on every push since late September** and nobody
   noticed: `npm audit` ran first and stopped the run on build-tool advisories,

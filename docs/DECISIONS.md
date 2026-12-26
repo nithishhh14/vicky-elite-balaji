@@ -789,3 +789,13 @@ timelines; keep `animation-timeline` in a separate rule from the `animation`
 shorthand or the minifier merges them and browsers drop both. The stone
 viewer frame needs its own aspect ratio: without it the canvas had zero
 height on phones. Tilt uses deviceorientation; iPhones need the button tap.
+
+## 2026-12-26 - Text gold and button gold darkened for readability
+
+Same palette and hues; only the shades that carry small text changed, because
+they measured 3.2-4.1:1 against the 4.5:1 standard:
+`mustard-dark` #9c6f1f -> #825a18, WhatsApp green #1f8a5b -> #187349, and a new
+`brass-deep` #856720 starts the button gradient under ivory text. `brass`
+#a3822f is unchanged for rules, borders and text on dark, but never put small
+text in it on ivory, or ivory text on it. On dark grounds the faintest text is
+`text-paper/65`; on ivory use `text-ink-soft` without an opacity.
