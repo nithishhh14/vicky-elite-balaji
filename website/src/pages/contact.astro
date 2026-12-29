@@ -1,4 +1,6 @@
 ---
+import WhenOpen from "../components/seasonal/WhenOpen.astro";
+import { openingLong, openingWeekday } from "../lib/season";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import QuoteForm from "../components/QuoteForm.astro";
@@ -93,8 +95,13 @@ import { business, telLink, waLink } from "../lib/business";
         </div>
         <a href={business.mapListing} target="_blank" rel="noopener" class="mt-3 inline-flex min-h-11 items-center text-sm text-ink-soft underline decoration-brass underline-offset-4 hover:text-ink">See our Google listing</a>
         <div class="mt-8 border-t border-line pt-6">
-          <p class="text-[0.65rem] uppercase tracking-[0.2em] text-mustard-dark">Showroom renovation</p>
-          <p class="mt-2 text-sm text-ink-soft leading-relaxed">While the work goes on, browse the catalogue online or talk to our team. We're happy to send photos of current stock.</p>
+          <p class="text-[0.65rem] uppercase tracking-[0.2em] text-mustard-dark">Visiting the showroom</p>
+          <p class="mt-2 text-sm text-ink-soft leading-relaxed">
+            <WhenOpen>
+              <Fragment slot="soon">Our Karamadai showroom opens on {openingWeekday}, {openingLong}. Until then, browse the catalogue here or message us, and we'll send photos of current stock.</Fragment>
+              <Fragment slot="open">Our Karamadai showroom is open. Message us what you're looking for before you set out, and we'll tell you what's in stock.</Fragment>
+            </WhenOpen>
+          </p>
         </div>
       </aside>
     </div>

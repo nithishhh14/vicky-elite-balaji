@@ -4,8 +4,13 @@ import { thumb } from "../lib/thumb";
 import { business } from "../lib/business";
 import { materialWorlds, alsoStockedHallIds } from "../lib/material-worlds";
 import { loadGuides } from "../lib/guides";
+import SeasonBar from "./seasonal/SeasonBar.astro";
 
-const guides = await loadGuides();
+// "Popular searches", in the order people actually search (Search Console and
+// Google Trends for Tamil Nadu, December 2026).
+const demand = ["wash-basins", "kitchen-sinks", "kadappa-stone", "granite-countertops", "athangudi-tiles", "custom-printed-tiles", "kota-stone", "parking-tiles"];
+const allGuides = await loadGuides();
+const guides = demand.flatMap((d) => allGuides.filter((g) => g.id === `${d}-coimbatore`));
 
 interface Props {
   // Homepage only: header floats transparent over the hero and gains its
@@ -86,6 +91,7 @@ const tiles = [
   class="site-header fixed inset-x-0 top-0 z-40 text-paper"
 >
   <div class="header-glass" aria-hidden="true"></div>
+  <SeasonBar lang={lang} />
 
   <div class="header-bar flex w-full items-center justify-between gap-2 px-4 min-[360px]:px-5 sm:gap-8 lg:px-8 2xl:px-12">
     <a href="/" class="header-brand flex min-w-0 items-center gap-3 max-[359px]:gap-2 leading-none" aria-label="Elite Balaji Stones & Ceramics, home">
@@ -212,6 +218,7 @@ const tiles = [
     </div>
   </div>
   <span class="header-rule" aria-hidden="true"></span>
+  <div class="season-lights" aria-hidden="true"></div>
 
   {/* Products: an architectural material panel, not a dropdown. */}
   <div id="materials-menu" hidden data-state="closed" class="mega-panel hidden xl:block" role="region" aria-label="Products">
@@ -262,7 +269,7 @@ const tiles = [
           <div class="mega-item mt-8" style={`--i:${materialGroups.length + 3}`}>
             <p class="text-[0.62rem] uppercase tracking-[0.2em] text-paper/60">Popular searches</p>
             <ul class="mt-2 grid grid-cols-2 gap-x-6 gap-y-1">
-              {guides.slice(0, 8).map((g) => (
+              {guides.map((g) => (
                 <li><a href={`/${g.id}/`} class="link-gold text-sm text-paper/90">{g.data.h1}</a></li>
               ))}
             </ul>

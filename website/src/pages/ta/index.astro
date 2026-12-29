@@ -10,6 +10,8 @@ import VisitStrip from "../../components/VisitStrip.astro";
 import { getCollection } from "astro:content";
 import { business, telLink, waLink } from "../../lib/business";
 import { businessTa } from "../../lib/business-ta";
+import { openingLongTa } from "../../lib/season";
+import WhenOpen from "../../components/seasonal/WhenOpen.astro";
 
 const halls = (await getCollection("halls"))
   .filter((h) => h.data.ta)
@@ -26,10 +28,12 @@ const hello = "வணக்கம் எலைட் பாலாஜி, என�
   enquiryMessage={hello}
   enquiry={{ label: "வாட்ஸ்அப்பில் கேளுங்கள்", shortLabel: "வாட்ஸ்அப்" }}
 >
-  <section class="relative isolate overflow-hidden bg-charcoal-deep text-paper">
+  <section data-sky="5" class="relative isolate overflow-hidden bg-charcoal-deep text-paper">
     <img src="/media/client/granite/black-galaxy-slabs.jpg" alt="எங்கள் யார்டில் உள்ள பிளாக் கேலக்ஸி கிரானைட் ஸ்லாப்கள்" class="absolute inset-0 h-full w-full object-cover opacity-40" fetchpriority="high" />
     <div class="absolute inset-0 bg-gradient-to-r from-charcoal-deep via-charcoal-deep/80 to-transparent" aria-hidden="true"></div>
-    <div class="relative mx-auto max-w-6xl px-5 pb-16 pt-36 lg:px-8 lg:pt-44">
+    <div class="relative z-10 mx-auto max-w-6xl px-5 pb-16 pt-36 lg:px-8 lg:pt-44">
+      <p data-phase="newyear" class="mb-4 text-2xl text-[#ecca86]">இனிய புத்தாண்டு நல்வாழ்த்துகள் 2027</p>
+      <p data-phase="pongal" class="mb-4 text-2xl text-[#ecca86]">இனிய பொங்கல் நல்வாழ்த்துகள்</p>
       <p class="text-base text-mustard">{businessTa.sinceLine}</p>
       <h1 class="mt-3 max-w-3xl font-display text-4xl font-semibold leading-tight sm:text-6xl">
         கிரானைட், மார்பிள், டைல்ஸ்: <span class="text-brass">ஒரே இடத்தில்</span>
@@ -81,7 +85,8 @@ const hello = "வணக்கம் எலைட் பாலாஜி, என�
   <section class="border-t border-line bg-paper">
     <div class="mx-auto grid max-w-6xl gap-10 px-5 py-16 lg:grid-cols-2 lg:px-8">
       <div class="min-w-0">
-        <h2 class="text-3xl font-semibold">எங்கள் ஷோரூம்</h2>
+        <h2 id="opening" class="scroll-mt-24 text-3xl font-semibold">எங்கள் ஷோரூம்</h2>
+        <p class="mt-5 text-lg font-semibold text-mustard-dark"><WhenOpen><Fragment slot="soon">ஷோரூம் திறப்பு: {openingLongTa}</Fragment><Fragment slot="open">ஷோரூம் திறந்துள்ளது</Fragment></WhenOpen></p>
         <p class="mt-5 text-lg text-ink">{businessTa.address}</p>
         <p class="mt-3 text-ink-soft"><a href={telLink()} class="text-ink underline underline-offset-4 hover:text-mustard-dark">{business.phoneDisplay}</a> · {business.contactPerson}</p>
         <div class="mt-6 flex flex-wrap gap-3">

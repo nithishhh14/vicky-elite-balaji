@@ -1,0 +1,28 @@
+---
+// The strip above the header: a greeting and the opening date, one line,
+// linking to the opening section. Folds away on scroll with the rest of the
+// header. Hidden unless SeasonHead marked the page.
+import { openingShort, openingShortTa } from "../../lib/season";
+interface Props { lang?: "en" | "ta" }
+const { lang = "en" } = Astro.props;
+const ta = lang === "ta";
+const href = ta ? "/ta/#opening" : "/#opening";
+---
+
+<a href={href} class:list={["season-bar", ta && "season-bar--ta"]} data-season-bar>
+  <span class="season-bar-line">
+    {ta ? (
+      <>
+        <span data-phase="newyear"><b>இனிய புத்தாண்டு</b><i aria-hidden="true"></i></span>
+        <span data-phase="pongal"><b>இனிய பொங்கல்</b><i aria-hidden="true"></i></span>
+        <span data-when="soon">ஷோரூம் திறப்பு: {openingShortTa}</span><span data-when="open">ஷோரூம் திறந்துள்ளது</span>
+      </>
+    ) : (
+      <>
+        <span data-phase="newyear"><b>Happy New Year 2027</b><i aria-hidden="true"></i></span>
+        <span data-phase="pongal"><b>Happy Pongal</b><i aria-hidden="true"></i></span>
+        <span data-when="soon">Showroom opens {openingShort}</span><span data-when="open">Showroom now open</span>
+      </>
+    )}
+  </span>
+</a>

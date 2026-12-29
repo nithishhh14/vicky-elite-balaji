@@ -13,6 +13,9 @@ import "@fontsource/cormorant-garamond/600.css";
 import "@fontsource/cormorant-garamond/500-italic.css";
 import "../styles/global.css";
 import "../styles/mobile.css";
+import "../styles/season.css";
+import SeasonHead from "../components/seasonal/SeasonHead.astro";
+import { openAtBuild } from "../lib/season";
 
 interface Props {
   title: string;
@@ -36,13 +39,14 @@ const { title, description, enquiryMessage, enquiry = {}, overlayHeader = false,
 ---
 
 <!doctype html>
-<html lang={lang === "ta" ? "ta-IN" : "en-IN"}>
+<html lang={lang === "ta" ? "ta-IN" : "en-IN"} data-showroom={openAtBuild ? "open" : "soon"}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <Seo title={title} description={description} path={Astro.url.pathname} lang={lang} alternate={alternate} image={image} />
+    <SeasonHead />
   </head>
   <body class="min-h-screen">
     {/* Cloudflare otherwise rewrites every mailto: into a /cdn-cgi/ link that is
@@ -96,6 +100,8 @@ const { title, description, enquiryMessage, enquiry = {}, overlayHeader = false,
       import "../scripts/motion-gsap";
       import "../scripts/shortlist";
       import "../scripts/phone";
+      // Festive days only; every other day the file is never downloaded.
+      if (document.documentElement.hasAttribute("data-fireworks")) import("../scripts/fireworks");
     </script>
     <!--/email_off-->
   </body>

@@ -1,0 +1,7 @@
+---
+// One sentence before the showroom opens, another after. Both are in the
+// page; the stylesheet shows the one that is true today.
+//   <WhenOpen><Fragment slot="soon">…</Fragment><Fragment slot="open">…</Fragment></WhenOpen>
+---
+
+<span data-when="soon"><slot name="soon" /></span><span data-when="open"><slot name="open" /></span>

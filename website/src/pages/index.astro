@@ -12,6 +12,7 @@ import AmbientVideo from "../components/AmbientVideo.astro";
 import StoneViewer from "../components/StoneViewer.astro";
 import { videoZones } from "../lib/video-zones";
 import { byOrder } from "../lib/order";
+import ShowroomOpening from "../components/seasonal/ShowroomOpening.astro";
 
 const products = await getCollection("products");
 const bySlug = (slug: string) => mediaLibrary.find((m) => m.slug === slug)!;
@@ -68,7 +69,7 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
   alternate="/ta/"
 >
   {/* 01 — Cinematic hero: black → gold line → showroom concept settles in → type. */}
-  <section data-hero-intro class="relative isolate flex min-h-[82svh] items-end overflow-hidden bg-charcoal-deep pb-16 md:min-h-[92svh] md:items-center pt-36 text-paper lg:min-h-[max(92svh,780px)] lg:pt-44">
+  <section data-hero-intro data-sky="6" class="relative isolate flex min-h-[82svh] items-end overflow-hidden bg-charcoal-deep pb-16 md:min-h-[92svh] md:items-center pt-36 text-paper lg:min-h-[max(92svh,780px)] lg:pt-44">
     {/* Image layer: resolves from the dark field, then drifts very slowly.
          data-depth adds a few px of pointer parallax on fine pointers. */}
     <div data-depth="14" data-hero-depth class="absolute inset-y-0 right-0 w-full overflow-hidden lg:w-[68%]">
@@ -96,7 +97,11 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
     <div class="relative z-10 mx-auto w-full max-w-7xl px-5 lg:px-8">
       {/* The brand name already sits in the header; the hero opens with the
            reference mockup's eyebrow instead of repeating it. */}
-      <p data-hero-seq="eyebrow" class="text-[0.7rem] uppercase leading-[1.9] tracking-[0.5em] text-paper/80 sm:text-sm">Natural beauty<br />Timeless spaces</p>
+      <div data-hero-seq="eyebrow">
+        <p data-phase="none" class="text-[0.7rem] uppercase leading-[1.9] tracking-[0.5em] text-paper/80 sm:text-sm">Natural beauty<br />Timeless spaces</p>
+        <p data-phase="newyear" class="font-display text-3xl italic lining-nums leading-tight text-[#ecca86] sm:text-4xl">Happy New Year 2027<span lang="ta" class="mt-1 block text-lg not-italic text-paper/85 sm:text-xl">இனிய புத்தாண்டு நல்வாழ்த்துகள்</span></p>
+        <p data-phase="pongal" class="font-display text-3xl italic leading-tight text-[#ecca86] sm:text-4xl">Happy Pongal<span lang="ta" class="mt-1 block text-lg not-italic text-paper/85 sm:text-xl">இனிய பொங்கல் நல்வாழ்த்துகள்</span></p>
+      </div>
       <h1 class="mt-4 font-display text-[clamp(2.75rem,12vw,7.25rem)] font-medium uppercase leading-[0.92]">
         <span class="sr-only">Elite Balaji </span>
         <span class="line-mask"><span data-hero-line class="gold-engraved">Stones &amp;</span></span>
@@ -129,9 +134,12 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
     </div>
 
     <p data-hero-seq="caption" class="absolute bottom-3 left-5 z-10 text-[0.55rem] uppercase tracking-[0.15em] text-paper/65 lg:left-8">
-      {videoZones.hero ? videoZones.hero.label : "Illustrative showroom concept · our Karamadai showroom is being renovated"}
+      {videoZones.hero ? videoZones.hero.label : "Illustrative showroom concept"}
     </p>
   </section>
+
+  {/* The opening: date, countdown and what people come for. */}
+  <ShowroomOpening />
 
   {/* 02 — Material worlds + verified trust bar */}
   <section id="materials" class="scroll-mt-24 bg-paper pb-12 pt-8">
@@ -399,28 +407,6 @@ const localHubs = ["Karamadai", "Coimbatore", "Mettupalayam", "Annur", "Sirumuga
       <ul class="flex flex-wrap content-start gap-2">
         {localHubs.map((hub) => <li class="border border-line px-4 py-2 text-sm text-ink-soft">{hub}</li>)}
       </ul>
-    </div>
-  </section>
-
-  {/* 10 — Showroom transformation */}
-  <section class="relative isolate overflow-hidden bg-charcoal-deep py-24 text-paper">
-    {videoZones.showroom ? (
-      <AmbientVideo poster={videoZones.showroom.poster} posterAlt="" src={videoZones.showroom.src} webm={videoZones.showroom.webm} mobileSrc={videoZones.showroom.mobileSrc} aspectClass="h-full w-full" class="absolute inset-0 opacity-45" />
-    ) : (
-      <div data-gsap-parallax class="absolute inset-0 overflow-hidden" aria-hidden="true">
-        <img data-parallax-photo src="/media/reference/hero-interior.jpg" srcset="/media/reference/hero-interior-1400.webp" alt="" class="absolute inset-0 h-full w-full object-cover opacity-35" loading="lazy" />
-      </div>
-    )}
-    <div class="absolute inset-0 bg-gradient-to-r from-charcoal-deep via-charcoal-deep/80 to-charcoal-deep/30" aria-hidden="true"></div>
-    <div class="relative mx-auto max-w-7xl px-5 lg:px-8">
-      <p class="text-xs uppercase tracking-[0.3em] text-brass">Showroom renovation</p>
-      <h2 class="mt-4 max-w-2xl font-display text-4xl sm:text-5xl">We're rebuilding the Karamadai showroom.</h2>
-      <p class="mt-5 max-w-xl text-paper/75 leading-relaxed">While the work goes on, browse the catalogue here or message us, and we'll send photos and videos of what's in stock.</p>
-      <div class="mt-8 flex flex-wrap gap-3">
-        <a href="/gallery/" class="inline-flex min-h-12 items-center border border-brass px-7 py-3.5 text-xs uppercase tracking-[0.2em] hover:bg-brass hover:text-charcoal-deep transition-colors">Explore the gallery</a>
-        <a href={waLink("Hi Elite Balaji, could you share photos of your current stock?")} target="_blank" rel="noopener" class="inline-flex min-h-12 items-center px-5 text-xs uppercase tracking-[0.2em] underline decoration-brass underline-offset-8 hover:text-brass">Ask for stock photos</a>
-      </div>
-      <p class="mt-10 text-[0.55rem] uppercase tracking-[0.18em] text-paper/65">Background: illustrative concept render, not a photograph of our showroom</p>
     </div>
   </section>
 

@@ -1,0 +1,92 @@
+---
+// The showroom opening, first thing after the homepage hero.
+//
+// The night sky is a photograph of the shop's own Black Galaxy granite: the
+// gold flecks are in the stone. During New Year (and from the opening day)
+// the fireworks burst over it.
+import { business, waLink } from "../../lib/business";
+import { openingDay, openingLong, openingShort, openingWeekday, season } from "../../lib/season";
+import WhenOpen from "./WhenOpen.astro";
+
+// What people in Tamil Nadu and around Coimbatore search for most among the
+// things sold here (Search Console and Google Trends, December 2026; see
+// docs/MARKET_WINNING_PRODUCTS.md). Review it when the research is redone.
+const searched = [
+  { href: "/wash-basins-coimbatore/", label: "Wash basins" },
+  { href: "/kitchen-sinks-coimbatore/", label: "Kitchen sinks" },
+  { href: "/kadappa-stone-coimbatore/", label: "Kadappa kal" },
+  { href: "/granite-countertops-coimbatore/", label: "Granite kitchen tops" },
+  { href: "/athangudi-tiles-coimbatore/", label: "Athangudi tiles" },
+  { href: "/custom-printed-tiles-coimbatore/", label: "Printed god tiles" },
+];
+---
+
+<section id="opening" data-sky class="opening scroll-mt-24 text-paper" aria-labelledby="opening-title">
+  <div class="opening-sky" aria-hidden="true"></div>
+  <div class="relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-5 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16 lg:px-8">
+    <div>
+      <h2 id="opening-title" class="max-w-2xl font-display lining-nums text-4xl leading-[1.05] sm:text-6xl">
+        <WhenOpen>
+          <Fragment slot="soon">The Karamadai showroom opens on <span class="whitespace-nowrap text-[#e2c078]">{openingShort}</span>.</Fragment>
+          <Fragment slot="open">The Karamadai showroom is <span class="whitespace-nowrap text-[#e2c078]">now open</span>.</Fragment>
+        </WhenOpen>
+      </h2>
+      <p class="mt-5 max-w-xl leading-relaxed text-paper/80">
+        <WhenOpen>
+          <Fragment slot="soon">Pongal day, just as the housewarming season begins. If yours is coming up, tell us the date now: we measure for free, so the kitchen top, basins and tiles can be chosen in good time.</Fragment>
+          <Fragment slot="open">See the slabs, basins and tiles in person before you choose. Tell us what you're looking for and we'll help you plan the visit.</Fragment>
+        </WhenOpen>
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a data-when="soon" href={waLink(`Hi Elite Balaji, I'd like to visit the showroom when it opens on ${openingShort}. I'm looking for: `)} target="_blank" rel="noopener" class="opening-cta">Tell us you're coming</a>
+        <a data-when="open" href={waLink("Hi Elite Balaji, I'd like to visit the showroom. I'm looking for: ")} target="_blank" rel="noopener" class="opening-cta">Plan your visit</a>
+        <a href="/contact/#measure" class="inline-flex min-h-12 items-center border border-paper/40 px-6 text-xs uppercase tracking-[0.18em] hover:border-brass">Free site measurement</a>
+        <a href={business.mapLink} target="_blank" rel="noopener" class="inline-flex min-h-12 items-center px-3 text-xs uppercase tracking-[0.18em] underline decoration-brass underline-offset-8 hover:text-[#e2c078]">Directions</a>
+      </div>
+    </div>
+
+    <div class="opening-date" data-opening={season.opening}>
+      <p class="opening-numeral gold-engraved" aria-hidden="true" data-days>{openingDay}</p>
+      <div>
+        <p class="text-2xl text-paper" data-days-label hidden></p>
+        <p class="mt-1 text-paper/80">{openingWeekday}, {openingLong}</p>
+      </div>
+      <button type="button" data-firework hidden class="inline-flex min-h-11 items-center gap-2 border border-[#e2c078]/50 px-5 text-sm text-[#e2c078] hover:bg-[#e2c078] hover:text-charcoal-deep">Light a firework</button>
+    </div>
+  </div>
+
+  <div class="relative z-10 mx-auto mt-12 max-w-7xl px-5 lg:px-8">
+    <div class="flex flex-col gap-x-8 gap-y-3 border-t border-paper/20 pt-5 lg:flex-row lg:items-baseline">
+      <p class="shrink-0 text-sm text-paper/75">What people search for most</p>
+      <ul class="grid grid-cols-2 gap-x-6 sm:flex sm:flex-wrap sm:gap-x-7">
+        {searched.map((l) => <li><a href={l.href} class="link-gold inline-flex min-h-11 items-center font-display text-xl text-paper">{l.label}</a></li>)}
+      </ul>
+    </div>
+    <p class="mt-6 text-xs text-paper/65">The night sky here is Black Galaxy granite, photographed close up.</p>
+  </div>
+</section>
+
+<script is:inline>
+  // Days to go, counted in India time. Without this script the date itself
+  // stands there, which is still correct.
+  (function () {
+    var box = document.querySelector("[data-opening]");
+    if (!box) return;
+    var today = new Date(Date.now() + 19800000).toISOString().slice(0, 10);
+    var days = Math.round((Date.parse(box.dataset.opening) - Date.parse(today)) / 864e5);
+    var number = box.querySelector("[data-days]");
+    var label = box.querySelector("[data-days-label]");
+    if (days > 0) {
+      number.textContent = days;
+      number.removeAttribute("aria-hidden");
+      label.textContent = days === 1 ? "day to go" : "days to go";
+      label.hidden = false;
+    } else if (days === 0) {
+      number.textContent = "Today";
+      number.classList.add("is-word");
+      number.removeAttribute("aria-hidden");
+    } else {
+      box.setAttribute("data-past", "");
+    }
+  })();
+</script>

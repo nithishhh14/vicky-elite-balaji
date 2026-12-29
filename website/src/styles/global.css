@@ -322,7 +322,7 @@
      header is fixed on every page; .header-spacer reserves its resting
      height on non-overlay pages, so nothing in the document moves. */
   .header-spacer {
-    height: calc(var(--hdr-bar) + var(--hdr-sub));
+    height: calc(var(--hdr-bar) + var(--hdr-sub) + var(--hdr-note, 0rem));
   }
   .site-header {
     --t: 0.5s;
