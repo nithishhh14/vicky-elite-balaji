@@ -9,6 +9,12 @@ labeled as a **working assumption**, not a preference, and lives in
 `docs/DECISIONS.md` instead._
 
 
+## 2026-12-29: showroom opening and New Year look (relayed by the user)
+- **The showroom opens on 15 January 2027.** Time, hours and any opening offer
+  not given: ask before stating them.
+- New Year / holiday effects on the website for now, removable later. Done;
+  they expire by date (`website/src/lib/season.ts`).
+
 ## 2026-09-18 → 09-24: feedback relayed by the user (all implemented unless noted)
 - **"Bath Spaces"**, not "Bathroom", as the category name everywhere it shows.
   URLs and ids still say `bathroom`.

@@ -1,5 +1,56 @@
 # Winning products — what the market is asking for
 
+## 0. What people search for now, and what to focus on (2026-12-29)
+
+_Sources: our own Google Search Console (30 Nov - 27 Dec 2026, against
+2 - 29 Nov), Google Trends for Tamil Nadu (12 months and 5 years), Google's
+suggested searches. Trends numbers are relative interest, not counts. None of
+this may be published as an Elite Balaji claim._
+
+**Our visibility doubled in a month:** 5,787 views on Google (was 2,770), 120
+clicks (was 77), average position 7.6 (was 8.8). 83% of views are on phones.
+
+| Focus | Why now | Where we stand |
+|---|---|---|
+| **1. Wash basins** | Most searched of our lines in Tamil Nadu (interest 73, against kitchen sink 59, floor tiles 41, bathroom tiles 32, Athangudi 8). Rising: basin height, table-top basin height, under-counter | Position 8.2, 196 views, 5 clicks |
+| **2. Kitchen sinks** | Interest up 37% since 2022 while floor tiles fell 27%. Our own sink searches went 20 -> 94 in a month. Rising: undermount, black, 18 x 24 | Position 10.4, 228 views, 4 clicks: a short step from page one |
+| **3. Kadappa** | By far our most seen product: this one page is a third of all our views | Position 5.4, 1,963 views, 16 clicks. Many only want the English name; buyers ask price, near me, sink, cupboard shelves |
+| **4. Athangudi + custom printed tiles** | Best click rate of any product page (6-7%), little competition | Positions 6.1 and 6.8, 24 clicks together |
+| **5. Granite kitchen tops + laying** | Bought with a sink; "laying / fixing work" searches 17 -> 43 | Position 10.8 for tops, 7.8 for laying |
+
+**Not now: general floor, wall and bathroom tile searches.** We sit at
+positions 20-36 behind the big Coimbatore showrooms. The showroom and Google
+listing will do more for these than another page.
+
+**The season is right.** Searches for "house warming" in Tamil Nadu jump every
+year from about 25 in late December to a peak of 64-100 between mid-January
+and early February (2022: 92, 2023: 100, 2024: 72, 2025: 64, 2026: 80), then
+again in late May/June, late August/September and November. Thai month starts
+on 15 January 2027, the opening day; many families wait for Margazhi to end.
+So January's message is "get the house ready": kitchen top, sink, basin,
+pooja room, laying, starting with the free measurement.
+
+**Price is the first question for everything:** "kadappa stone price" and
+"athangudi tiles price" are the top related searches. Prices stay off the site
+(client rule), so the reply on WhatsApp has to be quick: keep today's rates for
+Kadappa, sinks, basins and Athangudi ready as saved replies.
+
+**Done on the site from this:** basin height, sink size and Kadappa shelves
+answered on their pages; sink page title says "shop"; "Popular searches" in the
+menu and the opening section follow real demand. **Re-check late January.**
+
+**Worth checking about 15 January:** it is Thai Pongal itself, when most
+families are at home, and one panchang site lists it as a Kari Naal (avoided
+for new beginnings). Owner to confirm the muhurtham; the weekend of 16-17
+January may bring more visitors.
+Dates: [Pongal 2027](https://www.prokerala.com/festivals/pongal.html) ·
+[housewarming dates 2027](https://rasiandrise.com/auspicious-dates/housewarming/2027/) ·
+[Margazhi and Thai](https://bbproperties.in/griha-pravesam-new-home-tamil-nadu/)
+
+---
+
+# Earlier research (2026-09-17)
+
 _Researched 2026-09-17. Secondary research (market reports, trade guides,
 competitor catalogues), not client sales data. Figures below are the
 publishers' estimates, quoted for direction only. **None of them may be

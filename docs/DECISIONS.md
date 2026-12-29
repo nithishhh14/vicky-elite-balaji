@@ -5,6 +5,19 @@ reconsidering something that may already have been decided.
 
 ---
 
+### Seasonal effects run on dates and remove themselves
+**Date:** 2026-12-29
+- User asked for New Year effects "which can be removed later". They are driven
+  by one dates file and expire in the visitor's browser, so nobody has to
+  remember to take them down and no deploy is needed.
+- Holiday look in the shop's own terms: gold on Black Galaxy granite, one warm
+  light set, short shows that stop. No snow, Santa or coloured confetti.
+- **Supersedes** the "showroom is being renovated" wording everywhere: the
+  owner gave 15 January 2027 as the opening date. After that day the pages say
+  "now open" by themselves.
+- The opening section stays on the homepage after January as the invitation to
+  visit; only the festive parts go.
+
 ### Search forgives spelling; build-tool advisories do not block tests
 **Date:** 2026-12-19
 - Site search corrects a word only when it appears **nowhere** in the

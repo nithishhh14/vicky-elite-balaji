@@ -67,6 +67,32 @@ Commit `2a39162`, preflight 24/24, checked at phone and desktop widths.
   The Google Maps share link of the listing, so Directions opens the listing
   instead of an address search.
 
+### New Year scene, showroom opening, search research (2026-12-29)
+- **Owner: the showroom opens on 15 January 2027** (Thai Pongal). No opening
+  time given, so the site states none.
+- **One file runs it all: `website/src/lib/season.ts`.** The phases start and
+  end by themselves in India time, in the visitor's browser, with no deploy:
+  New Year to 5 Jan (greeting, lights, fireworks) -> countdown to 13 Jan ->
+  Pongal 14-17 Jan (fireworks from the opening day) -> "now open" strip to 31
+  Jan -> ordinary site.
+  - Effects off early: `festive: false`.
+  - **Opening postponed: change `opening` before 15 January**, or every page
+    will say "now open" that morning.
+  - Next year: update the dates and the greeting text in `SeasonBar.astro`,
+    `index.astro` and `ta/index.astro`.
+- `components/seasonal/`: `SeasonHead` (marks `<html>` before first paint),
+  `SeasonBar`, `ShowroomOpening` (homepage), `WhenOpen` (one sentence before,
+  another after). `styles/season.css`, `scripts/fireworks.ts` (3.5 KB, only
+  downloaded on firework days, never with reduced motion or data saver).
+- Every "being renovated" notice is gone (home, contact, gallery); the strip on
+  product guides says "Opens 15 January 2027" until the day.
+- The sky image is the shop's Black Galaxy macro photo, tiled with soft joins
+  and its grain darkened (`/media/season/`).
+- **Research:** `docs/MARKET_WINNING_PRODUCTS.md` section 0. Focus now: basins,
+  kitchen sinks, Kadappa, then Athangudi and printed tiles.
+- After the opening: ask for real showroom photos (they replace the concept
+  renders), opening hours, and the Google listing updated.
+
 ### Readability and small-phone pass (2026-12-26, LIVE `2482bc8`)
 - **Faint text** failed the readability standard (WCAG AA) on every page tried
   (23 pages, phone and desktop). Text gold, button gold and WhatsApp green are

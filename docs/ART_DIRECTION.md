@@ -59,7 +59,7 @@ Rules:
 
 | Imagery type | Allowed where | Label |
 |---|---|---|
-| **Reference mockup renders** (`/media/reference/`) | Homepage hero, category strip, page-hero bands, gallery "Showroom" set | Small caption: "Illustrative showroom render · our Karamadai showroom is being renovated" (hero); gallery footnote |
+| **Reference mockup renders** (`/media/reference/`) | Homepage hero, category strip, page-hero bands, gallery "Showroom" set | Small caption: "Illustrative showroom concept" (hero); gallery footnote. Replace with real photos after the 15 January 2027 opening |
 | **Real supplier catalogue photos** (`/media/tiles/`) | Product cards and detail pages | Brand credit as already shown |
 | **Stock/mood photos** (hall heroes, Unsplash) | Hall pages until replaced | Existing "mood photography" note |
 | **Generated application concepts** (`/media/concepts/`, Runway 2026-09-15) | Room/application sections, homepage applications, Bathroom world card | "Application concept" caption, always |
