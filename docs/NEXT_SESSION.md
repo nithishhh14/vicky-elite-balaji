@@ -67,7 +67,7 @@ Commit `2a39162`, preflight 24/24, checked at phone and desktop widths.
   The Google Maps share link of the listing, so Directions opens the listing
   instead of an address search.
 
-### New Year scene, showroom opening, search research (2026-12-29)
+### New Year scene, showroom opening, search research (2026-12-29, LIVE `7d4db81`)
 - **Owner: the showroom opens on 15 January 2027** (Thai Pongal). No opening
   time given, so the site states none.
 - **One file runs it all: `website/src/lib/season.ts`.** The phases start and
