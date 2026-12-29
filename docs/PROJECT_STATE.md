@@ -3,10 +3,9 @@
 _Last updated: 2026-10-25 — health check after a month away; SEO scheduler made robust (timeouts, retries, hidden launch, exit codes, self-repairing history, no repeat proposals). Previous: 2026-09-24 — site live, SEO agent, 3D viewer. See `docs/DECISIONS.md`._
 
 
-## 2026-12-29 — New Year scene and showroom opening countdown
-- Date-driven seasonal layer that removes itself, opening section on the
-  homepage (15 January 2027), "being renovated" notices replaced, three
-  searched-for answers added, demand research refreshed. Details:
+## 2026-12-29 — New Year scene, showroom news, search research
+- Date-driven seasonal layer that removes itself, new-showroom section on the
+  homepage (**no opening date: not confirmed by the owner**), three searched-for answers added, demand research refreshed. Details:
   `docs/NEXT_SESSION.md` → "New Year scene, showroom opening".
 
 ## 2026-12-26 — readability and small-phone pass (LIVE `2482bc8`)

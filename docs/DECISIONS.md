@@ -5,6 +5,17 @@ reconsidering something that may already have been decided.
 
 ---
 
+### No opening date on the site until the owner confirms one
+**Date:** 2026-12-29 (later the same day)
+- User: 15 January "was just previous assumption, it might take even longer".
+  The date had been live for under an hour. It is off every page, and nothing
+  switches to "now open" by itself: `opening` in `website/src/lib/season.ts`
+  is `null`.
+- Until then: "New showroom on the way" (strip, homepage), "being renovated,
+  please call before you visit" (contact, gallery, product guides).
+- **Rule:** a public date, time or offer needs the owner's confirmation first.
+- Supersedes the opening-date part of the entry below; its festive part stands.
+
 ### Seasonal effects run on dates and remove themselves
 **Date:** 2026-12-29
 - User asked for New Year effects "which can be removed later". They are driven
@@ -12,8 +23,8 @@ reconsidering something that may already have been decided.
   remember to take them down and no deploy is needed.
 - Holiday look in the shop's own terms: gold on Black Galaxy granite, one warm
   light set, short shows that stop. No snow, Santa or coloured confetti.
-- **Supersedes** the "showroom is being renovated" wording everywhere: the
-  owner gave 15 January 2027 as the opening date. After that day the pages say
+- _(Superseded the same day, see above.)_ Replaces the "showroom is being
+  renovated" wording: the owner gave 15 January 2027 as the opening date. After that day the pages say
   "now open" by themselves.
 - The opening section stays on the homepage after January as the invitation to
   visit; only the festive parts go.

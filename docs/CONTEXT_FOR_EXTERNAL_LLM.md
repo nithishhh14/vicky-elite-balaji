@@ -21,7 +21,7 @@ madams, granite furniture).
   pan-India.
 - Offer that leads the site: **free on-site measurement**, no charge.
 
-**The showroom was under renovation; it opens on 15 January 2027.** This is
+**The showroom is under renovation; the opening date is not confirmed.** This is
 why some imagery is AI-generated: it doubles as the brief for the finished
 space. Every such image is labelled on the page.
 

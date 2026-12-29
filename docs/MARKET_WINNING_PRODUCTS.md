@@ -26,7 +26,7 @@ listing will do more for these than another page.
 year from about 25 in late December to a peak of 64-100 between mid-January
 and early February (2022: 92, 2023: 100, 2024: 72, 2025: 64, 2026: 80), then
 again in late May/June, late August/September and November. Thai month starts
-on 15 January 2027, the opening day; many families wait for Margazhi to end.
+on 15 January 2027; many families wait for Margazhi to end.
 So January's message is "get the house ready": kitchen top, sink, basin,
 pooja room, laying, starting with the free measurement.
 
@@ -39,10 +39,10 @@ Kadappa, sinks, basins and Athangudi ready as saved replies.
 answered on their pages; sink page title says "shop"; "Popular searches" in the
 menu and the opening section follow real demand. **Re-check late January.**
 
-**Worth checking about 15 January:** it is Thai Pongal itself, when most
-families are at home, and one panchang site lists it as a Kari Naal (avoided
-for new beginnings). Owner to confirm the muhurtham; the weekend of 16-17
-January may bring more visitors.
+**Choosing the opening date (not confirmed yet):** earlier is better for this
+season, which peaks by early February and returns in late May. 15 January is
+Thai Pongal itself, when most families are at home, and one panchang site lists
+it as a Kari Naal (avoided for new beginnings). Owner to pick the muhurtham.
 Dates: [Pongal 2027](https://www.prokerala.com/festivals/pongal.html) ·
 [housewarming dates 2027](https://rasiandrise.com/auspicious-dates/housewarming/2027/) ·
 [Margazhi and Thai](https://bbproperties.in/griha-pravesam-new-home-tamil-nadu/)

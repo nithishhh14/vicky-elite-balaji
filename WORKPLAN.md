@@ -5,11 +5,11 @@ agents + shared memory first, then the website, then marketing/SEO, then
 executive personality, then the final interface. Do not skip ahead.
 
 
-## CURRENT POSITION (2026-12-29) — counting down to the 15 January opening
+## CURRENT POSITION (2026-12-29) — New Year look live, opening date awaited
 - New Year and opening layer runs on dates (`website/src/lib/season.ts`).
 - Focus until February: basins, kitchen sinks, Kadappa, housewarming season.
-- Waiting on the user: opening time and hours, muhurtham check, Google listing
-  post, real showroom photos after the opening, plus the list below.
+- Waiting on the user: the **confirmed opening date**, then hours and a Google
+  listing post; real showroom photos after the opening, plus the list below.
 
 ## Earlier position (2026-12-26) — readability and small-phone pass (LIVE `2482bc8`)
 - See NEXT_SESSION "Readability and small-phone pass". The list waiting on the

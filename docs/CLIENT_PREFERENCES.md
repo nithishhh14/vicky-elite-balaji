@@ -10,8 +10,9 @@ labeled as a **working assumption**, not a preference, and lives in
 
 
 ## 2026-12-29: showroom opening and New Year look (relayed by the user)
-- **The showroom opens on 15 January 2027.** Time, hours and any opening offer
-  not given: ask before stating them.
+- **Showroom opening date not confirmed.** 15 January 2027 was first given, then
+  withdrawn the same day ("just previous assumption, it might take even
+  longer"). Do not publish a date, time, hours or offer until confirmed.
 - New Year / holiday effects on the website for now, removable later. Done;
   they expire by date (`website/src/lib/season.ts`).
 
