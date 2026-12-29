@@ -5,7 +5,7 @@ agents + shared memory first, then the website, then marketing/SEO, then
 executive personality, then the final interface. Do not skip ahead.
 
 
-## CURRENT POSITION (2026-12-29) — finish demo rebuilt, visibility work, opening date awaited
+## CURRENT POSITION (2026-12-29) — finish demo rebuilt, visibility work (LIVE `a2325f2`), opening date awaited
 - Move-the-light demo rebuilt; phones lighter; sitemap, titles and stone facts
   improved. See NEXT_SESSION "Move the light, speed and visibility".
 - Late January: recheck how many pages Google has indexed (was 122 of 213) and

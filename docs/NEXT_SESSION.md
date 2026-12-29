@@ -67,7 +67,7 @@ Commit `2a39162`, preflight 24/24, checked at phone and desktop widths.
   The Google Maps share link of the listing, so Directions opens the listing
   instead of an address search.
 
-### Move the light, speed and visibility (2026-12-29)
+### Move the light, speed and visibility (2026-12-29, LIVE `a2325f2`)
 - **Demo:** three finishes side by side on a computer, one at a time with
   buttons on a phone. Lamp follows the mouse, a finger, the slider or the
   phone's tilt. Recovers when an iPhone drops the graphics in the background;
