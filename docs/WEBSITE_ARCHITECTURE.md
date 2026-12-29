@@ -164,15 +164,19 @@ for the correct pattern.
 - `src/components/Seo.astro` emits canonical URL, Open Graph, Twitter card,
   and a `HomeAndConstructionBusiness` JSON-LD block built from
   `src/lib/business.ts` (name, address, phone, founding date, area served).
-- Product pages additionally emit `Product` and `BreadcrumbList` JSON-LD
-  (`src/pages/products/[id].astro`). The `Product` block deliberately has no
-  `offers`/price — this site never publishes prices, and Offer markup
+- Product pages additionally emit `ItemPage` and `BreadcrumbList` JSON-LD
+  (`src/pages/products/[id].astro`). There is deliberately no `Product` block or
+  price — this site never publishes prices, and Offer markup
   without a real price is exactly the incomplete structured data Google
   flags in Search Console, so it's omitted rather than faked.
-- `@astrojs/sitemap` generates `sitemap-index.xml` at build time.
-- `public/robots.txt` points at it. **TODO:** the sitemap/robots hostname is
-  a placeholder (`elitebalaji.example.in`) until a real domain is chosen —
-  update `astro.config.mjs` `site` and `public/robots.txt` together.
+- `@astrojs/sitemap` generates `sitemap-index.xml` at build time. What it lists
+  is decided in `website/scripts/sitemap-rules.mjs`; page dates come from
+  `website/src/data/lastmod.json`. **After changing any page: build, then
+  `npm run lastmod`, and commit the file** (preflight fails otherwise). Once
+  live, `npm run indexnow` tells Bing and the search engines that share its list.
+- Products take an optional `about` (list of paragraphs) for "About this stone".
+- `robots.txt` is generated from the site's address (`src/pages/robots.txt.ts`), so
+  the sitemap link in it always matches the live domain.
 - **Search snippets from real queries (2026-10-25):** halls and products take
   optional `seoTitle` / `seoDescription`, used whole in place of the generated
   "Name in Coimbatore". Write them from Search Console queries, not guesses.

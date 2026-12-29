@@ -1,0 +1,155 @@
+---
+/**
+ * "Move the light": the same printed design in three finishes, under one lamp.
+ * How it works, and why it is drawn: src/scripts/tile-light.ts.
+ *
+ * Wide screens show all three together, because the difference is only obvious
+ * side by side. Phones show one large tile and switch between them. Without
+ * JavaScript or WebGL the stills say the same thing.
+ *
+ * The design and its lighting are simulated and labelled so. The finishes are
+ * the client's (confirmed 2026-12-03).
+ */
+import { waLink } from "../lib/business";
+
+interface Props {
+  /** The home page links on to the printing page; the printing page does not. */
+  link?: boolean;
+}
+const { link = true } = Astro.props;
+
+const finishes = [
+  { id: "embossed", name: "Embossed", note: "The design stands up from the tile. Light catches the raised edges and leaves a shadow behind them.", alt: "Lotus tile, embossed: raised petals with shadows on the side away from the light" },
+  { id: "glossy", name: "Glossy", note: "Flat, under a clear glaze. It mirrors the window and the colours look deeper.", alt: "The same lotus tile, glossy: a window is reflected in the flat surface" },
+  { id: "matte", name: "Matte", note: "Flat and soft, with no reflection. The picture reads evenly from anywhere in the room.", alt: "The same lotus tile, matte: soft, even colour and no reflection" },
+];
+---
+
+<section id="move-the-light" class="scroll-mt-24 bg-charcoal-deep py-20 text-paper" data-tile-light>
+  <div class="mx-auto max-w-7xl px-5 lg:px-8">
+    <p class="text-[0.6rem] uppercase tracking-[0.3em] text-brass">Printed tile finishes</p>
+    <h2 class="mt-4 max-w-2xl text-balance font-display text-4xl sm:text-5xl">One design, three finishes. <span data-needs-script data-needs-light>Move the light.</span></h2>
+    <p class="mt-4 max-w-xl text-paper/75">
+      The finish decides how a printed tile looks once it's on your wall, near a window or under a lamp.
+    </p>
+
+    <div class="mt-8 flex gap-2 sm:hidden" role="group" aria-label="Choose a finish" data-needs-script>
+      {finishes.map((f, i) => (
+        <button
+          type="button"
+          data-finish-pick={f.id}
+          aria-pressed={i === 0 ? "true" : "false"}
+          class="min-h-11 flex-1 border border-paper/25 px-2 text-sm text-paper/80 aria-pressed:border-brass aria-pressed:bg-brass/15 aria-pressed:text-paper"
+        >
+          {f.name}
+        </button>
+      ))}
+    </div>
+
+    <ul data-finishes class="mt-4 grid gap-8 sm:mt-10 sm:grid-cols-3 sm:gap-5 lg:gap-8">
+      {finishes.map((f, i) => (
+        <li data-finish={f.id} data-current={i === 0 ? "" : undefined}>
+          <div class="finish-tile relative aspect-square overflow-hidden bg-charcoal">
+            <img
+              src={`/media/finish-demo/still-${f.id}.webp`}
+              alt={f.alt}
+              width="720"
+              height="720"
+              loading="lazy"
+              class="h-full w-full object-cover"
+            />
+            <canvas aria-hidden="true" class="absolute inset-0 h-full w-full cursor-crosshair touch-pan-y"></canvas>
+          </div>
+          <h3 class="mt-4 font-display text-2xl">{f.name}</h3>
+          <p class="mt-1 text-sm leading-relaxed text-paper/75">{f.note}</p>
+        </li>
+      ))}
+    </ul>
+
+    <div class="light-control mt-8 flex flex-wrap items-center gap-x-6 gap-y-3" data-needs-script data-needs-light>
+      <label for="light-slider" class="text-sm text-paper/80">Move the light</label>
+      <input id="light-slider" data-light-slider type="range" min="-100" max="100" value="-39" class="light-slider min-w-0 flex-1 basis-56" />
+      <button type="button" data-light-tilt hidden class="min-h-11 border border-brass/70 px-4 text-sm text-paper">Tilt the phone instead</button>
+    </div>
+
+    <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-paper/15 pt-8">
+      <a
+        href={waLink("Hi Elite Balaji, I'd like a printed tile. Finish: embossed / glossy / matte. Wall size: ___. My picture: (attached)")}
+        target="_blank"
+        rel="noopener"
+        class="inline-flex min-h-12 items-center bg-gradient-to-r from-brass-deep to-mustard-dark px-5 text-xs uppercase tracking-[0.12em] sm:px-7 sm:tracking-[0.2em] text-paper hover:brightness-110"
+      >
+        Print your picture on tile
+      </a>
+      {link && <a href="/custom/#tile-printing" class="inline-flex min-h-11 items-center border-b border-brass text-sm text-paper hover:text-brass">See printed tiles we've made</a>}
+      <p class="text-xs text-paper/65 sm:ml-auto">Concept visual: the design and its lighting are simulated.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initTileLight } from "../scripts/tile-light";
+  document.querySelectorAll<HTMLElement>("[data-tile-light]").forEach(initTileLight);
+</script>
+
+<style>
+  .finish-tile {
+    box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.8), 0 0 0 1px rgb(255 255 255 / 0.06);
+  }
+  canvas {
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  [data-lit] canvas {
+    opacity: 1;
+  }
+  [data-no-light] [data-needs-light] {
+    display: none;
+  }
+  @media (scripting: none) {
+    [data-needs-script] {
+      display: none;
+    }
+  }
+  @media (scripting: enabled) and (max-width: 639.98px) {
+    [data-finish]:not([data-current]) {
+      display: none;
+    }
+  }
+  .light-slider {
+    appearance: none;
+    height: 2.75rem;
+    background: transparent;
+    cursor: grab;
+  }
+  .light-slider::-webkit-slider-runnable-track {
+    height: 2px;
+    background: linear-gradient(90deg, rgb(243 217 164 / 0.15), rgb(243 217 164 / 0.6), rgb(243 217 164 / 0.15));
+  }
+  .light-slider::-moz-range-track {
+    height: 2px;
+    background: linear-gradient(90deg, rgb(243 217 164 / 0.15), rgb(243 217 164 / 0.6), rgb(243 217 164 / 0.15));
+  }
+  .light-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-top: calc(-0.875rem + 1px);
+    border: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fffaf0 30%, #f3d9a4 60%, #cf9f4a);
+    box-shadow: 0 0 18px 6px rgb(243 217 164 / 0.45);
+  }
+  .light-slider::-moz-range-thumb {
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fffaf0 30%, #f3d9a4 60%, #cf9f4a);
+    box-shadow: 0 0 18px 6px rgb(243 217 164 / 0.45);
+  }
+  .light-slider:focus-visible {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 2px;
+  }
+</style>

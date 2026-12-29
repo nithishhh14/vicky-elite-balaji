@@ -4,6 +4,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 import { waLink, telLink, productEnquiryMessage } from "../lib/business";
 import { mediaLibrary, mediaIn, provenanceLabel } from "../lib/media-library";
+import FinishDemo from "../components/FinishDemo.astro";
 import AmbientVideo from "../components/AmbientVideo.astro";
 import { byOrder } from "../lib/order";
 
@@ -107,7 +108,7 @@ const hero = bySlug("tulsi-madam-engraved-black");
       {/* Finishes: client-confirmed 2026-12-03 (glossy, matte, embossed;
            some pieces hand-finished). Images are generated concepts. */}
       <h3 class="mt-14 font-display text-3xl">Print finishes</h3>
-      <p class="mt-2 max-w-2xl text-ink-soft">Any photograph or artwork, printed in high definition in the finish that suits the room. Not only deity art: family photos, landscapes, wildlife and abstract designs too.</p>
+      <p class="mt-2 max-w-2xl text-ink-soft">Any photograph or artwork, printed in high definition in the finish that suits the room. Not only deity art: family photos, landscapes, wildlife and abstract designs too. <a href="#move-the-light" class="text-mustard-dark underline underline-offset-4 hover:text-ink">See the finishes under a moving light</a></p>
       <ul data-gsap-stagger class="phone-swipe mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {[
           { slug: "finish-glossy-photo", name: "Glossy", note: "Bright, rich colour with a reflective glaze. Suits photographs and living-room feature walls.", alt: "Concept: living room wall of glossy printed tiles showing a family photograph on a beach at sunset" },
@@ -180,6 +181,8 @@ const hero = bySlug("tulsi-madam-engraved-black");
       <p class="mt-8 text-xs text-ink-soft">“Our work” images are photographs of pieces we have made. “Concept visual” images show ideas, not completed jobs.</p>
     </div>
   </section>
+
+  <FinishDemo link={false} />
 
   {/* Process: pinned-feeling horizontal sequence on desktop, stacked on mobile. */}
   <section data-gsap-hscroll class="flex min-h-0 flex-col justify-center overflow-hidden bg-charcoal-deep py-20 text-paper lg:min-h-screen" aria-labelledby="process-title">

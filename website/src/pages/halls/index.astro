@@ -30,7 +30,7 @@ const halls = (await getCollection("halls")).sort(byOrder);
                 loading="lazy"
               />
               {imageBadge(hall.data.heroImage) && (
-                <span class="absolute bottom-2 left-2 bg-charcoal-deep/75 px-2.5 py-1 text-[0.55rem] uppercase tracking-[0.18em] text-paper">{imageBadge(hall.data.heroImage)}</span>
+                <span class="absolute bottom-2 left-[8px] bg-charcoal-deep/75 px-[8px] py-1 text-[0.55rem] uppercase tracking-[min(0.18em,1.5px)] text-paper">{imageBadge(hall.data.heroImage)}</span>
               )}
             </>
           ) : (

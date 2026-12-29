@@ -8,9 +8,11 @@ interface Props {
   image?: string;
   lang?: "en" | "ta";
   alternate?: string;
+  /** For tools such as search and the saved list: useful to visitors, not as search results. */
+  noindex?: boolean;
 }
 
-const { title, description, path, image = "/media/brand/business-card.jpg", lang = "en", alternate } = Astro.props;
+const { title, description, path, image = "/media/brand/business-card.jpg", lang = "en", alternate, noindex = false } = Astro.props;
 const canonical = new URL(path, Astro.site).toString();
 // Each language version is its own canonical; hreflang links the pair.
 // x-default is the English page, since most of the site exists only in English.
@@ -25,7 +27,10 @@ const imageUrl = new URL(image, Astro.site).toString();
 const localBusinessLd = {
   "@context": "https://schema.org",
   "@type": "HomeAndConstructionBusiness",
+  "@id": new URL("/#business", Astro.site).toString(),
   name: business.name,
+  alternateName: "Elite Balaji",
+  logo: new URL("/apple-touch-icon.png", Astro.site).toString(),
   description: "Granite, marble, tiles, sanitaryware and laying works. Wholesale and trade supply since 2012.",
   foundingDate: String(business.since),
   telephone: business.phoneTel,
@@ -44,9 +49,20 @@ const localBusinessLd = {
   areaServed: business.serviceHubs,
   url: Astro.site?.toString(),
 };
+
+// The name Google may print above our results, instead of "elitebalaji.com".
+const websiteLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: business.name,
+  alternateName: ["Elite Balaji", "elitebalaji.com"],
+  url: Astro.site?.toString(),
+};
 ---
 
 <title>{title}</title>
+{/* Large picture previews: people find us by photographs of stone. */}
+<meta name="robots" content={noindex ? "noindex, follow" : "max-image-preview:large"} />
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
 {hreflang && (
@@ -70,3 +86,4 @@ const localBusinessLd = {
 <meta name="twitter:image" content={imageUrl} />
 
 <script type="application/ld+json" set:html={JSON.stringify(localBusinessLd)} is:inline />
+{path === "/" && <script type="application/ld+json" set:html={JSON.stringify(websiteLd)} is:inline />}

@@ -67,6 +67,23 @@ Commit `2a39162`, preflight 24/24, checked at phone and desktop widths.
   The Google Maps share link of the listing, so Directions opens the listing
   instead of an address search.
 
+### Move the light, speed and visibility (2026-12-29)
+- **Demo:** three finishes side by side on a computer, one at a time with
+  buttons on a phone. Lamp follows the mouse, a finger, the slider or the
+  phone's tilt. Recovers when an iPhone drops the graphics in the background;
+  hides its controls where there are no 3D graphics.
+- **Speed:** phone homepage script 139 KB (a computer loads 339 KB); three.js
+  gone.
+- **Index check, all 213 pages:** 122 indexed, 47 found but not read, 44
+  unknown. Repeat in late January: `agents/seo/sources.py` `inspect(url)`.
+- **Changed for search:** true sitemap dates, 266 photo listings, large image
+  previews, site name markup, `noindex` on search and My Materials, titles and
+  "About this stone" on 14 stone pages, new titles for `/granite/` and laying
+  works. The Kadappa guide title is untouched on purpose, so its click rate can
+  be compared in late January.
+- **Baseline to compare (30 Nov-28 Dec):** steel grey 120 views / 0 clicks,
+  silver black 79/0, blue sapphire 48/0, `/granite/` 114/5, laying works 192/4.
+
 ### New Year scene, showroom opening, search research (2026-12-29, LIVE `7d4db81`)
 - **The opening date is NOT confirmed.** 15 January was announced on the site
   for under an hour, then the user said it was only an assumption and may take

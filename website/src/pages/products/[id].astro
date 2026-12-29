@@ -48,6 +48,13 @@ const hallName = hall?.data.name ?? hallId;
 // look, colour, size/use), across the whole catalogue, from real fields only.
 const allProducts = await getCollection("products");
 const similar = similarGroups(product, allProducts);
+// Where to see the rest of the same stone, for visitors who land here from a
+// picture search and want to compare.
+const family = {
+  "granite-marbles": /granite/i.test(name) ? { href: "/granite/", label: "See all our granite slabs" } : { href: "/marble/", label: "See all our marble" },
+  kadappa: { href: "/kadappa-stone-coimbatore/", label: "Kadappa stone: how to choose and look after it" },
+  "kota-stone": { href: "/kota-stone-coimbatore/", label: "Kota stone: finishes, shades and uses" },
+}[hallId as string];
 const hallNameOf = (id: string) => halls.find((h) => h.id === id)?.data.name ?? id;
 
 const what = product.data.category ? `${name} (${product.data.category})` : name;
@@ -230,6 +237,16 @@ const breadcrumbJsonLd = {
     </div>
   </section>
 
+  {product.data.about && (
+    <section class="border-t border-line/60">
+      <div class="mx-auto max-w-3xl px-5 py-14">
+        <h2 class="font-display text-3xl sm:text-4xl">About {name}</h2>
+        {product.data.about.map((p) => <p class="mt-4 leading-relaxed text-ink-soft">{p}</p>)}
+        {family && <a href={family.href} class="mt-6 inline-flex min-h-11 items-center border-b border-brass text-sm hover:text-mustard-dark">{family.label} <span aria-hidden="true">&nbsp;&rarr;</span></a>}
+      </div>
+    </section>
+  )}
+
   {similar.length > 0 && (
     <section id="similar" class="scroll-mt-24 border-t border-line/60 bg-card">
       <div class="mx-auto max-w-7xl px-5 py-16 lg:px-8">
@@ -255,7 +272,7 @@ const breadcrumbJsonLd = {
                   <a href={`/products/${r.id}/`} class="relative block overflow-hidden bg-charcoal-deep">
                     <img src={r.data.image} srcset={thumb(r.data.image)} alt={r.data.imageAlt} class="eb-img aspect-[4/3] w-full object-cover" loading="lazy" />
                     {imageBadge(r.data.image) && (
-                      <span class="absolute bottom-1.5 left-1.5 bg-charcoal-deep/75 px-2 py-0.5 text-[0.5rem] uppercase tracking-[0.16em] text-paper">{imageBadge(r.data.image)}</span>
+                      <span class="absolute bottom-1.5 left-[6px] bg-charcoal-deep/75 px-[8px] py-0.5 text-[0.5rem] uppercase tracking-[min(0.16em,1.3px)] text-paper">{imageBadge(r.data.image)}</span>
                     )}
                   </a>
                   <div class="absolute right-2 top-2"><SaveButton product={r} hallName={hallNameOf(r.data.hallId)} variant="overlay" /></div>

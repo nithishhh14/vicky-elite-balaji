@@ -217,7 +217,7 @@
   }
 
   /* ── Sheen: the site's one idea, applied to imagery ──────────────────
-     The stone viewer lets you move a light across a slab. This is the same
+     The finish demo lets you move a light across a tile. This is the same
      gesture everywhere else: passing the cursor over a photograph of stone
      lifts a specular band across it, the way a real polished surface answers
      a light. Driven by the same --spot-x/--spot-y the spotlight uses.
@@ -261,14 +261,6 @@
       filter: brightness(1.12) contrast(1.06) saturate(1.04);
       scale: 1.02;
     }
-  }
-
-  /* Over the slab, the pointer IS the light. Say so. */
-  [data-stone-canvas] {
-    cursor: crosshair;
-  }
-  [data-stone-canvas]:active {
-    cursor: none;
   }
 
   [data-gsap-magnetic] {

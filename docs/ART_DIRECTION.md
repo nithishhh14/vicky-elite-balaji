@@ -51,7 +51,7 @@ Rules:
   uppercase and tracked.
 
 ### A4. Brand mark
-- Use only `public/media/brand/logo-emblem-240.png` (header) and
+- Use only `public/media/brand/logo-emblem-240-light.webp` (header; the same artwork as `logo-emblem-240.png`, a lighter file) and
   `logo-emblem.png` (full resolution). **Never redraw, recolour or simplify
   it** (client instruction). Minimum rendered height is 48px.
 

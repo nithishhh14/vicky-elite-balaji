@@ -149,7 +149,7 @@ const categoriesWithStock = world.slug === "natural-stone"
               <>
                 <img src={hall.data.heroImage} srcset={thumb(hall.data.heroImage)} alt={hall.data.heroAlt} class="h-full w-full object-cover eb-img" loading="lazy" />
                 {imageBadge(hall.data.heroImage) && (
-                  <span class="absolute bottom-2 left-2 bg-charcoal-deep/75 px-2.5 py-1 text-[0.55rem] uppercase tracking-[0.18em] text-paper">{imageBadge(hall.data.heroImage)}</span>
+                  <span class="absolute bottom-2 left-[8px] bg-charcoal-deep/75 px-[8px] py-1 text-[0.55rem] uppercase tracking-[min(0.18em,1.5px)] text-paper">{imageBadge(hall.data.heroImage)}</span>
                 )}
               </>
             ) : (
@@ -292,7 +292,7 @@ const categoriesWithStock = world.slug === "natural-stone"
                   <img src={p.data.image} srcset={thumb(p.data.image)} alt={p.data.imageAlt} class="h-full w-full object-cover eb-img" loading="lazy" width="600" height="450" />
                 </div>
                 {imageBadge(p.data.image) && (
-                  <span class="absolute bottom-2 left-2 bg-charcoal-deep/75 px-2.5 py-1 text-[0.55rem] uppercase tracking-[0.18em] text-paper backdrop-blur">{imageBadge(p.data.image)}</span>
+                  <span class="absolute bottom-2 left-[8px] bg-charcoal-deep/75 px-[8px] py-1 text-[0.55rem] uppercase tracking-[min(0.18em,1.5px)] text-paper backdrop-blur">{imageBadge(p.data.image)}</span>
                 )}
               </a>
               <div class="p-5">

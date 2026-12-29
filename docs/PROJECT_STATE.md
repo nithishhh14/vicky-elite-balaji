@@ -3,6 +3,12 @@
 _Last updated: 2026-10-25 — health check after a month away; SEO scheduler made robust (timeouts, retries, hidden launch, exit codes, self-repairing history, no repeat proposals). Previous: 2026-09-24 — site live, SEO agent, 3D viewer. See `docs/DECISIONS.md`._
 
 
+## 2026-12-29 (later) — finish demo rebuilt, lighter phones, search visibility
+- `FinishDemo` (homepage and `/custom/`) replaces the three.js `StoneViewer`;
+  React no longer loads on phones; 14 stone pages have their own facts and
+  photo-led titles; sitemap has true dates and photos. Details:
+  `docs/NEXT_SESSION.md` → "Move the light, speed and visibility".
+
 ## 2026-12-29 — New Year scene, showroom news, search research
 - Date-driven seasonal layer that removes itself, new-showroom section on the
   homepage (**no opening date: not confirmed by the owner**), three searched-for answers added, demand research refreshed. Details:
@@ -86,7 +92,7 @@ results cannot validate; not a penalty.
 - Catalogue: Bath Spaces naming; Blue Sapphire (was Black Pearl; 301 kept);
   real photos on all five cards; Emerald Gold replaced as
   `marble-emerald-gold-slab.jpg`.
-- `StoneViewer` — three.js, our own slab photos, the visitor drags the light.
+- _(Replaced 2026-12-29 by `FinishDemo`, no three.js.)_ `StoneViewer` — three.js, our own slab photos, the visitor drags the light.
   181 KB gz, lazy-loaded, skipped under reduced motion.
 - `data-sheen` cursor highlight on stone imagery; spotlight retuned warm.
 - Landing pages all scoped by hall; check-content enforces it and fails

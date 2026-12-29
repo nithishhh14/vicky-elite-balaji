@@ -9,6 +9,11 @@ labeled as a **working assumption**, not a preference, and lives in
 `docs/DECISIONS.md` instead._
 
 
+## 2026-12-29: the moving light must show a visible difference (user)
+- "the light movement showing the embossed, glossy is not actually doing
+  anything. it looks the same." An effect that runs but cannot be seen counts
+  as broken. Rebuilt; the release test now measures the difference.
+
 ## 2026-12-29: showroom opening and New Year look (relayed by the user)
 - **Showroom opening date not confirmed.** 15 January 2027 was first given, then
   withdrawn the same day ("just previous assumption, it might take even

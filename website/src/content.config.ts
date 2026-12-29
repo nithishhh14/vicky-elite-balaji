@@ -66,6 +66,10 @@ const products = defineCollection({
     images: z.array(z.object({ src: z.string(), alt: z.string() })).optional(),
     sourceCatalogue: z.string().optional(),
     note: z.string().optional(),
+    // "About this stone": general facts about the variety and how to choose
+    // it. Only what can be checked; never a claim about the origin, price or
+    // stock of our own slab.
+    about: z.array(z.string()).optional(),
     // Real packing/technical spec fields, sourced from the actual supplier
     // catalogue (e.g. BEJ Ceramic's packing-details page) -- left absent
     // wherever that page wasn't part of the verified source material.

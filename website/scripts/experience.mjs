@@ -264,4 +264,33 @@ const browser = await chromium.launch();
   await context.close();
 }
 
+// ---------- Move the light ----------
+// The three finishes must look different from each other, and each must change
+// when the light moves. The owner reported an earlier version that ran without
+// errors and showed no difference, so this measures the picture, not the code.
+{
+  const context = await browser.newContext({ viewport: { width: 1366, height: 900 }, reducedMotion: "reduce" });
+  const page = await newPage(context);
+  await page.goto(BASE + "/custom/", { waitUntil: "load" });
+  const demo = page.locator("#move-the-light");
+  await demo.scrollIntoViewIfNeeded();
+  await page.locator("#move-the-light[data-lit]").waitFor({ timeout: 15000 });
+  const read = async (light) => {
+    await demo.locator("input[type=range]").fill(String(light));
+    await page.waitForTimeout(500);
+    return demo.locator("canvas").evaluateAll((all) => all.map((c) => {
+      const s = document.createElement("canvas"); s.width = s.height = 96;
+      const x = s.getContext("2d", { willReadFrequently: true }); x.drawImage(c, 0, 0, 96, 96);
+      return [...x.getImageData(0, 0, 96, 96).data];
+    }));
+  };
+  const differ = (a, b) => (a.reduce((n, v, i) => n + Math.abs(v - b[i]), 0) / a.length / 255) * (4 / 3) * 100;
+  const left = await read(-90), right = await read(90);
+  const moved = left.map((p, i) => differ(p, right[i])), between = [differ(left[0], left[1]), differ(left[1], left[2]), differ(left[0], left[2])];
+  const pass = Math.min(...moved) > 5 && Math.min(...between) > 5;
+  note(`${pass ? "" : "FAIL "}light demo: moving the light changes the tiles by ${moved.map((n) => n.toFixed(1) + "%").join(", ")}; finishes differ by ${between.map((n) => n.toFixed(1) + "%").join(", ")} errors=${page.errors.length}`);
+  if (!pass) process.exitCode = 1;
+  await context.close();
+}
+
 await browser.close();

@@ -33,9 +33,11 @@ interface Props {
   alternate?: string;
   // Picture shown when the page is shared (WhatsApp, Facebook).
   image?: string;
+  // Keep this page out of search results (tools, not content).
+  noindex?: boolean;
 }
 
-const { title, description, enquiryMessage, enquiry = {}, overlayHeader = false, lang = "en", alternate, image } = Astro.props;
+const { title, description, enquiryMessage, enquiry = {}, overlayHeader = false, lang = "en", alternate, image, noindex } = Astro.props;
 ---
 
 <!doctype html>
@@ -45,7 +47,7 @@ const { title, description, enquiryMessage, enquiry = {}, overlayHeader = false,
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <Seo title={title} description={description} path={Astro.url.pathname} lang={lang} alternate={alternate} image={image} />
+    <Seo title={title} description={description} path={Astro.url.pathname} lang={lang} alternate={alternate} image={image} noindex={noindex} />
     <SeasonHead />
   </head>
   <body class="min-h-screen">

@@ -118,7 +118,7 @@ const applications = [
                 <div class="relative aspect-square overflow-hidden bg-charcoal-deep">
                   <img src={p.data.image} srcset={thumb(p.data.image)} alt={p.data.imageAlt} class="h-full w-full object-cover eb-img" loading="lazy" width="400" height="400" />
                   {imageBadge(p.data.image) && (
-                    <span class="absolute bottom-1.5 left-1.5 bg-charcoal-deep/75 px-2 py-0.5 text-[0.5rem] uppercase tracking-[0.16em] text-paper">{imageBadge(p.data.image)}</span>
+                    <span class="absolute bottom-1.5 left-[6px] bg-charcoal-deep/75 px-[8px] py-0.5 text-[0.5rem] uppercase tracking-[min(0.16em,1.3px)] text-paper">{imageBadge(p.data.image)}</span>
                   )}
                 </div>
                 <p class="mt-3 text-[0.65rem] uppercase tracking-[0.18em] text-mustard-dark">{p.data.brand ?? p.data.category ?? "Elite Balaji"}</p>

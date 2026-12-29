@@ -5,6 +5,41 @@ reconsidering something that may already have been decided.
 
 ---
 
+### Move the light: one drawn design, real relief, three finishes side by side
+**Date:** 2026-12-29
+- User: "the light movement showing the embossed, glossy is not actually doing
+  anything. it looks the same." Measured, they were right: the finishes
+  differed by 2-4%. The old picture was a generated photo with light, shadow
+  and relief already painted in, reused for all three.
+- Now: a lotus drawn by `scripts/make_finish_tile.py` with no light in its
+  colours, plus a true height map. One small WebGL shader
+  (`website/src/scripts/tile-light.ts`) casts shadows from the relief, mirrors
+  a window in the gloss, and leaves matte soft. Finishes now differ by 8-9%
+  and move by 9-19%; `experience.mjs` fails the release below 5%.
+- three.js is gone (735 KB). Supersedes the three.js `StoneViewer` (2026-09-24).
+- If the drawing or the shader changes, regenerate `still-*.webp` as well, and
+  use new filenames (`/media` is cached for 30 days).
+
+### React only where there is a mouse
+**Date:** 2026-12-29
+- The hero's magnetic button is the only React on the site. It reacts to a
+  cursor, so phones no longer download it (about 200 KB of script saved).
+
+### The sitemap asks Google for the pages that matter first
+**Date:** 2026-12-29
+- Google had indexed 122 of 213 pages. Black Galaxy, both Kadappa slabs and the
+  printed murals were waiting behind 64 near-identical glossy designs.
+- The glossy designs stay on the site and open to Google, but leave the
+  sitemap (`website/scripts/sitemap-rules.mjs`). Search and My Materials are
+  `noindex`: they are tools, and were ranking at 37-82.
+- `lastmod` is the date a page's content really changed, kept in
+  `website/src/data/lastmod.json` by `npm run lastmod` and checked in
+  preflight. **Never set it to the build date**: Google stops trusting it.
+- Only our own and supplier photos are listed for Google Images, never
+  illustrations or swatches.
+- "About this stone" text holds only facts that could be checked. Where a
+  stone's origin could not be confirmed, the page does not name one.
+
 ### No opening date on the site until the owner confirms one
 **Date:** 2026-12-29 (later the same day)
 - User: 15 January "was just previous assumption, it might take even longer".

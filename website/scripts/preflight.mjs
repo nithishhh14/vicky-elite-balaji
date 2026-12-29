@@ -9,6 +9,7 @@ import { spawn, spawnSync } from "node:child_process";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { createServer } from "node:net";
 import { join, relative, sep } from "node:path";
+import { inSitemap } from "./sitemap-rules.mjs";
 
 const ROOT = new URL("..", import.meta.url).pathname.replace(/^\/([A-Z]:)/, "$1");
 const DIST = join(ROOT, "dist");
@@ -63,7 +64,9 @@ try {
     sitemapUrls += [...readFileSync(file, "utf8").matchAll(/<loc>/g)].length;
   }
 } catch {}
-ok("sitemap lists every page", sitemapUrls >= htmlFiles.length - 2, `${sitemapUrls} urls / ${htmlFiles.length} pages`);
+const listed = htmlFiles.map(pageUrl).filter((u) => u !== "/404/" && inSitemap(u)).length;
+ok("sitemap lists every page it should", sitemapUrls === listed, `${sitemapUrls} urls, ${listed} expected of ${htmlFiles.length} pages`);
+run("node", ["scripts/lastmod.mjs", "--check"], "page dates in the sitemap are true");
 
 const decode = (s) => s.replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n))).replace(/&amp;/g, "&").replace(/&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;/g, " ").replace(/&hellip;/g, "…");
 const problems = { title: [], desc: [], canonical: [], og: [], h1: [], placeholder: [], price: [], lang: [] };
