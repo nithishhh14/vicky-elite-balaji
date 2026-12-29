@@ -1,6 +1,6 @@
 ---
 import WhenOpen from "../components/seasonal/WhenOpen.astro";
-import { openingLong } from "../lib/season";
+import { hasDate, openingLong } from "../lib/season";
 import { thumb } from "../lib/thumb";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
@@ -152,7 +152,7 @@ const groups = [
       <p class="mt-6 max-w-2xl text-xs text-ink-soft">
         “Our work” and “From our stock” are Elite Balaji's own photographs. “Application idea”,
         “Process reference” and “Illustrative render” images show possibilities and are not our projects.
-        <WhenOpen><Fragment slot="soon">Our Karamadai showroom opens on {openingLong}.</Fragment><Fragment slot="open">Our Karamadai showroom is open to visit.</Fragment></WhenOpen>
+        <WhenOpen><Fragment slot="soon">{hasDate ? `Our Karamadai showroom opens on ${openingLong}.` : "Our Karamadai showroom is being renovated."}</Fragment><Fragment slot="open">Our Karamadai showroom is open to visit.</Fragment></WhenOpen>
       </p>
     </div>
   </section>

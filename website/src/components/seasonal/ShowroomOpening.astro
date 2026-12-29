@@ -1,11 +1,12 @@
 ---
-// The showroom opening, first thing after the homepage hero.
+// News of the new showroom, first thing after the homepage hero. A countdown
+// if lib/season.ts holds a confirmed date; otherwise no date is mentioned.
 //
 // The night sky is a photograph of the shop's own Black Galaxy granite: the
 // gold flecks are in the stone. During New Year (and from the opening day)
 // the fireworks burst over it.
 import { business, waLink } from "../../lib/business";
-import { openingDay, openingLong, openingShort, openingWeekday, season } from "../../lib/season";
+import { hasDate, openingDay, openingLong, openingShort, openingWeekday, season } from "../../lib/season";
 import WhenOpen from "./WhenOpen.astro";
 
 // What people in Tamil Nadu and around Coimbatore search for most among the
@@ -27,24 +28,25 @@ const searched = [
     <div>
       <h2 id="opening-title" class="max-w-2xl font-display lining-nums text-4xl leading-[1.05] sm:text-6xl">
         <WhenOpen>
-          <Fragment slot="soon">The Karamadai showroom opens on <span class="whitespace-nowrap text-[#e2c078]">{openingShort}</span>.</Fragment>
+          <Fragment slot="soon">{hasDate ? <>The Karamadai showroom opens on <span class="whitespace-nowrap text-[#e2c078]">{openingShort}</span>.</> : <>The new Karamadai showroom is <span class="whitespace-nowrap text-[#e2c078]">on the way</span>.</>}</Fragment>
           <Fragment slot="open">The Karamadai showroom is <span class="whitespace-nowrap text-[#e2c078]">now open</span>.</Fragment>
         </WhenOpen>
       </h2>
       <p class="mt-5 max-w-xl leading-relaxed text-paper/80">
         <WhenOpen>
-          <Fragment slot="soon">Pongal day, just as the housewarming season begins. If yours is coming up, tell us the date now: we measure for free, so the kitchen top, basins and tiles can be chosen in good time.</Fragment>
+          <Fragment slot="soon">{hasDate ? "" : "The work is still going on, and we'll announce the opening date here. Until then, message us for photos of what's in stock. "}Housewarming coming up? We measure for free, so the kitchen top, basins and tiles can be chosen in good time.</Fragment>
           <Fragment slot="open">See the slabs, basins and tiles in person before you choose. Tell us what you're looking for and we'll help you plan the visit.</Fragment>
         </WhenOpen>
       </p>
       <div class="mt-8 flex flex-wrap items-center gap-3">
-        <a data-when="soon" href={waLink(`Hi Elite Balaji, I'd like to visit the showroom when it opens on ${openingShort}. I'm looking for: `)} target="_blank" rel="noopener" class="opening-cta">Tell us you're coming</a>
+        <a data-when="soon" href={waLink(hasDate ? `Hi Elite Balaji, I'd like to visit the showroom when it opens on ${openingShort}. I'm looking for: ` : "Hi Elite Balaji, please let me know when the new showroom opens. I'm looking for: ")} target="_blank" rel="noopener" class="opening-cta">{hasDate ? "Tell us you're coming" : "Tell me when it opens"}</a>
         <a data-when="open" href={waLink("Hi Elite Balaji, I'd like to visit the showroom. I'm looking for: ")} target="_blank" rel="noopener" class="opening-cta">Plan your visit</a>
         <a href="/contact/#measure" class="inline-flex min-h-12 items-center border border-paper/40 px-6 text-xs uppercase tracking-[0.18em] hover:border-brass">Free site measurement</a>
         <a href={business.mapLink} target="_blank" rel="noopener" class="inline-flex min-h-12 items-center px-3 text-xs uppercase tracking-[0.18em] underline decoration-brass underline-offset-8 hover:text-[#e2c078]">Directions</a>
       </div>
     </div>
 
+    {hasDate ? (
     <div class="opening-date" data-opening={season.opening}>
       <p class="opening-numeral gold-engraved" aria-hidden="true" data-days>{openingDay}</p>
       <div>
@@ -53,6 +55,15 @@ const searched = [
       </div>
       <button type="button" data-firework hidden class="inline-flex min-h-11 items-center gap-2 border border-[#e2c078]/50 px-5 text-sm text-[#e2c078] hover:bg-[#e2c078] hover:text-charcoal-deep">Light a firework</button>
     </div>
+    ) : (
+    <div data-phase="newyear" class="max-lg:order-first lg:justify-self-end">
+      <div class="opening-date">
+        <p class="opening-numeral is-year gold-engraved">2027</p>
+        <p class="text-xl text-paper/90">A very happy New Year</p>
+        <button type="button" data-firework hidden class="inline-flex min-h-11 items-center gap-2 border border-[#e2c078]/50 px-5 text-sm text-[#e2c078] hover:bg-[#e2c078] hover:text-charcoal-deep">Light a firework</button>
+      </div>
+    </div>
+    )}
   </div>
 
   <div class="relative z-10 mx-auto mt-12 max-w-7xl px-5 lg:px-8">

@@ -200,8 +200,10 @@ html[data-lights] [data-hero-intro] { padding-top: 12.5rem; }
   letter-spacing: -0.02em;
 }
 .opening-numeral.is-word { font-size: 4.5rem; line-height: 1; }
+.opening-numeral.is-year { font-size: 6rem; }
 @media (min-width: 1024px) {
   .opening-date { order: 0; flex-direction: column; align-items: flex-start; justify-self: end; gap: 1.5rem; }
   .opening-numeral { font-size: 15rem; margin-left: -0.05em; }
   .opening-numeral.is-word { font-size: 7.5rem; margin-left: 0; }
+  .opening-numeral.is-year { font-size: 11rem; margin-left: -0.03em; }
 }

@@ -1,6 +1,6 @@
 ---
 import WhenOpen from "../components/seasonal/WhenOpen.astro";
-import { openingLong, openingWeekday } from "../lib/season";
+import { hasDate, openingLong, openingWeekday } from "../lib/season";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import QuoteForm from "../components/QuoteForm.astro";
@@ -98,7 +98,7 @@ import { business, telLink, waLink } from "../lib/business";
           <p class="text-[0.65rem] uppercase tracking-[0.2em] text-mustard-dark">Visiting the showroom</p>
           <p class="mt-2 text-sm text-ink-soft leading-relaxed">
             <WhenOpen>
-              <Fragment slot="soon">Our Karamadai showroom opens on {openingWeekday}, {openingLong}. Until then, browse the catalogue here or message us, and we'll send photos of current stock.</Fragment>
+              <Fragment slot="soon">{hasDate ? `Our Karamadai showroom opens on ${openingWeekday}, ${openingLong}.` : "Our Karamadai showroom is being renovated, so please call before you visit."} Until it opens, browse the catalogue here or message us, and we'll send photos of current stock.</Fragment>
               <Fragment slot="open">Our Karamadai showroom is open. Message us what you're looking for before you set out, and we'll tell you what's in stock.</Fragment>
             </WhenOpen>
           </p>

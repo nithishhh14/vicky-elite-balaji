@@ -8,13 +8,14 @@ import { season } from "../../lib/season";
   (function () {
     var root = document.documentElement;
     var today = new Date(Date.now() + 19800000).toISOString().slice(0, 10); // India time
-    var opened = today >= s.opening;
+    var opened = !!s.opening && today >= s.opening;
+    var noticeEnds = s.opening && new Date(Date.parse(s.opening) + s.noticeDays * 864e5).toISOString().slice(0, 10);
     root.setAttribute("data-showroom", opened ? "open" : "soon");
     var phase = "";
     if (s.festive && today <= s.newYearUntil) phase = "newyear";
     else if (s.festive && today >= s.pongalFrom && today <= s.pongalUntil) phase = "pongal";
-    else if (!opened) phase = "countdown";
-    else if (today <= s.noticeUntil) phase = "open";
+    else if (s.opening && !opened) phase = "countdown";
+    else if (opened && today <= noticeEnds) phase = "open";
     if (!phase) return;
     root.setAttribute("data-season", phase);
     if (s.festive && phase !== "open") root.setAttribute("data-lights", "");

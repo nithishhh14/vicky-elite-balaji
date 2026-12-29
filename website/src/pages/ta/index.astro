@@ -10,7 +10,7 @@ import VisitStrip from "../../components/VisitStrip.astro";
 import { getCollection } from "astro:content";
 import { business, telLink, waLink } from "../../lib/business";
 import { businessTa } from "../../lib/business-ta";
-import { openingLongTa } from "../../lib/season";
+import { hasDate, openingLongTa } from "../../lib/season";
 import WhenOpen from "../../components/seasonal/WhenOpen.astro";
 
 const halls = (await getCollection("halls"))
@@ -86,7 +86,7 @@ const hello = "வணக்கம் எலைட் பாலாஜி, என�
     <div class="mx-auto grid max-w-6xl gap-10 px-5 py-16 lg:grid-cols-2 lg:px-8">
       <div class="min-w-0">
         <h2 id="opening" class="scroll-mt-24 text-3xl font-semibold">எங்கள் ஷோரூம்</h2>
-        <p class="mt-5 text-lg font-semibold text-mustard-dark"><WhenOpen><Fragment slot="soon">ஷோரூம் திறப்பு: {openingLongTa}</Fragment><Fragment slot="open">ஷோரூம் திறந்துள்ளது</Fragment></WhenOpen></p>
+        <p class="mt-5 text-lg font-semibold text-mustard-dark"><WhenOpen><Fragment slot="soon">{hasDate ? `ஷோரூம் திறப்பு: ${openingLongTa}` : "புதிய ஷோரூம் தயாராகிறது. வரும் முன் அழைக்கவும்."}</Fragment><Fragment slot="open">ஷோரூம் திறந்துள்ளது</Fragment></WhenOpen></p>
         <p class="mt-5 text-lg text-ink">{businessTa.address}</p>
         <p class="mt-3 text-ink-soft"><a href={telLink()} class="text-ink underline underline-offset-4 hover:text-mustard-dark">{business.phoneDisplay}</a> · {business.contactPerson}</p>
         <div class="mt-6 flex flex-wrap gap-3">
